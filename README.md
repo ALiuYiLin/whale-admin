@@ -72,13 +72,7 @@ pnpm start:prod
 
 启动成功后，通过 <http://localhost:7001/api-docs/> 访问。
 
-生产环境可用 pm2 常驻运行（配置见 `ecosystem.config.js`），需要先全局安装 `pm2`：
-
-```bash
-pnpm prod      # 启动
-pnpm prod:pm2  # 重启
-pnpm prod:stop # 停止
-```
+生产环境请用 systemd、PM2 等进程守护工具托管 `pnpm start:prod`，并确保进程工作目录能读到 `.env` 与 `.env.production`。
 
 ## 本地开发
 
