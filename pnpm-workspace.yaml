@@ -12,7 +12,6 @@ catalog:
 overrides:
   vite@*: 'catalog:'
   vitest@*: 5.0.5
-  msw@*: 2.15.0
 
 peerDependencyRules:
   allowedVersions:
@@ -30,6 +29,5 @@ onlyBuiltDependencies:
   - core-js
   - es5-ext
   - esbuild
-  - msw
   - unrs-resolver
   - vue-demi

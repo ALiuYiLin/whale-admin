@@ -44,7 +44,6 @@
   "include": [
     "**/*.d.ts",
     "mock/**/*",
-    "mocks/**/*",
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/**/*.vue",

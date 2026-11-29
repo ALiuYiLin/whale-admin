@@ -1,5 +1,4 @@
 import { resolve } from 'node:path';
-import mockServerPlugin from '@admin-pkg/vite-plugin-msw/vite';
 import TinymceResourcePlugin from '@admin-pkg/vite-plugin-tinymce-resource';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
@@ -22,18 +21,16 @@ const __APP_INFO__ = {
 
 const DEMO_API_ORIGIN = 'https://nest-admin-api.pages.dev';
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, CWD, '');
   const {
     VITE_BASE_URL,
     VITE_DROP_CONSOLE,
-    VITE_MOCK_IN_PROD,
     VITE_API_PROXY_TARGET = DEMO_API_ORIGIN,
     VITE_DEV_HTTPS,
     VITE_DEV_OPEN,
   } = env;
 
-  const isBuild = command === 'build';
   const dropConsole = VITE_DROP_CONSOLE === 'true';
   const proxyTarget = VITE_API_PROXY_TARGET || DEMO_API_ORIGIN;
 
@@ -56,7 +53,6 @@ export default defineConfig(({ command, mode }) => {
       Unocss(),
       vueJsx(),
       VITE_DEV_HTTPS === 'true' && mkcert({ source: 'coding' }),
-      mockServerPlugin({ build: isBuild && VITE_MOCK_IN_PROD === 'true' }),
       TinymceResourcePlugin({ baseUrl: '/tinymce-resource/' }),
       createSvgIconsPlugin({
         iconDirs: [resolve(CWD, 'src/assets/icons')],
