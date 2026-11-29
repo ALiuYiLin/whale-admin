@@ -25,11 +25,6 @@
     "migration:revert": "pnpm --filter nest-admin migration:revert"
   },
   "devDependencies": {
-    "eslint": "^9.24.0",
-    "lint-staged": "^15.5.0",
-    "simple-git-hooks": "^2.12.1"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm exec lint-staged --config lint-staged.config.mjs"
+    "typescript": "5.8.3"
   }
 }

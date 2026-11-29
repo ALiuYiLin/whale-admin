@@ -6,7 +6,7 @@ import Components from 'unplugin-vue-components/vite';
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers';
 import Unocss from 'unocss/vite';
 
-const sourceDir = resolve(__dirname, '../../src');
+const sourceDir = resolve(__dirname, '../../web/src');
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -47,7 +47,7 @@ export default defineConfig({
     myPlugin(),
     Components({
       dts: false,
-      dirs: ['../../src/components'],
+      dirs: ['../../web/src/components'],
       resolvers: [
         AntDesignVueResolver({
           importStyle: false, // css in js
