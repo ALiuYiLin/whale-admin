@@ -14,7 +14,9 @@ whale-admin/
 │   ├── src/
 │   ├── deploy/          # 数据库初始化 SQL
 │   └── .env*            # 环境变量模板
-├── web/                 # 前端（预留，后续接入 workspace）
+├── web/                 # 前端（Vue3 + Vite+，workspace 包 vue3-antdv-admin）
+│   ├── src/
+│   └── packages/        # 自研 vite 插件（workspace 包 @admin-pkg/*）
 ├── package.json         # pnpm workspace 根
 ├── pnpm-workspace.yaml
 ├── pnpm-lock.yaml
@@ -23,7 +25,7 @@ whale-admin/
 └── LICENSE
 ```
 
-仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`server` 是后端包，`web` 预留给前端。也可以进入 `server/` 直接执行该包的脚本。
+仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`server` 是后端包，`web` 是前端包。也可以进入对应子目录直接执行该包的脚本。
 
 ## 演示地址
 
@@ -59,10 +61,10 @@ openssl rand -base64 48   # REFRESH_TOKEN_SECRET
 
 ## 环境要求
 
-- `nodejs` `20`+
+- `nodejs` `20`+（前端模板锁定 22.x，见 `web/.node-version`）
 - `mysql` `8.x`+
 - `redis` `6.x`+
-- 使用 [`pnpm`](https://pnpm.io/zh/) 包管理器安装项目依赖
+- `pnpm` `10`+（用 [`pnpm`](https://pnpm.io/zh/) 包管理器安装项目依赖）
 
 演示环境账号密码：
 
@@ -125,6 +127,18 @@ pnpm dev
 ```bash
 pnpm build
 ```
+
+## 前端开发
+
+前端在 `web/`，使用 Vite+（`vp`）作为开发与构建工具：
+
+```bash
+pnpm web:dev        # 开发服务器 http://localhost:8088
+pnpm web:build      # 产物在 web/dist
+pnpm web:typecheck  # vue-tsc 类型检查
+```
+
+前端请求 `/api/*`，由 Vite 代理转发到 `web/.env.development.local` 里的 `VITE_API_PROXY_TARGET`。该文件已被 gitignore 忽略，默认指向本机后端 `http://localhost:7001/api`；要连其他环境改这里即可。
 
 ## 数据库迁移
 

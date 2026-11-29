@@ -1,3 +1,37 @@
 packages:
   - server
   - web
+  - web/packages/*
+
+# 以下 catalog / overrides / packageExtensions 从 web/pnpm-workspace.yaml 合并而来
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@1.4.0
+  vite-plus: 1.4.0
+  typescript: 6.0.3
+
+overrides:
+  vite@*: 'catalog:'
+  vitest@*: 5.0.5
+  msw@*: 2.15.0
+
+peerDependencyRules:
+  allowedVersions:
+    vite: '*'
+  allowAny:
+    - vite
+
+# vite-plugin-svg-icons@2.0.1 imports fast-glob without declaring it.
+packageExtensions:
+  vite-plugin-svg-icons:
+    dependencies:
+      fast-glob: ^3.3.3
+
+onlyBuiltDependencies:
+  - core-js
+  - es5-ext
+  - esbuild
+  - msw
+  - unrs-resolver
+  - vue-demi
+  # 用于安装 .git/hooks（pre-commit），被 pnpm 10 默认拦截，必须显式放行
+  - simple-git-hooks

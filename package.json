@@ -2,19 +2,24 @@
   "name": "whale-admin",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "pnpm@9.1.0",
+  "packageManager": "pnpm@10.10.0",
   "engines": {
     "node": ">=20.0.0",
-    "pnpm": ">=9"
+    "pnpm": ">=10"
   },
   "scripts": {
     "dev": "pnpm --filter nest-admin dev",
     "build": "pnpm -r --if-present build",
-    "lint": "pnpm -r --if-present lint",
+    "lint": "pnpm --filter nest-admin lint",
+    "lint:all": "pnpm -r --if-present lint",
     "test": "pnpm -r --if-present test",
     "server:dev": "pnpm --filter nest-admin dev",
     "server:build": "pnpm --filter nest-admin build",
     "server:start:prod": "pnpm --filter nest-admin start:prod",
+    "web:dev": "pnpm --filter vue3-antdv-admin dev",
+    "web:build": "pnpm --filter vue3-antdv-admin build",
+    "web:typecheck": "pnpm --filter vue3-antdv-admin typecheck",
+    "web:lint": "pnpm --filter vue3-antdv-admin lint",
     "migration:run": "pnpm --filter nest-admin migration:run",
     "migration:generate": "pnpm --filter nest-admin migration:generate",
     "migration:revert": "pnpm --filter nest-admin migration:revert"
@@ -25,9 +30,6 @@
     "simple-git-hooks": "^2.12.1"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
-  },
-  "lint-staged": {
-    "*": "eslint --fix"
+    "pre-commit": "pnpm exec lint-staged --config lint-staged.config.mjs"
   }
 }
