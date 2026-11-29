@@ -33,15 +33,15 @@ openssl rand -base64 48   # JWT_SECRET
 openssl rand -base64 48   # REFRESH_TOKEN_SECRET
 ```
 
-`JWT_SECRET` 和 `REFRESH_TOKEN_SECRET` 必须各自设置为至少 32 位的随机字符串。缺失、为空、短于 32 位，或仍使用已知占位值时，进程会拒绝启动。已经部署过的环境在升级后必须轮换这两个密钥，并重新拉取或构建镜像；旧的登录令牌会因此失效。仓库历史里出现过的 SMTP 授权码也应在邮件服务商处作废。
+`JWT_SECRET` 和 `REFRESH_TOKEN_SECRET` 必须各自设置为至少 32 位的随机字符串。缺失、为空、短于 32 位，或仍使用已知占位值时，进程会拒绝启动。已经部署过的环境在升级后必须轮换这两个密钥，并重新部署；旧的登录令牌会因此失效。仓库历史里出现过的 SMTP 授权码也应在邮件服务商处作废。
 
 接口权限使用数据库里的当前角色，不信任 JWT 中的 `roles`。未写入 `user_access_tokens` 的令牌会被拒绝。仍保存在该表中的已签发令牌，在过期、退出登录或密钥轮换之前继续有效。
 
 ## 环境要求
 
 - `nodejs` `20`+
-- `docker` `20.x`+ ，其中 `docker compose`版本需要 `2.17.0`+
 - `mysql` `8.x`+
+- `redis` `6.x`+
 - 使用 [`pnpm`](https://pnpm.io/zh/) 包管理器安装项目依赖
 
 演示环境账号密码：
@@ -64,45 +64,20 @@ openssl rand -base64 48   # REFRESH_TOKEN_SECRET
 
 先按上一节复制 `.env.production` 并写入足够长的 `JWT_SECRET` / `REFRESH_TOKEN_SECRET`。未配置密钥时服务会启动失败。
 
+```bash
+pnpm install
+pnpm build
+pnpm start:prod
+```
+
 启动成功后，通过 <http://localhost:7001/api-docs/> 访问。
 
-只构建后端镜像时，在仓库根目录执行。`PROJECT_DIR` 默认为 `/nest-admin`，不需要额外的 build-arg。要改安装路径时再加上 `--build-arg PROJECT_DIR=/your-path`。`docker compose` 构建时仍从 `.env` 读取 `PROJECT_DIR`。
+生产环境可用 pm2 常驻运行（配置见 `ecosystem.config.js`），需要先全局安装 `pm2`：
 
 ```bash
-docker build -t web-api .
-```
-
-镜像启动时会等待 `DB_HOST`（默认 `mysql`）的 `${DB_PORT:-3306}`，再执行迁移并交给 `pm2-runtime`。生产镜像不包含 devDependency `cross-env`，因此迁移直接调用 `typeorm` CLI，而不是 `pnpm migration:run`。`JWT_SECRET` 和 `REFRESH_TOKEN_SECRET` 需要在运行时注入，不要写进镜像。
-
-```bash
-pnpm docker:up
-# or
-docker compose --env-file .env --env-file .env.production up -d --no-build
-```
-
-停止并删除所有容器
-
-```bash
-pnpm docker:down
-# or
-docker compose --env-file .env --env-file .env.production down
-```
-
-删除镜像
-
-```bash
-pnpm docker:rmi
-# or
-docker rmi buqiyuan/nest-admin-server:stable
-```
-
-查看实时日志输出
-
-```bash
-pnpm docker:logs
-# or
-docker compose --env-file .env --env-file .env.production logs -f
-
+pnpm prod      # 启动
+pnpm prod:pm2  # 重启
+pnpm prod:stop # 停止
 ```
 
 ## 本地开发
@@ -113,14 +88,7 @@ docker compose --env-file .env --env-file .env.production logs -f
 git clone https://github.com/buqiyuan/nest-admin
 ```
 
-- 【可选】如果你是新手，还不太会搭建`mysql/redis`，你可以使用 `Docker` 启动指定服务供本地开发时使用, 例如（需先复制并填写 `.env.development`）：
-
-```bash
-# 启动MySql服务
-docker compose --env-file .env --env-file .env.development run -d --service-ports mysql
-# 启动Redis服务
-docker compose --env-file .env --env-file .env.development run -d --service-ports redis
-```
+- 本地需自行准备 `mysql` 与 `redis` 服务，并先复制 `.env.development.example` 为 `.env.development` 填写连接信息。
 
 - 安装依赖
 

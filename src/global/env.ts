@@ -55,7 +55,7 @@ const ENV_BOOLEAN_FALSE = new Set(['false', '0'])
 
 /**
  * 去掉环境变量值外围的空白，以及部署工具可能保留下来的一层或两层引号。
- * `docker run --env-file` 会把 `IS_DEMO="false"` 原样传成 `"false"`（含引号字符）。
+ * 例如通过 env-file 注入时，`IS_DEMO="false"` 可能被原样传成 `"false"`（含引号字符）。
  */
 function unwrapEnvValue(raw: string): string {
   let value = raw.trim()
