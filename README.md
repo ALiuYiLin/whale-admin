@@ -6,6 +6,25 @@
 
 - 前端项目地址：[传送门](https://github.com/buqiyuan/vue3-antdv-admin)
 
+## 目录结构
+
+```text
+whale-admin/
+├── server/              # 后端（NestJS，workspace 包 nest-admin）
+│   ├── src/
+│   ├── deploy/          # 数据库初始化 SQL
+│   └── .env*            # 环境变量模板
+├── web/                 # 前端（预留，后续接入 workspace）
+├── package.json         # pnpm workspace 根
+├── pnpm-workspace.yaml
+├── pnpm-lock.yaml
+├── .npmrc
+├── README.md
+└── LICENSE
+```
+
+仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`server` 是后端包，`web` 预留给前端。也可以进入 `server/` 直接执行该包的脚本。
+
 ## 演示地址
 
 当前公开演示：
@@ -18,15 +37,16 @@
 
 ## 项目启动前的准备工作
 
-- sql 文件：[/deploy/sql/nest_admin.sql](https://github.com/buqiyuan/nest-admin/tree/main/deploy/sql/nest_admin.sql) 用于数据库初始化
+- sql 文件：[server/deploy/sql/nest_admin.sql](https://github.com/buqiyuan/nest-admin/tree/main/server/deploy/sql/nest_admin.sql) 用于数据库初始化
 - 项目相关配置，如：配置 mysql 和 redis 连接
-  - 公共配置: [.env](https://github.com/buqiyuan/nest-admin/blob/main/.env)
-  - 开发环境模板: [.env.development.example](https://github.com/buqiyuan/nest-admin/blob/main/.env.development.example)
-  - 生产环境模板: [.env.production.example](https://github.com/buqiyuan/nest-admin/blob/main/.env.production.example)
+  - 公共配置: [server/.env](https://github.com/buqiyuan/nest-admin/blob/main/server/.env)
+  - 开发环境模板: [server/.env.development.example](https://github.com/buqiyuan/nest-admin/blob/main/server/.env.development.example)
+  - 生产环境模板: [server/.env.production.example](https://github.com/buqiyuan/nest-admin/blob/main/server/.env.production.example)
 
-`.env.development` 与 `.env.production` 已加入 `.gitignore`，不会再随仓库分发密钥。首次启动前复制模板并填写密钥：
+`server/.env.development` 与 `server/.env.production` 已加入 `.gitignore`，不会再随仓库分发密钥。首次启动前复制模板并填写密钥：
 
 ```bash
+cd server
 cp .env.development.example .env.development
 cp .env.production.example .env.production
 openssl rand -base64 48   # JWT_SECRET
@@ -62,12 +82,12 @@ openssl rand -base64 48   # REFRESH_TOKEN_SECRET
 
 ## 快速体验
 
-先按上一节复制 `.env.production` 并写入足够长的 `JWT_SECRET` / `REFRESH_TOKEN_SECRET`。未配置密钥时服务会启动失败。
+先按上一节在 `server/` 下复制 `.env.production` 并写入足够长的 `JWT_SECRET` / `REFRESH_TOKEN_SECRET`。未配置密钥时服务会启动失败。
 
 ```bash
 pnpm install
 pnpm build
-pnpm start:prod
+pnpm server:start:prod
 ```
 
 启动成功后，通过 <http://localhost:7001/api-docs/> 访问。
@@ -82,7 +102,7 @@ pnpm start:prod
 git clone https://github.com/buqiyuan/nest-admin
 ```
 
-- 本地需自行准备 `mysql` 与 `redis` 服务，并先复制 `.env.development.example` 为 `.env.development` 填写连接信息。
+- 本地需自行准备 `mysql` 与 `redis` 服务，并先复制 `server/.env.development.example` 为 `server/.env.development` 填写连接信息。
 
 - 安装依赖
 
@@ -107,6 +127,8 @@ pnpm build
 ```
 
 ## 数据库迁移
+
+以下命令可在根目录执行（脚本会转发到 `server` 包），也可以进入 `server/` 执行。
 
 1. 更新数据库(或初始化数据)
 

@@ -7,6 +7,7 @@
       "name": "Debug Nest Framework",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start:debug", "--", "--inspect-brk"],
+      "cwd": "${workspaceFolder}/server",
       "autoAttachChildProcesses": true,
       "restart": true,
       "sourceMaps": true,

@@ -1,22 +1,2 @@
-import antfu from '@antfu/eslint-config'
-
-export default antfu({
-  stylistic: {
-    indent: 2,
-    quotes: 'single',
-  },
-  typescript: true,
-}, {
-  rules: {
-    'no-console': 'off',
-    'unused-imports/no-unused-vars': 'off',
-    'unused-imports/no-unused-imports': 2,
-
-    'ts/consistent-type-imports': 'off',
-    'node/prefer-global/process': 'off',
-    'node/prefer-global/buffer': 'off',
-    'regexp/no-super-linear-backtracking': 'off',
-    'regexp/no-contradiction-with-assertion': 'off',
-    'ts/no-unused-expressions': 'off',
-  },
-})
+// 根目录统一使用后端的 ESLint 配置，避免在 workspace 根重复维护一份规则
+export { default } from './server/eslint.config.mjs'
