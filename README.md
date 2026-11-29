@@ -61,7 +61,7 @@ openssl rand -base64 48   # REFRESH_TOKEN_SECRET
 
 ## 环境要求
 
-- `nodejs` `20`+（前端模板锁定 22.x，见 `web/.node-version`）
+- `nodejs` `20`+（本机 Node 24 已验证可用）
 - `mysql` `8.x`+
 - `redis` `6.x`+
 - `pnpm` `10`+（用 [`pnpm`](https://pnpm.io/zh/) 包管理器安装项目依赖）
