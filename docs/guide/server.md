@@ -16,11 +16,10 @@
 server/
 ├── src/
 │   ├── modules/        # auth / system / tools / todo 等业务模块
-│   ├── config/         # app / database / redis / security / swagger / mailer / oss
-│   ├── migrations/     # TypeORM 迁移
+│   ├── config/         # app / database / redis / security / swagger / mailer
 │   └── main.ts
-├── deploy/sql/         # 初始化 SQL
-├── scripts/            # genEnvTypes、resetScheduler
+├── deploy/sql/         # 数据库初始化 SQL（手动导入）
+├── scripts/            # genEnvTypes
 └── .env*               # 环境变量模板与本地配置
 ```
 
@@ -45,15 +44,21 @@ pnpm server:build      # nest build
 pnpm server:start:prod # NODE_ENV=production node dist/main
 ```
 
-## 数据库迁移
+## 数据库初始化
+
+项目不使用 ORM 迁移，库结构和种子数据都来自 `server/deploy/sql/nest_admin.sql`：
 
 ```bash
-pnpm migration:run      # 初始化 / 升级
-pnpm migration:generate # 根据实体变更生成迁移
-pnpm migration:revert   # 回滚最近一次
+# 1. 创建库（utf8mb4）
+mysql -h 127.0.0.1 -u root -p -e "CREATE DATABASE IF NOT EXISTS nest_admin DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
+
+# 2. 导入结构与种子数据
+mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/nest_admin.sql
 ```
 
-迁移脚本会读取 `deploy/sql/nest_admin.sql` 完成初始化，因此需要保证 MSSQL 连接串指向一个已创建的空库（默认 `nest_admin`）。
+- SQL 内含 `DROP TABLE IF EXISTS`，**导入已有库会清空数据**；
+- 后续改表：先改实体与本地库，再重新导出该 SQL 并提交；
+- 导出时排除 `user_access_tokens`、`user_refresh_tokens`、`sys_*_log` 等运行态数据。
 
 ## 接口文档
 

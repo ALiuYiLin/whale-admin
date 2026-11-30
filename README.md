@@ -41,7 +41,7 @@ whale-admin/
 
 ## 项目启动前的准备工作
 
-- sql 文件：[server/deploy/sql/nest_admin.sql](https://github.com/buqiyuan/nest-admin/tree/main/server/deploy/sql/nest_admin.sql) 用于数据库初始化
+- 数据库初始化 SQL：[server/deploy/sql/nest_admin.sql](https://github.com/buqiyuan/nest-admin/tree/main/server/deploy/sql/nest_admin.sql)，首次启动前手动导入（见下方「数据库初始化」）
 - 项目相关配置，如：配置 mysql 和 redis 连接
   - 公共配置: [server/.env](https://github.com/buqiyuan/nest-admin/blob/main/server/.env)
   - 开发环境模板: [server/.env.development.example](https://github.com/buqiyuan/nest-admin/blob/main/server/.env.development.example)
@@ -152,32 +152,25 @@ pnpm docs:build    # 产物在 docs/.vitepress-react/dist
 pnpm docs:preview  # 预览构建产物
 ```
 
-## 数据库迁移
+## 数据库初始化
 
-以下命令可在根目录执行（脚本会转发到 `server` 包），也可以进入 `server/` 执行。
+项目**不使用 ORM 迁移**，库结构与种子数据统一由 `server/deploy/sql/nest_admin.sql` 维护，首次启动前手动导入。
 
-1. 更新数据库(或初始化数据)
-
-```bash
-pnpm migration:run
-```
-
-2. 生成迁移
+1. 创建数据库（utf8mb4）
 
 ```bash
-pnpm migration:generate
+mysql -h 127.0.0.1 -u root -p -e "CREATE DATABASE IF NOT EXISTS nest_admin DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci"
 ```
 
-3. 回滚到最后一次更新
+2. 导入结构与种子数据
 
 ```bash
-pnpm migration:revert
+mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/nest_admin.sql
 ```
 
-更多细节，请移步至[官方文档](https://typeorm.io/migrations)
+> SQL 里包含 `DROP TABLE IF EXISTS`，导入到已有库会清空原有数据，请确认目标库正确。
 
-> [!TIP]
-> 如果你的`实体类`或`数据库配置`有更新，请执行`npm run build`后再进行数据库迁移相关操作。
+3. 后续修改表结构时：同步修改实体与本地库，再重新导出 `server/deploy/sql/nest_admin.sql` 并提交（导出时排除令牌、日志等运行态数据）。
 
 ## 系统截图
 

@@ -53,10 +53,9 @@ pnpm docs:dev
 | `pnpm lint` | 后端 ESLint |
 | `pnpm web:typecheck` | 前端 vue-tsc 类型检查 |
 | `pnpm server:start:prod` | 以生产模式启动后端 |
-| `pnpm migration:run` | 执行数据库迁移 |
 
 ## 各子项目文档
 
-- [后端 server](./server)：环境变量、启动、迁移、接口文档
+- [后端 server](./server)：环境变量、启动、数据库导入、接口文档
 - [前端 web](./web)：开发代理、构建、目录说明
 - [组件库](./components)：构建产物、在 React 项目中使用
