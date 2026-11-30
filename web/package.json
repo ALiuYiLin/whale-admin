@@ -28,14 +28,11 @@
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "postinstall": "pnpm build:plugins",
     "bootstrap": "pnpm install",
     "serve": "npm run dev",
     "dev": "vp dev",
     "build": "rimraf dist && cross-env NODE_ENV=production vp build",
     "build:watch": "rimraf dist && cross-env NODE_ENV=production vp build --watch",
-    "build:pkg": "pnpm -r --filter=\"./packages/*\" run build",
-    "build:plugins": "pnpm --filter @admin-pkg/vite-plugin-http2-proxy --filter @admin-pkg/vite-plugin-tinymce-resource run build",
     "typecheck": "vue-tsc --noEmit --pretty false",
     "preview": "npm run build --watch && vp preview",
     "preview:dist": "vp preview",
@@ -77,9 +74,6 @@
     "xlsx": "~0.18.5"
   },
   "devDependencies": {
-    "@admin-pkg/components": "workspace:*",
-    "@admin-pkg/vite-plugin-http2-proxy": "workspace:*",
-    "@admin-pkg/vite-plugin-tinymce-resource": "workspace:*",
     "@faker-js/faker": "^10.6.0",
     "@iconify-json/ant-design": "^1.2.5",
     "@iconify-json/ep": "^1.2.2",

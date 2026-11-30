@@ -10,7 +10,6 @@
 
 ```text
 whale-admin/
-├── packages/            # 自研 workspace 包（@admin-pkg/components、vite 插件）
 ├── server/              # 后端（NestJS，workspace 包 nest-admin）
 │   ├── src/
 │   ├── deploy/          # 数据库初始化 SQL
@@ -25,7 +24,7 @@ whale-admin/
 └── LICENSE
 ```
 
-仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`packages/` 放自研包，`server` 是后端包，`web` 是前端包。也可以进入对应子目录直接执行该包的脚本。
+仓库使用 pnpm workspace 管理前后端两个包，根目录负责安装依赖与编排脚本，`server` 是后端包，`web` 是前端包。也可以进入对应子目录直接执行该包的脚本。
 
 ## 演示地址
 

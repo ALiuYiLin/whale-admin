@@ -1,5 +1,4 @@
 import { resolve } from 'node:path';
-import TinymceResourcePlugin from '@admin-pkg/vite-plugin-tinymce-resource';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import dayjs from 'dayjs';
@@ -53,7 +52,6 @@ export default defineConfig(({ mode }) => {
       Unocss(),
       vueJsx(),
       VITE_DEV_HTTPS === 'true' && mkcert({ source: 'coding' }),
-      TinymceResourcePlugin({ baseUrl: '/tinymce-resource/' }),
       createSvgIconsPlugin({
         iconDirs: [resolve(CWD, 'src/assets/icons')],
         symbolId: 'svg-icon-[dir]-[name]',

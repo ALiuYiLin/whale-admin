@@ -1,7 +1,6 @@
 packages:
   - server
   - web
-  - packages/*
 
 # 以下 catalog / overrides / packageExtensions 从 web/pnpm-workspace.yaml 合并而来
 catalog:

@@ -30,24 +30,6 @@ importers:
         specifier: 5.8.3
         version: 5.8.3
 
-  packages/components:
-    dependencies:
-      vue:
-        specifier: ^3.4.0
-        version: 3.5.46(typescript@6.0.3)
-    devDependencies:
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  packages/vite-plugin-http2-proxy:
-    dependencies:
-      http2-proxy:
-        specifier: ^5.0.53
-        version: 5.0.53
-
-  packages/vite-plugin-tinymce-resource: {}
-
   server:
     dependencies:
       '@fastify/cookie':
@@ -388,15 +370,6 @@ importers:
         specifier: ~0.18.5
         version: 0.18.5
     devDependencies:
-      '@admin-pkg/components':
-        specifier: workspace:*
-        version: link:../packages/components
-      '@admin-pkg/vite-plugin-http2-proxy':
-        specifier: workspace:*
-        version: link:../packages/vite-plugin-http2-proxy
-      '@admin-pkg/vite-plugin-tinymce-resource':
-        specifier: workspace:*
-        version: link:../packages/vite-plugin-tinymce-resource
       '@faker-js/faker':
         specifier: ^10.6.0
         version: 10.6.0
@@ -6020,9 +5993,6 @@ packages:
 
   http-parser-js@0.5.9:
     resolution: {integrity: sha512-n1XsPy3rXVxlqxVioEWdC+0+M+SQw0DpJynwtOPo1X+ZlvdzTLtDBIJJlDQTnwZIFJrZSzSGmIOUdP8tu+SgLw==}
-
-  http2-proxy@5.0.53:
-    resolution: {integrity: sha512-k9OUKrPWau/YeViJGv5peEFgSGPE2n8CDyk/G3f+JfaaJzbFMPAK5PJTd99QYSUvgUwVBGNbZJCY/BEb+kUZNQ==}
 
   https-proxy-agent@5.0.1:
     resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
@@ -16108,8 +16078,6 @@ snapshots:
       toidentifier: 1.0.1
 
   http-parser-js@0.5.9: {}
-
-  http2-proxy@5.0.53: {}
 
   https-proxy-agent@5.0.1:
     dependencies:
