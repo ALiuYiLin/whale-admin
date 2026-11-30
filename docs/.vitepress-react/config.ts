@@ -1,0 +1,49 @@
+import { defineConfig } from 'vitepress-react'
+
+export default defineConfig({
+  title: 'Whale Admin',
+  description: 'Whale Admin 全栈管理系统文档：NestJS 后端 + Vue3 管理端 + React 组件库',
+  lang: 'zh-CN',
+  cleanUrls: true,
+  themeConfig: {
+    nav: [
+      { text: '指南', link: '/guide/' },
+      { text: '组件', link: '/components/' },
+    ],
+    sidebar: {
+      '/guide/': [
+        {
+          text: '指南',
+          items: [
+            { text: '项目概览', link: '/guide/' },
+            { text: '后端 server', link: '/guide/server' },
+            { text: '前端 web', link: '/guide/web' },
+            { text: '组件库', link: '/guide/components' },
+          ],
+        },
+      ],
+      '/components/': [
+        {
+          text: '组件',
+          items: [
+            { text: '总览', link: '/components/' },
+            { text: 'Button 按钮', link: '/components/button' },
+            { text: 'Input 输入框', link: '/components/input' },
+            { text: 'Textarea 文本域', link: '/components/textarea' },
+            { text: 'Label 标签', link: '/components/label' },
+            { text: 'Card 卡片', link: '/components/card' },
+            { text: 'Badge 徽标', link: '/components/badge' },
+            { text: 'Dialog 对话框', link: '/components/dialog' },
+          ],
+        },
+      ],
+    },
+    outline: {
+      level: [2, 3],
+    },
+    footer: {
+      message: '基于 MIT 许可发布',
+      copyright: 'Copyright © 2026 Whale Admin',
+    },
+  },
+})

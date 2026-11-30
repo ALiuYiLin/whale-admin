@@ -51,6 +51,9 @@ lerna-debug.log*
 coverage
 .nyc_output
 
+# docs (vitepress-react) 构建缓存
+**/.vitepress-react/cache
+
 # IDEs and editors
 /.idea
 .project

@@ -18,6 +18,7 @@ whale-admin/
 │   └── .env*            # 环境变量模板
 ├── web/                 # 前端（Vue3 + Vite+，workspace 包 vue3-antdv-admin）
 │   └── src/
+├── docs/                # 项目文档站（vitepress-react）
 ├── package.json         # pnpm workspace 根
 ├── pnpm-workspace.yaml
 ├── pnpm-lock.yaml
@@ -26,7 +27,7 @@ whale-admin/
 └── LICENSE
 ```
 
-仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`packages/components` 是 React 组件库，`server` 是后端包，`web` 是前端包。也可以进入对应子目录直接执行该包的脚本。
+仓库使用 pnpm workspace 管理多包：根目录负责安装依赖与编排脚本，`packages/components` 是 React 组件库，`server` 是后端包，`web` 是前端包，`docs` 是文档站。也可以进入对应子目录直接执行该包的脚本。
 
 ## 演示地址
 
@@ -140,6 +141,16 @@ pnpm web:typecheck  # vue-tsc 类型检查
 ```
 
 前端请求 `/api/*`，由 Vite 代理转发到 `web/.env.development` 里的 `VITE_API_PROXY_TARGET`，默认指向本机后端 `http://localhost:7001/api`。代理会先去掉 `/api` 前缀再拼接 target，所以 target 必须带 `/api`；要临时连其他环境，可在 `web/.env.development.local`（已被 gitignore）里覆盖。
+
+## 项目文档
+
+`docs/` 是基于 vitepress-react（Vite + React）的文档站，包含项目指南和组件库演示：
+
+```bash
+pnpm docs:dev      # 开发服务器 http://localhost:5173
+pnpm docs:build    # 产物在 docs/.vitepress-react/dist
+pnpm docs:preview  # 预览构建产物
+```
 
 ## 数据库迁移
 

@@ -20,6 +20,9 @@
     "web:build": "pnpm --filter vue3-antdv-admin build",
     "web:typecheck": "pnpm --filter vue3-antdv-admin typecheck",
     "web:lint": "pnpm --filter vue3-antdv-admin lint",
+    "docs:dev": "pnpm --filter @whale-admin/docs dev",
+    "docs:build": "pnpm --filter @whale-admin/docs build",
+    "docs:preview": "pnpm --filter @whale-admin/docs preview",
     "migration:run": "pnpm --filter nest-admin migration:run",
     "migration:generate": "pnpm --filter nest-admin migration:generate",
     "migration:revert": "pnpm --filter nest-admin migration:revert"
