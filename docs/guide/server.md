@@ -16,6 +16,9 @@
 server/
 ├── src/
 │   ├── modules/        # auth / system / tools / todo 等业务模块
+│   ├── entities/       # 集中存放所有 @Entity
+│   ├── dto/            # 集中存放所有 DTO
+│   ├── model/          # 集中存放 Swagger / 响应模型
 │   ├── config/         # app / database / redis / security / swagger / mailer
 │   └── main.ts
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
@@ -23,6 +26,25 @@ server/
 ├── scripts/            # genEnvTypes
 └── .env*               # 环境变量模板与本地配置
 ```
+
+## 目录约定
+
+实体、DTO、模型按类型集中存放，业务模块只保留 controller / service / module 等入口文件：
+
+```text
+src/
+├── entities/           # 所有 @Entity（含 base.entity.ts 基类）
+├── dto/                # 所有请求/响应 DTO（含 pager/operator 通用 DTO）
+├── model/              # 所有 Swagger / 响应模型
+└── modules/<module>/
+    ├── x.controller.ts
+    ├── x.service.ts
+    └── x.module.ts
+```
+
+引用统一走别名，例如 `~/entities/user.entity`、`~/dto/user.dto`、`~/model/user.model`。
+
+TypeORM 的实体加载规则是 `dist/entities/**/*.entity{.ts,.js}`。
 
 ## 环境变量
 

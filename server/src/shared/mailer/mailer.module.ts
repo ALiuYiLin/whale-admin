@@ -5,7 +5,7 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handleba
 import { Module, Provider } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 
-import { ConfigKeyPaths, IAppConfig, IMailerConfig } from '~/config'
+import { ConfigKeyPaths, IAppConfig, IMailerConfig } from '~/config/index'
 
 import { MailerService } from './mailer.service'
 

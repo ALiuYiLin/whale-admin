@@ -6,8 +6,8 @@ import dayjs from 'dayjs'
 import { LessThan } from 'typeorm'
 
 import { CronOnce } from '~/common/decorators/cron-once.decorator'
-import { ConfigKeyPaths } from '~/config'
-import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
+import { ConfigKeyPaths } from '~/config/index'
+import { AccessTokenEntity } from '~/entities/access-token.entity'
 
 @Injectable()
 export class CronService {

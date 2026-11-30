@@ -7,13 +7,13 @@ import * as svgCaptcha from 'svg-captcha'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
+import { ImageCaptchaDto } from '~/dto/captcha.dto'
 import { genCaptchaImgKey } from '~/helper/genRedisKey'
-import { generateUUID } from '~/utils'
 
+import { ImageCaptcha } from '~/model/auth.model'
+
+import { generateUUID } from '~/utils/index'
 import { Public } from '../decorators/public.decorator'
-
-import { ImageCaptchaDto } from '../dto/captcha.dto'
-import { ImageCaptcha } from '../models/auth.model'
 
 @ApiTags('Captcha - 验证码模块')
 // @UseGuards(ThrottlerGuard)

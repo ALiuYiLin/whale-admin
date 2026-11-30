@@ -3,11 +3,11 @@ import { InjectRepository } from '@nestjs/typeorm'
 
 import { Like, Repository } from 'typeorm'
 
-import { paginate } from '~/helper/paginate'
-import { Pagination } from '~/helper/paginate/pagination'
-import { DictTypeEntity } from '~/modules/system/dict-type/dict-type.entity'
+import { DictTypeDto, DictTypeQueryDto } from '~/dto/dict-type.dto'
+import { DictTypeEntity } from '~/entities/dict-type.entity'
+import { paginate } from '~/helper/paginate/index'
 
-import { DictTypeDto, DictTypeQueryDto } from './dict-type.dto'
+import { Pagination } from '~/helper/paginate/pagination'
 
 @Injectable()
 export class DictTypeService {

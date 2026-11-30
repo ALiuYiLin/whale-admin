@@ -1,4 +1,4 @@
-import type { ConfigKeyPaths } from './config'
+import type { ConfigKeyPaths } from './config/index'
 import cluster from 'node:cluster'
 
 import path from 'node:path'

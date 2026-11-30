@@ -8,7 +8,7 @@ import { RedisOptions } from 'ioredis'
 
 import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
 
-import { ConfigKeyPaths, IRedisConfig } from '~/config'
+import { ConfigKeyPaths, IRedisConfig } from '~/config/index'
 import { CacheService } from './cache.service'
 import { RedisSubPub } from './redis-subpub'
 import { REDIS_PUBSUB } from './redis.constant'

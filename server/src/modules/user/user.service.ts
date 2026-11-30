@@ -9,27 +9,27 @@ import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { ErrorEnum } from '~/constants/error-code.constant'
 import { ROOT_ROLE_ID, ROOT_USER_ID, SYS_USER_INITPASSWORD } from '~/constants/system.constant'
+import { AccountUpdateDto } from '~/dto/account.dto'
+
+import { RegisterDto } from '~/dto/auth.dto'
+import { PasswordUpdateDto } from '~/dto/password.dto'
+import { UserDto, UserQueryDto, UserUpdateDto } from '~/dto/user.dto'
+import { AccessTokenEntity } from '~/entities/access-token.entity'
+import { DeptEntity } from '~/entities/dept.entity'
+
+import { RoleEntity } from '~/entities/role.entity'
+
+import { UserEntity } from '~/entities/user.entity'
 import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genOnlineUserKey } from '~/helper/genRedisKey'
-
-import { paginate } from '~/helper/paginate'
+import { paginate } from '~/helper/paginate/index'
 import { Pagination } from '~/helper/paginate/pagination'
-import { AccountUpdateDto } from '~/modules/auth/dto/account.dto'
-import { RegisterDto } from '~/modules/auth/dto/auth.dto'
+
+import { AccountInfo } from '~/model/user.model'
 import { QQService } from '~/shared/helper/qq.service'
-
-import { md5, randomValue } from '~/utils'
-
-import { AccessTokenEntity } from '../auth/entities/access-token.entity'
-import { DeptEntity } from '../system/dept/dept.entity'
+import { md5, randomValue } from '~/utils/index'
 import { ParamConfigService } from '../system/param-config/param-config.service'
-import { RoleEntity } from '../system/role/role.entity'
-
 import { UserStatus } from './constant'
 import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from './demo-admin.util'
-import { PasswordUpdateDto } from './dto/password.dto'
-import { UserDto, UserQueryDto, UserUpdateDto } from './dto/user.dto'
-import { UserEntity } from './user.entity'
-import { AccountInfo } from './user.model'
 
 @Injectable()
 export class UserService {

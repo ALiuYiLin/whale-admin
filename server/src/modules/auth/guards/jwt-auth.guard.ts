@@ -14,13 +14,13 @@ import { ExtractJwt } from 'passport-jwt'
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { AppConfig, IAppConfig, RouterWhiteList } from '~/config'
+import { AppConfig, IAppConfig, RouterWhiteList } from '~/config/index'
 import { ErrorEnum } from '~/constants/error-code.constant'
 import { genTokenBlacklistKey } from '~/helper/genRedisKey'
 
 import { AuthService } from '~/modules/auth/auth.service'
 
-import { checkIsDemoMode } from '~/utils'
+import { checkIsDemoMode } from '~/utils/index'
 
 import { AuthStrategy, PUBLIC_KEY } from '../auth.constant'
 import { TokenService } from '../services/token.service'

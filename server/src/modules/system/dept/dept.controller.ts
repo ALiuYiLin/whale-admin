@@ -8,11 +8,11 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
 import { ErrorEnum } from '~/constants/error-code.constant'
+import { DeptDto, DeptQueryDto } from '~/dto/dept.dto'
+import { DeptEntity } from '~/entities/dept.entity'
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-import { DeptEntity } from '~/modules/system/dept/dept.entity'
 
-import { DeptDto, DeptQueryDto } from './dept.dto'
+import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { DeptService } from './dept.service'
 
 export const permissions = definePermission('system:dept', {

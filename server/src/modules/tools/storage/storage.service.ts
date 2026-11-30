@@ -2,14 +2,14 @@ import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Between, Like, Repository } from 'typeorm'
 
-import { paginateRaw } from '~/helper/paginate'
+import { StorageCreateDto, StoragePageDto } from '~/dto/storage.dto'
+import { Storage } from '~/entities/storage.entity'
+import { UserEntity } from '~/entities/user.entity'
+import { paginateRaw } from '~/helper/paginate/index'
 import { PaginationTypeEnum } from '~/helper/paginate/interface'
 import { Pagination } from '~/helper/paginate/pagination'
-import { Storage } from '~/modules/tools/storage/storage.entity'
-import { UserEntity } from '~/modules/user/user.entity'
-import { deleteFile } from '~/utils'
 
-import { StorageCreateDto, StoragePageDto } from './storage.dto'
+import { deleteFile } from '~/utils/index'
 import { StorageInfo } from './storage.modal'
 
 @Injectable()

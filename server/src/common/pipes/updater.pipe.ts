@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common'
 import { REQUEST } from '@nestjs/core'
 
-import { OperatorDto } from '../dto/operator.dto'
+import { OperatorDto } from '~/dto/operator.dto'
 
 @Injectable()
 export class UpdaterPipe implements PipeTransform {

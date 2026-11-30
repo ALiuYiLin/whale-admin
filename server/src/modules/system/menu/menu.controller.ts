@@ -16,10 +16,10 @@ import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { definePermission, getDefinePermissions, Perm } from '~/modules/auth/decorators/permission.decorator'
+import { MenuDto, MenuQueryDto, MenuUpdateDto } from '~/dto/menu.dto'
 
-import { MenuDto, MenuQueryDto, MenuUpdateDto } from './menu.dto'
-import { MenuItemInfo } from './menu.model'
+import { MenuItemInfo } from '~/model/menu.model'
+import { definePermission, getDefinePermissions, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { MenuService } from './menu.service'
 
 export const permissions = definePermission('system:menu', {

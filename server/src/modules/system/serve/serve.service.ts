@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import * as si from 'systeminformation'
 
-import { Disk, ServeStatInfo } from './serve.model'
+import { Disk, ServeStatInfo } from '~/model/serve.model'
 
 @Injectable()
 export class ServeService {

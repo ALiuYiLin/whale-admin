@@ -3,17 +3,17 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { Pagination } from '~/helper/paginate/pagination'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-
 import {
   CaptchaLogQueryDto,
   LoginLogQueryDto,
   TaskLogQueryDto,
-} from './dto/log.dto'
-import { CaptchaLogEntity } from './entities/captcha-log.entity'
-import { TaskLogEntity } from './entities/task-log.entity'
-import { LoginLogInfo } from './models/log.model'
+} from '~/dto/log.dto'
+import { CaptchaLogEntity } from '~/entities/captcha-log.entity'
+
+import { TaskLogEntity } from '~/entities/task-log.entity'
+import { Pagination } from '~/helper/paginate/pagination'
+import { LoginLogInfo } from '~/model/log.model'
+import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { CaptchaLogService } from './services/captcha-log.service'
 import { LoginLogService } from './services/login-log.service'
 import { TaskLogService } from './services/task-log.service'

@@ -5,11 +5,11 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
+import { StorageDeleteDto, StoragePageDto } from '~/dto/storage.dto'
+
 import { Pagination } from '~/helper/paginate/pagination'
 
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-
-import { StorageDeleteDto, StoragePageDto } from './storage.dto'
 import { StorageInfo } from './storage.modal'
 import { StorageService } from './storage.service'
 

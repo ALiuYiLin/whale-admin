@@ -2,11 +2,11 @@ import { Injectable, NotFoundException } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 
-import { paginate } from '~/helper/paginate'
-import { Pagination } from '~/helper/paginate/pagination'
-import { TodoEntity } from '~/modules/todo/todo.entity'
+import { TodoDto, TodoQueryDto, TodoUpdateDto } from '~/dto/todo.dto'
+import { TodoEntity } from '~/entities/todo.entity'
+import { paginate } from '~/helper/paginate/index'
 
-import { TodoDto, TodoQueryDto, TodoUpdateDto } from './todo.dto'
+import { Pagination } from '~/helper/paginate/pagination'
 
 @Injectable()
 export class TodoService {

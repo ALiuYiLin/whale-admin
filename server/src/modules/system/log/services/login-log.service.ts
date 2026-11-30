@@ -5,13 +5,13 @@ import { Between, LessThan, Like, Repository } from 'typeorm'
 
 import { UAParser } from 'ua-parser-js'
 
-import { paginateRaw } from '~/helper/paginate'
+import { LoginLogQueryDto } from '~/dto/log.dto'
 
+import { LoginLogEntity } from '~/entities/login-log.entity'
+
+import { paginateRaw } from '~/helper/paginate/index'
+import { LoginLogInfo } from '~/model/log.model'
 import { getIpAddress } from '~/utils/ip.util'
-
-import { LoginLogQueryDto } from '../dto/log.dto'
-import { LoginLogEntity } from '../entities/login-log.entity'
-import { LoginLogInfo } from '../models/log.model'
 
 async function parseLoginLog(e: any, parser: UAParser): Promise<LoginLogInfo> {
   const uaResult = parser.setUA(e.login_log_ua).getResult()

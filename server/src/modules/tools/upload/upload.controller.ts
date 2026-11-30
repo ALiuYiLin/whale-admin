@@ -3,11 +3,11 @@ import { ApiBody, ApiConsumes, ApiOperation, ApiTags } from '@nestjs/swagger'
 import { FastifyRequest } from 'fastify'
 
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
+import { FileUploadDto } from '~/dto/upload.dto'
+
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-
-import { FileUploadDto } from './upload.dto'
 import { UploadService } from './upload.service'
 
 export const permissions = definePermission('upload', {

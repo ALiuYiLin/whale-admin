@@ -5,11 +5,11 @@ import { Throttle, ThrottlerGuard } from '@nestjs/throttler'
 
 import { Ip } from '~/common/decorators/http.decorator'
 
+import { SendEmailCodeDto } from '~/dto/captcha.dto'
+
 import { MailerService } from '~/shared/mailer/mailer.service'
 
 import { Public } from '../decorators/public.decorator'
-
-import { SendEmailCodeDto } from '../dto/captcha.dto'
 
 @ApiTags('Auth - 认证模块')
 @UseGuards(ThrottlerGuard)

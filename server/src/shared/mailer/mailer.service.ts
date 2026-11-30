@@ -7,9 +7,9 @@ import Redis from 'ioredis'
 
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { AppConfig, IAppConfig } from '~/config'
+import { AppConfig, IAppConfig } from '~/config/index'
 import { ErrorEnum } from '~/constants/error-code.constant'
-import { randomValue } from '~/utils'
+import { randomValue } from '~/utils/index'
 
 @Injectable()
 export class MailerService {

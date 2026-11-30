@@ -5,15 +5,15 @@ import { FastifyRequest } from 'fastify'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
+import { AccountMenus, AccountUpdateDto } from '~/dto/account.dto'
+import { PasswordUpdateDto } from '~/dto/password.dto'
+
+import { AccountInfo } from '~/model/user.model'
+
 import { AllowAnon } from '~/modules/auth/decorators/allow-anon.decorator'
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
-
-import { PasswordUpdateDto } from '~/modules/user/dto/password.dto'
-
-import { AccountInfo } from '../../user/user.model'
 import { UserService } from '../../user/user.service'
 import { AuthService } from '../auth.service'
-import { AccountMenus, AccountUpdateDto } from '../dto/account.dto'
 import { JwtAuthGuard } from '../guards/jwt-auth.guard'
 
 @ApiTags('Account - 账户模块')

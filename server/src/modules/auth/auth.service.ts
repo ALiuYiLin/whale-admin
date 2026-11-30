@@ -6,13 +6,13 @@ import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
 
-import { AppConfig, IAppConfig, ISecurityConfig, SecurityConfig } from '~/config'
+import { AppConfig, IAppConfig, ISecurityConfig, SecurityConfig } from '~/config/index'
 import { ErrorEnum } from '~/constants/error-code.constant'
 import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genTokenBlacklistKey } from '~/helper/genRedisKey'
 
 import { UserService } from '~/modules/user/user.service'
 
-import { md5 } from '~/utils'
+import { md5 } from '~/utils/index'
 
 import { LoginLogService } from '../system/log/services/login-log.service'
 import { MenuService } from '../system/menu/menu.service'

@@ -5,7 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 
 import { DataSource, LoggerOptions } from 'typeorm'
 
-import { ConfigKeyPaths, IDatabaseConfig } from '~/config'
+import { ConfigKeyPaths, IDatabaseConfig } from '~/config/index'
 
 import { env } from '~/global/env'
 

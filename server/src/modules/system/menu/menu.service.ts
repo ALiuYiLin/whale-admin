@@ -9,15 +9,15 @@ import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { RedisKeys } from '~/constants/cache.constant'
 import { ErrorEnum } from '~/constants/error-code.constant'
+import { MenuDto, MenuQueryDto, MenuUpdateDto } from '~/dto/menu.dto'
+import { MenuEntity } from '~/entities/menu.entity'
 import { genAuthPermKey, genAuthTokenKey } from '~/helper/genRedisKey'
-import { SseService } from '~/modules/sse/sse.service'
-import { MenuEntity } from '~/modules/system/menu/menu.entity'
 
-import { deleteEmptyChildren, generatorMenu, generatorRouters } from '~/utils'
+import { SseService } from '~/modules/sse/sse.service'
+
+import { deleteEmptyChildren, generatorMenu, generatorRouters } from '~/utils/index'
 
 import { RoleService } from '../role/role.service'
-
-import { MenuDto, MenuQueryDto, MenuUpdateDto } from './menu.dto'
 
 @Injectable()
 export class MenuService {

@@ -2,10 +2,10 @@ import { INestApplication, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 
+import { CommonEntity } from '~/entities/base.entity'
+import { ResOp, TreeResult } from '~/model/response.model'
 import { API_SECURITY_AUTH } from './common/decorators/swagger.decorator'
-import { CommonEntity } from './common/entity/common.entity'
-import { ResOp, TreeResult } from './common/model/response.model'
-import { ConfigKeyPaths, IAppConfig, ISwaggerConfig } from './config'
+import { ConfigKeyPaths, IAppConfig, ISwaggerConfig } from './config/index'
 import { Pagination } from './helper/paginate/pagination'
 
 export function setupSwagger(

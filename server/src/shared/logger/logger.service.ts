@@ -5,7 +5,7 @@ import { ConfigService } from '@nestjs/config'
 
 import { config, createLogger, format, transports } from 'winston'
 
-import { ConfigKeyPaths } from '~/config'
+import { ConfigKeyPaths } from '~/config/index'
 
 import 'winston-daily-rotate-file'
 

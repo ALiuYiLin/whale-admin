@@ -14,7 +14,7 @@ import { Reflector } from '@nestjs/core'
 import { catchError, tap } from 'rxjs'
 
 import { CacheService } from '~/shared/redis/cache.service'
-import { hashString } from '~/utils'
+import { hashString } from '~/utils/index'
 import { getIp } from '~/utils/ip.util'
 import { getRedisKey } from '~/utils/redis.util'
 

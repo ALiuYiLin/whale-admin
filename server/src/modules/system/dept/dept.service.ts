@@ -5,12 +5,12 @@ import { Repository, TreeRepository } from 'typeorm'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { ErrorEnum } from '~/constants/error-code.constant'
-import { DeptEntity } from '~/modules/system/dept/dept.entity'
-import { UserEntity } from '~/modules/user/user.entity'
+import { DeptDto, DeptQueryDto } from '~/dto/dept.dto'
+import { DeptEntity } from '~/entities/dept.entity'
+
+import { UserEntity } from '~/entities/user.entity'
 
 import { deleteEmptyChildren } from '~/utils/list2tree.util'
-
-import { DeptDto, DeptQueryDto } from './dept.dto'
 
 @Injectable()
 export class DeptService {
