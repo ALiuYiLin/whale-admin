@@ -96,36 +96,6 @@ export async function paginateRaw<T>(
   })
 }
 
-export async function paginateRawAndEntities<T>(
-  queryBuilder: SelectQueryBuilder<T>,
-  options: IPaginationOptions,
-): Promise<[Pagination<T>, Partial<T>[]]> {
-  const [page, limit, paginationType] = resolveOptions(options)
-
-  const promises: [
-    Promise<{ entities: T[], raw: T[] }>,
-    Promise<number> | undefined,
-  ] = [
-    (paginationType === PaginationTypeEnum.LIMIT_AND_OFFSET
-      ? queryBuilder.limit(limit).offset((page - 1) * limit)
-      : queryBuilder.take(limit).skip((page - 1) * limit)
-    ).getRawAndEntities<T>(),
-    queryBuilder.getCount(),
-  ]
-
-  const [itemObject, total] = await Promise.all(promises)
-
-  return [
-    createPaginationObject<T>({
-      items: itemObject.entities,
-      totalItems: total,
-      currentPage: page,
-      limit,
-    }),
-    itemObject.raw,
-  ]
-}
-
 export async function paginate<T extends ObjectLiteral>(
   repository: Repository<T>,
   options: IPaginationOptions,

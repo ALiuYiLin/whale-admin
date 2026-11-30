@@ -45,18 +45,6 @@ export class AccountUpdateDto {
   remark: string
 }
 
-export class ResetPasswordDto {
-  @ApiProperty({ description: '临时token', example: 'uuid' })
-  @IsString()
-  accessToken: string
-
-  @ApiProperty({ description: '密码', example: 'a123456' })
-  @IsString()
-  @Matches(/^\S*(?=\S{6})(?=\S*\d)(?=\S*[A-Z])\S*$/i)
-  @MinLength(6)
-  password: string
-}
-
 export class MenuMeta extends PartialType(OmitType(MenuEntity, ['parentId', 'createdAt', 'updatedAt', 'id', 'roles', 'path', 'name'] as const)) {
   title: string
 }

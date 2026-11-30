@@ -74,10 +74,4 @@ export class DeptController {
 
     await this.deptService.delete(id)
   }
-
-  // @Post('move')
-  // @ApiOperation({ summary: '部门移动排序' })
-  // async move(@Body() dto: MoveDeptDto): Promise<void> {
-  //   await this.deptService.move(dto.depts);
-  // }
 }

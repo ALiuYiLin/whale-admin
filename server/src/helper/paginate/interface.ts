@@ -18,10 +18,3 @@ export interface IPaginationMeta extends ObjectLiteral {
   totalPages?: number
   currentPage: number
 }
-
-export interface IPaginationLinks {
-  first?: string
-  previous?: string
-  next?: string
-  last?: string
-}

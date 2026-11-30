@@ -6,9 +6,6 @@ export const isMainProcess = cluster.isPrimary || isMainCluster
 
 export const isDev = process.env.NODE_ENV === 'development'
 
-export const isTest = !!process.env.TEST
-export const cwd = process.cwd()
-
 /**
  * 基础类型接口
  */
@@ -32,10 +29,6 @@ function formatValue<T extends BaseType = string>(key: string, defaultValue: T, 
 }
 
 export function env(key: string, defaultValue: string = '') {
-  return formatValue(key, defaultValue)
-}
-
-export function envString(key: string, defaultValue: string = '') {
   return formatValue(key, defaultValue)
 }
 

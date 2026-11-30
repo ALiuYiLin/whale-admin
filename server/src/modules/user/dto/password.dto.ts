@@ -28,12 +28,3 @@ export class UserPasswordDto {
   })
   password: string
 }
-
-export class UserExistDto {
-  @ApiProperty({ description: '登录账号' })
-  @IsString()
-  @Matches(/^[\w-]{4,16}$/)
-  @MinLength(6)
-  @MaxLength(20)
-  username: string
-}

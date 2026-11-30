@@ -22,5 +22,3 @@ export const Roles = {
   USER: 'user',
   // GUEST: 'guest',
 } as const
-
-export type Role = (typeof Roles)[keyof typeof Roles]

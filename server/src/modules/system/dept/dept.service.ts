@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
-import { InjectEntityManager, InjectRepository } from '@nestjs/typeorm'
+import { InjectRepository } from '@nestjs/typeorm'
 import { isEmpty } from 'lodash'
-import { EntityManager, Repository, TreeRepository } from 'typeorm'
+import { Repository, TreeRepository } from 'typeorm'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { ErrorEnum } from '~/constants/error-code.constant'
@@ -10,7 +10,7 @@ import { UserEntity } from '~/modules/user/user.entity'
 
 import { deleteEmptyChildren } from '~/utils/list2tree.util'
 
-import { DeptDto, DeptQueryDto, MoveDept } from './dept.dto'
+import { DeptDto, DeptQueryDto } from './dept.dto'
 
 @Injectable()
 export class DeptService {
@@ -19,7 +19,6 @@ export class DeptService {
     private userRepository: Repository<UserEntity>,
     @InjectRepository(DeptEntity)
     private deptRepository: TreeRepository<DeptEntity>,
-    @InjectEntityManager() private entityManager: EntityManager,
   ) {}
 
   async list(): Promise<DeptEntity[]> {
@@ -71,15 +70,6 @@ export class DeptService {
 
   async delete(id: number): Promise<void> {
     await this.deptRepository.delete(id)
-  }
-
-  /**
-   * 移动排序
-   */
-  async move(depts: MoveDept[]): Promise<void> {
-    await this.entityManager.transaction(async (manager) => {
-      await manager.save(depts)
-    })
   }
 
   /**

@@ -12,11 +12,3 @@ export const Ip = createParamDecorator((_, context: ExecutionContext) => {
   const request = context.switchToHttp().getRequest<FastifyRequest>()
   return getIp(request)
 })
-
-/**
- * 快速获取request path，并不包括url params
- */
-export const Uri = createParamDecorator((_, context: ExecutionContext) => {
-  const request = context.switchToHttp().getRequest<FastifyRequest>()
-  return request.routeOptions?.url
-})
