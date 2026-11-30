@@ -48,7 +48,6 @@
   "dependencies": {
     "@ant-design/icons-vue": "~7.0.1",
     "@iconify/vue": "^5.0.4",
-    "@tinymce/tinymce-vue": "^6.3.0",
     "@vueuse/core": "^15.0.0",
     "ant-design-vue": "~4.2.6",
     "axios": "^1.20.0",
@@ -61,10 +60,8 @@
     "nprogress": "~1.0.0-1",
     "pinia": "~4.1.0",
     "pinia-plugin-persistedstate": "^4.7.1",
-    "qiniu-js": "^3.4.4",
     "qs": "^6.16.1",
     "sortablejs": "^1.15.7",
-    "tinymce": "^8.10.0",
     "vue": "~3.5.44",
     "vue-echarts": "^8.3.2",
     "vue-i18n": "^11.4.16",

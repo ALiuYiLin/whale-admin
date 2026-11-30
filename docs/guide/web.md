@@ -39,7 +39,3 @@ pnpm web:build
 ```
 
 `web/.env.production` 默认 `VITE_BASE_API_URL=/api`、`VITE_BASE_URL=/`；部署到子路径时修改 `VITE_BASE_URL`。
-
-## 富文本编辑器
-
-邮件工具页使用 TinyMCE，皮肤资源放在 `web/public/tinymce-resource/`，开发与构建都由 Vite 直接提供，无需额外插件。

@@ -1,13 +1,11 @@
 import type packageJSON from '../package.json';
 import type { ComponentRenderProxy, VNode, VNodeChild, PropType as VuePropType } from 'vue';
-import type { TinyMCE } from 'tinymce';
 
 declare global {
   const __APP_INFO__: {
     pkg: typeof packageJSON;
     lastBuildTime: string;
   };
-  const tinymce: TinyMCE;
 
   // declare interface Window {
   //   // Global vue app instance

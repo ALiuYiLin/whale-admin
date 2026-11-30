@@ -15,7 +15,7 @@
 ```text
 server/
 ├── src/
-│   ├── modules/        # auth / system / tools / todo / netdisk 等业务模块
+│   ├── modules/        # auth / system / tools / todo 等业务模块
 │   ├── config/         # app / database / redis / security / swagger / mailer / oss
 │   ├── migrations/     # TypeORM 迁移
 │   └── main.ts

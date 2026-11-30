@@ -19,11 +19,8 @@ import * as systemOnline from './systemOnline';
 import * as systemSse from './systemSse';
 import * as systemServe from './systemServe';
 import * as toolsStorage from './toolsStorage';
-import * as systemEmail from './systemEmail';
 import * as toolsUpload from './toolsUpload';
 import * as health from './health';
-import * as netDiskManage from './netDiskManage';
-import * as netDiskOverview from './netDiskOverview';
 import * as businessTodo from './businessTodo';
 export default {
   auth,
@@ -43,10 +40,7 @@ export default {
   systemSse,
   systemServe,
   toolsStorage,
-  systemEmail,
   toolsUpload,
   health,
-  netDiskManage,
-  netDiskOverview,
   businessTodo,
 };
