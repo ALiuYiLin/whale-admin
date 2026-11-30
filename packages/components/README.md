@@ -2,6 +2,8 @@
 
 基于 **React + TypeScript + shadcn/ui 风格**的组件库，使用 **Rollup** 打包（ESM + CJS + d.ts + 编译后的 CSS）。样式为原生 CSS + 设计令牌，颜色/圆角/字号取自 `UI/pen/ui.pen` 的 variables。
 
+> 新增组件的完整步骤与注意事项见 [`SKILL.md`](./SKILL.md)。
+
 ## 目录结构
 
 ```text
