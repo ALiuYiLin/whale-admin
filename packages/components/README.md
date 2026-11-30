@@ -7,7 +7,7 @@
 ```text
 packages/components/
 ├── src/
-│   ├── components/      # button / input / label / textarea / card / badge / dialog
+│   ├── components/      # button / input / label / textarea / card / badge / dialog / sidebar
 │   ├── lib/utils.ts     # cn()
 │   ├── styles/
 │   │   ├── tokens.css   # 设计令牌（颜色、圆角、字体、阴影）

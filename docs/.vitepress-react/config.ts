@@ -34,6 +34,7 @@ export default defineConfig({
             { text: 'Card 卡片', link: '/components/card' },
             { text: 'Badge 徽标', link: '/components/badge' },
             { text: 'Dialog 对话框', link: '/components/dialog' },
+            { text: 'Sidebar 侧边栏', link: '/components/sidebar' },
           ],
         },
       ],

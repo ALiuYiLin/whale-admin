@@ -1,0 +1,326 @@
+.whale-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  height: 100%;
+  background: var(--whale-surface);
+  border-right: 1px solid var(--whale-line);
+  color: var(--whale-text);
+  font-family: var(--whale-font);
+  transition: width 0.18s ease;
+}
+
+.whale-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: none;
+  height: 76px;
+  padding: 0 18px;
+}
+
+.whale-sidebar__brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--whale-radius-md);
+  background: var(--whale-accent-soft);
+  color: var(--whale-accent);
+}
+
+.whale-sidebar__brand-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.whale-sidebar__brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.whale-sidebar__brand-name {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--whale-text);
+  white-space: nowrap;
+}
+
+.whale-sidebar__brand-sub {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--whale-text-3);
+  white-space: nowrap;
+}
+
+.whale-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  min-height: 0;
+  padding: 4px 12px;
+  overflow-y: auto;
+}
+
+.whale-sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.whale-sidebar__group-label {
+  padding: 14px 10px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: var(--whale-text-3);
+  white-space: nowrap;
+}
+
+.whale-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--whale-text-2);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.whale-sidebar__item:hover {
+  background: var(--whale-surface-2);
+  color: var(--whale-text);
+}
+
+.whale-sidebar__item:focus-visible {
+  outline: none;
+  box-shadow: var(--whale-ring);
+}
+
+.whale-sidebar__item-indicator {
+  flex: none;
+  width: 3px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--whale-accent);
+  visibility: hidden;
+}
+
+.whale-sidebar__item[data-active='true'] {
+  background: var(--whale-accent-soft);
+  color: var(--whale-accent);
+  font-weight: 600;
+}
+
+.whale-sidebar__item[data-active='true'] .whale-sidebar__item-indicator {
+  visibility: visible;
+}
+
+.whale-sidebar__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--whale-text-3);
+}
+
+.whale-sidebar__item-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.whale-sidebar__item[data-active='true'] .whale-sidebar__item-icon {
+  color: var(--whale-accent);
+}
+
+.whale-sidebar__item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.whale-sidebar__item-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--whale-radius-pill);
+  background: var(--whale-surface-2);
+  color: var(--whale-accent);
+  font-family: var(--whale-font-num);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.whale-sidebar__spacer {
+  flex: 1;
+}
+
+.whale-sidebar__status-wrap {
+  flex: none;
+  padding: 0 14px 12px;
+}
+
+.whale-sidebar__status {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: var(--whale-radius-md);
+  background: var(--whale-surface-2);
+}
+
+.whale-sidebar__status-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--whale-text-2);
+}
+
+.whale-sidebar__status-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--whale-accent);
+}
+
+.whale-sidebar__status-desc {
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--whale-text-3);
+}
+
+.whale-sidebar__footer {
+  flex: none;
+  padding: 12px 16px;
+  border-top: 1px solid var(--whale-line);
+}
+
+.whale-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.whale-sidebar__user:focus-visible {
+  outline: none;
+  box-shadow: var(--whale-ring);
+}
+
+.whale-sidebar__avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--whale-radius-pill);
+  background: var(--whale-accent-soft);
+  color: var(--whale-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.whale-sidebar__user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.whale-sidebar__user-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--whale-text);
+  white-space: nowrap;
+}
+
+.whale-sidebar__user-role {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--whale-text-3);
+  white-space: nowrap;
+}
+
+.whale-sidebar__user-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--whale-text-3);
+}
+
+/* 折叠态 */
+.whale-sidebar[data-collapsed='true'] {
+  width: 72px;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__brand-text,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__group-label,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__item-label,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__item-badge,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__status-wrap,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__user-meta,
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__user-chevron {
+  display: none;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__nav {
+  padding: 4px 8px;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__item {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__item-indicator {
+  display: none;
+}
+
+.whale-sidebar[data-collapsed='true'] .whale-sidebar__footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}

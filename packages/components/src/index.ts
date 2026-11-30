@@ -25,4 +25,20 @@ export {
 } from './components/dialog'
 export { Input } from './components/input'
 export { Label } from './components/label'
+export {
+  Sidebar,
+  SidebarBrand,
+  SidebarGroup,
+  SidebarItem,
+  SidebarNav,
+  SidebarSpacer,
+  SidebarStatus,
+  SidebarUser,
+  type SidebarBrandProps,
+  type SidebarGroupProps,
+  type SidebarItemProps,
+  type SidebarProps,
+  type SidebarStatusProps,
+  type SidebarUserProps,
+} from './components/sidebar'
 export { Textarea } from './components/textarea'

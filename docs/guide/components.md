@@ -79,5 +79,6 @@ export function App() {
 | `Card` | 卡片容器及分区 |
 | `Badge` | 状态徽标（默认/次级/危险/描边/success/warning/info，可带圆点） |
 | `Dialog` | 弹窗及配套子组件 |
+| `Sidebar` | 侧边导航：品牌区、分组、菜单项、状态卡、用户区，`collapsed` 折叠 |
 
 具体用法与在线效果见 [组件总览](/components/)。

@@ -13,6 +13,7 @@
 | `Card` | 卡片容器（Header/Title/Description/Content/Footer/Action） | [Card](./card) |
 | `Badge` | 徽标，支持状态色与圆点 | [Badge](./badge) |
 | `Dialog` | 对话框（Trigger/Content/Header/Title/Description/Footer/Close） | [Dialog](./dialog) |
+| `Sidebar` | 侧边导航（品牌区/分组/菜单项/状态卡/用户区，支持折叠） | [Sidebar](./sidebar) |
 
 ## 快速使用
 
