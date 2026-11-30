@@ -1,6 +1,6 @@
 # 组件总览
 
-`@whale-admin/components` 是一套 **React 19 + shadcn/ui 风格**的组件库，使用 Radix UI 原语 + Tailwind v4 实现，通过 Rollup 打包为 ESM / CJS，并附带编译好的 `style.css`。
+`@whale-admin/components` 是一套 **React 19 + shadcn/ui 风格**的组件库，使用 Radix UI 原语 + 自研 CSS 设计令牌（颜色、圆角、字号取自 `UI/pen/ui.pen`）实现，通过 Rollup 打包为 ESM / CJS，并附带编译好的 `style.css`。
 
 ## 组件列表
 
@@ -11,7 +11,7 @@
 | `Textarea` | 多行文本域 | [Textarea](./textarea) |
 | `Label` | 表单标签，基于 Radix Label | [Label](./label) |
 | `Card` | 卡片容器（Header/Title/Description/Content/Footer/Action） | [Card](./card) |
-| `Badge` | 徽标 | [Badge](./badge) |
+| `Badge` | 徽标，支持状态色与圆点 | [Badge](./badge) |
 | `Dialog` | 对话框（Trigger/Content/Header/Title/Description/Footer/Close） | [Dialog](./dialog) |
 
 ## 快速使用

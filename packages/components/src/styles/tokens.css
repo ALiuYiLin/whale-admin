@@ -1,0 +1,104 @@
+/**
+ * 设计令牌（来源：UI/pen/ui.pen 的 variables）
+ * 颜色、圆角、字号、阴影统一收敛在这里，组件样式只引用变量。
+ */
+:root {
+  /* 基础色板 */
+  --whale-bg: #f5f6f8;
+  --whale-surface: #ffffff;
+  --whale-surface-2: #fafbfb;
+  --whale-line: #e4e7ec;
+  --whale-line-strong: #d0d5dd;
+  --whale-text: #101828;
+  --whale-text-2: #475467;
+  --whale-text-3: #667085;
+
+  /* 品牌色 */
+  --whale-accent: #0e7c66;
+  --whale-accent-2: #0a5e4d;
+  --whale-accent-soft: #e7f4f0;
+  --whale-accent-mid: #a6d3c4;
+  --whale-mint: #4fd1ac;
+
+  /* 状态色 */
+  --whale-ok: #067647;
+  --whale-ok-soft: #dcfae6;
+  --whale-warn: #b54708;
+  --whale-warn-soft: #fef0c7;
+  --whale-bad: #b42318;
+  --whale-bad-soft: #fee4e2;
+  --whale-info: #175cd3;
+  --whale-info-soft: #eff8ff;
+
+  /* 深色区域（侧栏 / 暗色主题） */
+  --whale-ink: #0f1b18;
+  --whale-ink-2: #16241f;
+  --whale-ink-3: #1c3a31;
+  --whale-ink-text: #a9bbb4;
+  --whale-ink-muted: #6e857d;
+
+  /* 字体 */
+  --whale-font: 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --whale-font-num: Inter, 'SF Pro Text', system-ui, -apple-system, sans-serif;
+
+  /* 圆角 */
+  --whale-radius-sm: 6px;
+  --whale-radius-control: 7px;
+  --whale-radius-md: 10px;
+  --whale-radius-lg: 14px;
+  --whale-radius-pill: 999px;
+  --whale-radius-card: 12px;
+
+  /* 阴影 / 焦点环 */
+  --whale-shadow-card: 0 1px 2px rgb(16 24 40 / 4%);
+  --whale-shadow-pop: 0 16px 40px rgb(16 24 40 / 16%);
+  --whale-ring: 0 0 0 3px rgb(14 124 102 / 18%);
+
+  /* 兼容 shadcn 语义变量，方便使用方复用 */
+  --background: var(--whale-bg);
+  --foreground: var(--whale-text);
+  --card: var(--whale-surface);
+  --card-foreground: var(--whale-text);
+  --popover: var(--whale-surface);
+  --popover-foreground: var(--whale-text);
+  --primary: var(--whale-accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--whale-accent-soft);
+  --secondary-foreground: var(--whale-accent-2);
+  --muted: var(--whale-surface-2);
+  --muted-foreground: var(--whale-text-3);
+  --accent: var(--whale-accent-soft);
+  --accent-foreground: var(--whale-accent-2);
+  --destructive: var(--whale-bad);
+  --destructive-foreground: #ffffff;
+  --border: var(--whale-line);
+  --input: var(--whale-line-strong);
+  --ring: var(--whale-accent);
+  --radius: var(--whale-radius-md);
+}
+
+.dark {
+  --whale-bg: var(--whale-ink);
+  --whale-surface: var(--whale-ink-2);
+  --whale-surface-2: var(--whale-ink-3);
+  --whale-line: #22352e;
+  --whale-line-strong: #2f4d43;
+  --whale-text: #eaf2ef;
+  --whale-text-2: var(--whale-ink-text);
+  --whale-text-3: var(--whale-ink-muted);
+
+  --whale-accent: var(--whale-mint);
+  --whale-accent-2: var(--whale-accent-mid);
+  --whale-accent-soft: rgb(79 209 172 / 14%);
+
+  --whale-ok: #6ce9a6;
+  --whale-ok-soft: rgb(6 118 71 / 24%);
+  --whale-warn: #fec84b;
+  --whale-warn-soft: rgb(181 71 8 / 24%);
+  --whale-bad: #fda29b;
+  --whale-bad-soft: rgb(180 35 24 / 24%);
+  --whale-info: #84caff;
+  --whale-info-soft: rgb(23 92 211 / 24%);
+
+  --whale-ring: 0 0 0 3px rgb(79 209 172 / 24%);
+}

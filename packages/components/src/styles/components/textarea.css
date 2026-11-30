@@ -1,0 +1,39 @@
+.whale-textarea {
+  display: block;
+  width: 100%;
+  min-height: 74px;
+  padding: 8px 10px;
+  border: 1px solid var(--whale-line-strong);
+  border-radius: var(--whale-radius-control);
+  background: var(--whale-surface);
+  color: var(--whale-text);
+  font-family: var(--whale-font);
+  font-size: 12.5px;
+  line-height: 1.6;
+  resize: vertical;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.whale-textarea::placeholder {
+  color: var(--whale-text-3);
+}
+
+.whale-textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--whale-accent-mid);
+}
+
+.whale-textarea:focus {
+  outline: none;
+  border-color: var(--whale-accent);
+  box-shadow: var(--whale-ring);
+}
+
+.whale-textarea:disabled {
+  background: var(--whale-surface-2);
+  border-color: var(--whale-line);
+  color: var(--whale-text-3);
+  cursor: not-allowed;
+}

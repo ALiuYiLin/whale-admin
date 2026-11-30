@@ -7,12 +7,12 @@
 | 能力 | 方案 |
 | --- | --- |
 | 组件实现 | React 19 + Radix UI 原语（dialog / label / slot） |
-| 样式 | Tailwind CSS v4 + shadcn 主题变量（`:root` / `.dark`） |
+| 样式 | 原生 CSS + 设计令牌（`UI/pen/ui.pen` 的 variables：accent `#0E7C66`、line `#E4E7EC`、圆角 7/10/14 等） |
 | 变体 | `class-variance-authority` |
 | className 合并 | `clsx` + `tailwind-merge` |
 | 打包 | Rollup + `rollup-plugin-esbuild` |
 | 类型 | `tsc` 生成 `.d.ts` |
-| 样式产物 | Tailwind v4 CLI 编译为 `dist/style.css` |
+| 样式产物 | Lightning CSS 打包压缩为 `dist/style.css` |
 
 ## 构建
 
@@ -52,31 +52,32 @@ export function App() {
 ```
 
 - `react` / `react-dom` 是 peerDependency（支持 18 / 19），由使用方安装。
-- `style.css` 包含组件用到的全部工具类与主题变量；暗色主题只需在根元素加 `.dark`。
-- 所有组件都支持 `className`，可用 `cn()` 合并自定义类。
+- `style.css` 包含组件样式与设计令牌，整体使用 `whale-` 前缀的类名（如 `whale-button`）；暗色主题只需在根元素加 `.dark`。
+- 所有组件都接受 `className`，可用 `cn()` 合并自定义类。
 
 ## 主题定制
 
-在 `style.css` 之后覆盖 CSS 变量即可：
+在 `style.css` 之后覆盖 `--whale-*` 变量即可：
 
 ```css
 :root {
-  --primary: oklch(0.6 0.2 250);
-  --radius: 0.75rem;
+  --whale-accent: #0e7c66;
+  --whale-radius-control: 7px;
+  --whale-font: 'Noto Sans SC', system-ui, sans-serif;
 }
 ```
 
-变量定义见 `packages/components/src/styles/globals.css`。
+完整令牌见 `packages/components/src/styles/tokens.css`；每个组件的样式在 `packages/components/src/styles/components/*.css`。
 
 ## 组件列表
 
 | 组件 | 说明 |
 | --- | --- |
-| `Button` | 6 种变体 + 4 种尺寸，支持 `asChild` |
+| `Button` | 7 种变体（default/neutral/secondary/outline/ghost/destructive/link）+ 4 种尺寸，支持 `asChild` |
 | `Input` / `Textarea` | 表单输入 |
 | `Label` | 基于 Radix Label |
 | `Card` | 卡片容器及分区 |
-| `Badge` | 状态徽标 |
+| `Badge` | 状态徽标（默认/次级/危险/描边/success/warning/info，可带圆点） |
 | `Dialog` | 弹窗及配套子组件 |
 
 具体用法与在线效果见 [组件总览](/components/)。

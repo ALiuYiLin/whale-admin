@@ -20,7 +20,7 @@ whale-admin/
 | --- | --- |
 | `server` | NestJS 11、TypeORM、MySQL 8、Redis、Bull、Socket.IO |
 | `web` | Vue 3、Ant Design Vue、Vite+（`vp`）、Pinia、UnoCSS |
-| `packages/components` | React 19、TypeScript、Radix UI、Tailwind v4、Rollup |
+| `packages/components` | React 19、TypeScript、Radix UI、设计令牌 + 原生 CSS、Rollup |
 | `docs` | vitepress-react（Vite + React 驱动的文档站） |
 
 ## 环境要求

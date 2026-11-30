@@ -1,0 +1,63 @@
+.whale-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--whale-line);
+  border-radius: var(--whale-radius-card);
+  background: var(--whale-surface);
+  box-shadow: var(--whale-shadow-card);
+  color: var(--whale-text);
+  font-family: var(--whale-font);
+}
+
+.whale-card__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 12px;
+  padding: 18px 20px 0;
+}
+
+.whale-card__title {
+  grid-column: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--whale-text);
+}
+
+.whale-card__description {
+  grid-column: 1;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--whale-text-3);
+}
+
+.whale-card__action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+}
+
+.whale-card__content {
+  padding: 18px 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--whale-text-2);
+}
+
+.whale-card__header + .whale-card__content {
+  padding-top: 14px;
+}
+
+.whale-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 18px;
+}
+
+.whale-card__content + .whale-card__footer {
+  padding-top: 0;
+}

@@ -1,0 +1,25 @@
+.whale-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--whale-font);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--whale-text-2);
+  user-select: none;
+}
+
+/* 父级标记禁用时，标签降级 */
+[data-disabled='true'] .whale-label,
+.whale-label[data-disabled='true'] {
+  color: var(--whale-text-3);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* 紧邻禁用控件时也可自动降级 */
+.whale-label:has(+ :disabled) {
+  color: var(--whale-text-3);
+  opacity: 0.7;
+}

@@ -1,0 +1,147 @@
+.whale-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--whale-radius-control);
+  font-family: var(--whale-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.whale-button svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.whale-button:focus-visible {
+  outline: none;
+  box-shadow: var(--whale-ring);
+}
+
+.whale-button:disabled,
+.whale-button[aria-disabled='true'] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* 尺寸 */
+.whale-button--md {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.whale-button--sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.whale-button--lg {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+.whale-button--icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+
+.whale-button--sm.whale-button--icon {
+  width: 30px;
+  height: 30px;
+}
+
+/* 变体：品牌绿（设计里的“确定 / 登录”） */
+.whale-button--default {
+  background: var(--whale-accent);
+  color: #ffffff;
+}
+
+.whale-button--default:hover {
+  background: var(--whale-accent-2);
+}
+
+/* 变体：深色中性（设计里的“查询”） */
+.whale-button--neutral {
+  background: var(--whale-text);
+  color: var(--whale-surface);
+}
+
+.whale-button--neutral:hover {
+  background: var(--whale-text-2);
+}
+
+/* 变体：浅绿底（次级操作） */
+.whale-button--secondary {
+  background: var(--whale-accent-soft);
+  color: var(--whale-accent-2);
+}
+
+.whale-button--secondary:hover {
+  background: var(--whale-accent-mid);
+  color: var(--whale-accent-2);
+}
+
+/* 变体：描边（“取消 / 导出”） */
+.whale-button--outline {
+  background: var(--whale-surface);
+  border-color: var(--whale-line-strong);
+  color: var(--whale-text-2);
+}
+
+.whale-button--outline:hover {
+  background: var(--whale-surface-2);
+  color: var(--whale-text);
+}
+
+/* 变体：无边框 */
+.whale-button--ghost {
+  background: transparent;
+  color: var(--whale-text-2);
+}
+
+.whale-button--ghost:hover {
+  background: var(--whale-surface-2);
+  color: var(--whale-text);
+}
+
+/* 变体：危险操作 */
+.whale-button--destructive {
+  background: var(--whale-bad);
+  color: #ffffff;
+}
+
+.whale-button--destructive:hover {
+  background: color-mix(in srgb, var(--whale-bad) 84%, #000000);
+}
+
+/* 变体：链接 */
+.whale-button--link {
+  height: auto;
+  padding: 0;
+  background: transparent;
+  color: var(--whale-accent);
+}
+
+.whale-button--link:hover {
+  color: var(--whale-accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

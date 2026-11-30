@@ -3,32 +3,38 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '../lib/utils'
 
-export const badgeVariants = cva(
-  'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md border border-border px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>svg]:pointer-events-none [&>svg]:size-3',
-  {
-    variants: {
-      variant: {
-        default: 'border-transparent bg-primary text-primary-foreground',
-        secondary: 'border-transparent bg-secondary text-secondary-foreground',
-        destructive: 'border-transparent bg-destructive text-white',
-        outline: 'text-foreground',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
+export const badgeVariants = cva('whale-badge', {
+  variants: {
+    variant: {
+      default: 'whale-badge--default',
+      secondary: 'whale-badge--secondary',
+      destructive: 'whale-badge--destructive',
+      outline: 'whale-badge--outline',
+      success: 'whale-badge--success',
+      warning: 'whale-badge--warning',
+      info: 'whale-badge--info',
     },
   },
-)
+  defaultVariants: {
+    variant: 'default',
+  },
+})
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
-  VariantProps<typeof badgeVariants> {}
+  VariantProps<typeof badgeVariants> {
+  /** 是否在文字前显示状态圆点 */
+  dot?: boolean
+}
 
-export function Badge({ className, variant, ...props }: BadgeProps) {
+export function Badge({ className, variant, dot = false, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(badgeVariants({ variant }), className)}
       {...props}
-    />
+    >
+      {dot ? <span className="whale-badge__dot" aria-hidden="true" /> : null}
+      {children}
+    </span>
   )
 }

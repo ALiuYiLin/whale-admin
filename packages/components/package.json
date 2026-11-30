@@ -23,7 +23,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "rimraf dist && rollup -c && tsc -p tsconfig.build.json && tailwindcss -i ./src/styles/globals.css -o ./dist/style.css --minify",
+    "build": "rimraf dist && rollup -c && tsc -p tsconfig.build.json && node ./scripts/build-css.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "clean": "rimraf dist"
   },
@@ -40,15 +40,14 @@
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "lightningcss": "^1.33.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "rimraf": "^6.0.0",
     "rollup": "^4.0.0",
     "rollup-plugin-esbuild": "^6.0.0",
-    "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0"
   }
 }
