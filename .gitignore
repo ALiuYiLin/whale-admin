@@ -8,11 +8,11 @@ dist
 .turbo
 .local
 
-# local env files（含 JWT / SMTP 等密钥，勿提交）
-.env.development
-.env.production
-.env.local
-.env*.local
+# 后端本地 env（含 JWT / SMTP 等密钥，勿提交）；web/.env.* 是公开模板，可提交
+/server/.env.development
+/server/.env.production
+/server/.env.local
+/server/.env*.local
 
 .eslintcache
 

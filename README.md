@@ -138,7 +138,7 @@ pnpm web:build      # 产物在 web/dist
 pnpm web:typecheck  # vue-tsc 类型检查
 ```
 
-前端请求 `/api/*`，由 Vite 代理转发到 `web/.env.development.local` 里的 `VITE_API_PROXY_TARGET`。该文件已被 gitignore 忽略，默认指向本机后端 `http://localhost:7001/api`；要连其他环境改这里即可。
+前端请求 `/api/*`，由 Vite 代理转发到 `web/.env.development` 里的 `VITE_API_PROXY_TARGET`，默认指向本机后端 `http://localhost:7001/api`。代理会先去掉 `/api` 前缀再拼接 target，所以 target 必须带 `/api`；要临时连其他环境，可在 `web/.env.development.local`（已被 gitignore）里覆盖。
 
 ## 数据库迁移
 
