@@ -1,4 +1,4 @@
-import { assertStrongSecret, MIN_JWT_SECRET_LENGTH, SecurityConfig } from './security.config'
+import { assertStrongSecret, MIN_JWT_SECRET_LENGTH, SecurityConfig } from '~/config/security.config'
 
 const STRONG_JWT = 'jwt-secret-must-be-at-least-32-characters-long'
 const STRONG_REFRESH = 'refresh-secret-must-be-at-least-32-characters'

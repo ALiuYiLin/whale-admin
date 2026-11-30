@@ -1,4 +1,4 @@
-import { envBoolean } from './env'
+import { envBoolean } from '~/global/env'
 
 describe('envBoolean', () => {
   const keys = ['IS_DEMO', 'DB_SYNCHRONIZE', 'SWAGGER_ENABLE', 'MULTI_DEVICE_LOGIN']

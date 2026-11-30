@@ -19,6 +19,7 @@ server/
 │   ├── config/         # app / database / redis / security / swagger / mailer
 │   └── main.ts
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
+├── test/               # 测试（unit/ 镜像 src 结构）
 ├── scripts/            # genEnvTypes
 └── .env*               # 环境变量模板与本地配置
 ```
@@ -66,6 +67,23 @@ mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/nest_admin.sql
 
 ## 测试
 
-```bash
-pnpm --filter nest-admin test
+单元测试统一放在 `server/test/unit/`，目录结构与 `src/` 镜像，`src/` 内不再放 `*.spec.ts`：
+
+```text
+server/test/
+└── unit/
+    ├── config/security.config.spec.ts
+    ├── global/env.spec.ts
+    └── modules/
+        ├── system/task/task.util.spec.ts
+        └── user/{demo-admin.util,user.service}.spec.ts
 ```
+
+测试里统一用 `~/` 别名引用源码（Jest 通过 `moduleNameMapper` 解析）。运行：
+
+```bash
+pnpm --filter nest-admin test        # 跑一次
+pnpm --filter nest-admin test:watch  # 监听
+```
+
+后续接入接口级测试时，统一放 `server/test/e2e/`，与单元测试分开。

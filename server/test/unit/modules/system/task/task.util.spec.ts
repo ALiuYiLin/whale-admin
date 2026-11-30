@@ -1,6 +1,6 @@
 import { Packr } from 'msgpackr'
 
-import { TaskType } from './constant'
+import { TaskType } from '~/modules/system/task/constant'
 import {
   buildOnceJobId,
   buildRepeatJobAdd,
@@ -8,7 +8,7 @@ import {
   repeatableJobId,
   shouldRetireRepeatableTask,
   SYS_TASK_JOB_NAME,
-} from './task.util'
+} from '~/modules/system/task/task.util'
 
 const packer = new Packr({
   useRecords: false,

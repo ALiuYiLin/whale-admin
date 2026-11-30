@@ -2,7 +2,7 @@ import { ForbiddenException } from '@nestjs/common'
 
 import { ROOT_USER_ID } from '~/constants/system.constant'
 
-import { UserStatus } from './constant'
+import { UserStatus } from '~/modules/user/constant'
 import {
   assertDemoAdminAccountProtected,
   assertDemoAdminProfileChange,
@@ -10,7 +10,7 @@ import {
   DEMO_ADMIN_ACCOUNT_MESSAGE,
   isBuiltInAdminAccount,
   isDemoAdminProtectionEnabled,
-} from './demo-admin.util'
+} from '~/modules/user/demo-admin.util'
 
 const MESSAGE = '演示环境不允许修改管理员账号或密码'
 
