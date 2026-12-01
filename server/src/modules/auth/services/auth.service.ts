@@ -137,7 +137,7 @@ export class AuthService {
    * 获取权限列表
    */
   async getPermissions(uid: number): Promise<string[]> {
-    return this.menuService.getPermissions(uid)
+    return this.menuService.getPermissions(uid, this.securityConfig.audience)
   }
 
   async getPermissionsCache(uid: number): Promise<string[]> {

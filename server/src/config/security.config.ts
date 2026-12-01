@@ -83,6 +83,7 @@ export const SecurityConfig = registerAs(securityRegToken, () => ({
   jwtExprire: envNumber('JWT_EXPIRE'),
   refreshSecret: assertStrongSecret('REFRESH_TOKEN_SECRET', env('REFRESH_TOKEN_SECRET')),
   refreshExpire: envNumber('REFRESH_TOKEN_EXPIRE'),
+  audience: env('AUTH_AUDIENCE', 'admin') as 'admin' | 'client',
 }))
 
 export type ISecurityConfig = ConfigType<typeof SecurityConfig>

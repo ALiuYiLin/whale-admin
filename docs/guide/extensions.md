@@ -8,8 +8,8 @@
 packages/
 ├── server-contracts/       # 扩展协议、权限定义、Principal
 ├── server-core/            # WhaleApplication / createWhaleApp
-├── server-auth/            # 认证契约、Public/Perm/AuthUser 装饰器
-├── server-rbac/            # RequirePermissions、RbacChecker 契约
+├── server-auth/            # 认证契约、装饰器、JwtStrategy/JwtAuthGuard
+├── server-rbac/            # RequirePermissions、RbacGuard、RbacChecker
 ├── server-db-core/         # BaseRepository、迁移定义
 ├── server-db-mysql/        # MySQL DatabaseModule 骨架
 ├── server-db-postgres/     # PostgreSQL DatabaseModule 骨架
@@ -144,18 +144,59 @@ PUT /api/system/roles/:id     # 接收 menuIds + extraPermissionIds
 - 全局中间件：`app.useMiddleWares(RequestIdMiddleware)`；
 - 扩展私有中间件：在扩展模块中实现 `NestModule.configure()`，或通过 `middlewares` 元数据由后续版本统一注册。
 
+## 认证 / 授权运行时
+
+运行时守卫与策略已经迁入包：
+
+```text
+server-auth
+  - JwtStrategy
+  - JwtAuthGuard
+
+server-rbac
+  - RbacGuard
+```
+
+宿主通过 token 提供领域适配：
+
+```text
+AUTH_STRATEGY_OPTIONS    JWT secret + audience
+AUTH_PRINCIPAL_READER    用户/角色查询
+AUTH_GUARD_RUNTIME       黑名单、密码版本、单端登录、白名单
+AUTH_ERROR_FACTORY       登录错误
+RBAC_CHECKER             角色/权限查询
+RBAC_ERROR_FACTORY       无权限错误
+```
+
+### Admin / Client audience
+
+配置：
+
+```env
+AUTH_AUDIENCE = admin
+```
+
+- 登录签发的 JWT 包含 `aud`；
+- `JwtStrategy` 校验 `payload.aud === AUTH_AUDIENCE`；
+- 非当前端 token 返回 `1101 登录无效`；
+- 权限查询带 `iam_permission.audience` 过滤；
+- 未来 `apps/client-api` 使用 `AUTH_AUDIENCE=client` 即可复用同一套包。
+
 ## 当前阶段边界
 
-第二阶段已完成：
+已完成：
 
-- `server-auth` 拆出契约与装饰器；
-- `server-rbac` 拆出权限声明与 checker 契约；
+- `server-auth`：装饰器 + JwtStrategy + JwtAuthGuard；
+- `server-rbac`：RequirePermissions + RbacGuard；
+- JWT audience 校验与权限 audience 过滤；
 - `iam_permission` / `iam_role_permission` 与启动同步；
-- 扩展权限参与 `RbacGuard` 判断。
+- 扩展权限参与 RbacGuard 判断。
 
 仍未完成：
 
-- `auth.service`、`rbac.guard` 等运行实现仍在 `server/`，尚未整体迁入包；
+- `AuthService`、`TokenService`、`CaptchaService` 与登录控制器仍在 `server/`，依赖用户/菜单/日志领域服务；
+- `PermissionService`、IAM 实体与同步服务仍在 `server/`；
+- 尚未创建独立的 `apps/client-api`，客户端 audience 目前是配置与 token 层准备；
 - 菜单权限仍通过 `menuIds` 选择，扩展权限通过独立的 `extraPermissionIds` 授予；
 - `server-db-mysql` / `server-db-postgres` 只有连接模块骨架，现有 server 仍使用原有 TypeORM 连接；
 - `server-admin` / `server-member` 尚未拆包。

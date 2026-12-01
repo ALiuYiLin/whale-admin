@@ -48,13 +48,13 @@ export class PermissionService {
   }
 
   /** 角色拥有的权限码，来自 iam_role_permission，而不是菜单关联 */
-  async getCodesByRoleIds(roleIds: number[]): Promise<string[]> {
-    return this.permissionRepository.findCodesByRoleIds(roleIds)
+  async getCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
+    return this.permissionRepository.findCodesByRoleIds(roleIds, audience)
   }
 
   /** 管理员使用的全量权限码 */
-  async getAllCodes(): Promise<string[]> {
-    return this.permissionRepository.findAllCodes()
+  async getAllCodes(audience?: string): Promise<string[]> {
+    return this.permissionRepository.findAllCodes(audience)
   }
 
   async listPermissions(): Promise<IamPermissionEntity[]> {

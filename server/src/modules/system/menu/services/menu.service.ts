@@ -127,16 +127,16 @@ export class MenuService {
   /**
    * 获取当前用户的所有权限
    */
-  async getPermissions(uid: number): Promise<string[]> {
+  async getPermissions(uid: number, audience = 'admin'): Promise<string[]> {
     const roleIds = await this.roleService.getRoleIdsByUser(uid)
 
     if (this.roleService.hasAdminRole(roleIds))
-      return this.permissionService.getAllCodes()
+      return this.permissionService.getAllCodes(audience)
 
     if (isEmpty(roleIds))
       return []
 
-    return this.permissionService.getCodesByRoleIds(roleIds)
+    return this.permissionService.getCodesByRoleIds(roleIds, audience)
   }
 
   private async syncPermissionsAfterMenuChange(): Promise<void> {

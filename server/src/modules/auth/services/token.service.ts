@@ -50,7 +50,7 @@ export class TokenService {
   }
 
   async generateAccessToken(uid: number, roles: string[] = []) {
-    const payload: IAuthUser = { uid, pv: 1, roles }
+    const payload: IAuthUser = { uid, pv: 1, roles, aud: this.securityConfig.audience }
     const jwtSign = await this.jwtService.signAsync(payload)
 
     const accessToken = await this.accessTokenRepository.create(

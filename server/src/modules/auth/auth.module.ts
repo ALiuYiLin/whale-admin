@@ -5,9 +5,19 @@ import { JwtModule } from '@nestjs/jwt'
 import { PassportModule } from '@nestjs/passport'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import {
+  AUTH_ERROR_FACTORY,
+  AUTH_GUARD_RUNTIME,
+  AUTH_PRINCIPAL_READER,
+  AUTH_STRATEGY_OPTIONS,
+  JwtStrategy,
+} from '@whale-admin/server-auth'
+import { RBAC_CHECKER, RBAC_ERROR_FACTORY } from '@whale-admin/server-rbac'
+
 import { isDev } from '~/config/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 
+import { authRuntimeProviders } from '~/modules/auth/auth-runtime.providers'
 import { AccountController } from '~/modules/auth/controllers/account.controller'
 import { AuthController } from '~/modules/auth/controllers/auth.controller'
 import { CaptchaController } from '~/modules/auth/controllers/captcha.controller'
@@ -20,7 +30,6 @@ import { RefreshTokenRepository } from '~/modules/auth/repositories/refresh-toke
 import { AuthService } from '~/modules/auth/services/auth.service'
 import { CaptchaService } from '~/modules/auth/services/captcha.service'
 import { TokenService } from '~/modules/auth/services/token.service'
-import { JwtStrategy } from '~/modules/auth/strategies/jwt.strategy'
 import { LogModule } from '~/modules/system/log/log.module'
 import { MenuModule } from '~/modules/system/menu/menu.module'
 import { RoleModule } from '~/modules/system/role/role.module'
@@ -33,8 +42,7 @@ const controllers = [
   EmailController,
 ]
 const repositories = [AccessTokenRepository, RefreshTokenRepository]
-const providers = [AuthService, TokenService, CaptchaService]
-const strategies = [JwtStrategy]
+const providers = [...repositories, AuthService, TokenService, CaptchaService, JwtStrategy, ...authRuntimeProviders]
 
 @Module({
   imports: [
@@ -62,7 +70,21 @@ const strategies = [JwtStrategy]
     LogModule,
   ],
   controllers: [...controllers],
-  providers: [...repositories, ...providers, ...strategies],
-  exports: [TypeOrmModule, JwtModule, ...repositories, ...providers],
+  providers,
+  exports: [
+    TypeOrmModule,
+    JwtModule,
+    ...repositories,
+    AuthService,
+    TokenService,
+    CaptchaService,
+    JwtStrategy,
+    AUTH_STRATEGY_OPTIONS,
+    AUTH_PRINCIPAL_READER,
+    AUTH_GUARD_RUNTIME,
+    AUTH_ERROR_FACTORY,
+    RBAC_CHECKER,
+    RBAC_ERROR_FACTORY,
+  ],
 })
 export class AuthModule {}

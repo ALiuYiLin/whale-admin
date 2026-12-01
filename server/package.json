@@ -46,6 +46,7 @@
     "@whale-admin/server-auth": "workspace:*",
     "@whale-admin/server-core": "workspace:*",
     "@whale-admin/server-db-core": "workspace:*",
+    "@whale-admin/server-rbac": "workspace:*",
     "@whale-admin/server-todo": "workspace:*",
     "axios": "^1.8.4",
     "cache-manager": "^6.4.2",

@@ -4,37 +4,8 @@ import {
   type ExecutionContext,
 } from '@nestjs/common'
 
-export const PUBLIC_KEY = '__public_key__'
-
-export const PERMISSION_KEY = '__permission_key__'
-
-export const RESOURCE_KEY = '__resource_key__'
-
-export const ALLOW_ANON_KEY = '__allow_anon_permission_key__'
-
-export const AuthStrategy = {
-  LOCAL: 'local',
-  LOCAL_EMAIL: 'local_email',
-  LOCAL_PHONE: 'local_phone',
-
-  JWT: 'jwt',
-
-  GITHUB: 'github',
-  GOOGLE: 'google',
-} as const
-
-export const Roles = {
-  ADMIN: 'admin',
-  USER: 'user',
-} as const
-
-export interface AuthUserInfo {
-  uid: number
-  pv?: number
-  roles?: string[]
-  exp?: number
-  iat?: number
-}
+import { ALLOW_ANON_KEY, PERMISSION_KEY, PUBLIC_KEY } from './constants'
+import type { AuthUserInfo } from './types'
 
 /** 接口无需登录 */
 export function Public() {
@@ -96,3 +67,8 @@ export function definePermission(modulePrefix: string, actions: any) {
 export function getDefinePermissions(): string[] {
   return permissions
 }
+
+export * from './constants'
+export * from './types'
+export * from './jwt.strategy'
+export * from './jwt-auth.guard'

@@ -53,8 +53,11 @@ export class IamPermissionRepository {
     }
   }
 
-  async findAllCodes(): Promise<string[]> {
-    const rows = await this.permissionRepository.find({ select: ['code'] })
+  async findAllCodes(audience?: string): Promise<string[]> {
+    const rows = await this.permissionRepository.find({
+      where: audience ? { audience } : {},
+      select: ['code'],
+    })
     return rows.map(row => row.code)
   }
 
@@ -93,11 +96,11 @@ export class IamPermissionRepository {
     return rows.map(row => row.id)
   }
 
-  async findCodesByRoleIds(roleIds: number[]): Promise<string[]> {
+  async findCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
     if (!roleIds.length)
       return []
 
-    const rows = await this.permissionRepository
+    const query = this.permissionRepository
       .createQueryBuilder('permission')
       .innerJoin(
         IamRolePermissionEntity,
@@ -106,7 +109,11 @@ export class IamPermissionRepository {
       )
       .select('permission.code', 'code')
       .where('rolePermission.role_id IN (:...roleIds)', { roleIds })
-      .getRawMany<{ code: string }>()
+
+    if (audience)
+      query.andWhere('permission.audience = :audience', { audience })
+
+    const rows = await query.getRawMany<{ code: string }>()
 
     return [...new Set(rows.map(row => row.code))]
   }

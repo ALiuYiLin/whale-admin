@@ -7,22 +7,23 @@ import { ConfigModule } from '@nestjs/config'
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core'
 import { ThrottlerGuard } from '@nestjs/throttler'
 
-import { ClsModule } from 'nestjs-cls'
+import { JwtAuthGuard } from '@whale-admin/server-auth'
 
+import { RbacGuard } from '@whale-admin/server-rbac'
+import { ClsModule } from 'nestjs-cls'
 import { AllExceptionsFilter } from '~/common/filters/any-exception.filter'
+
 import { IdempotenceInterceptor } from '~/common/interceptors/idempotence.interceptor'
 import { TimeoutInterceptor } from '~/common/interceptors/timeout.interceptor'
 
 import { TransformInterceptor } from '~/common/interceptors/transform.interceptor'
 import { RequestIdMiddleware } from '~/common/middlewares/request-id.middleware'
-
 import config from '~/config/index'
 import { validateEnvironment } from '~/config/validation'
 import { CoreModule } from '~/core/core.module'
 import { DatabaseModule } from '~/core/database/database.module'
+
 import { AuthModule } from '~/modules/auth/auth.module'
-import { JwtAuthGuard } from '~/modules/auth/guards/jwt-auth.guard'
-import { RbacGuard } from '~/modules/auth/guards/rbac.guard'
 import { HealthModule } from '~/modules/health/health.module'
 import { PermissionModule } from '~/modules/system/permission/permission.module'
 import { SystemModule } from '~/modules/system/system.module'

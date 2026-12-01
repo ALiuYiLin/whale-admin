@@ -13,6 +13,7 @@ const envSchema = z
     REDIS_PORT: z.coerce.number().int().positive(),
     REDIS_PASSWORD: z.string().optional().default(''),
     JWT_SECRET: z.string().min(32),
+    AUTH_AUDIENCE: z.enum(['admin', 'client']).default('admin'),
     REFRESH_TOKEN_SECRET: z.string().min(32),
   })
   .passthrough()
