@@ -182,11 +182,13 @@
   text-align: center;
 }
 
+.mermaid-diagram__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6px 0 8px;
+}
+
 .mermaid-diagram__fullscreen {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 4px;
