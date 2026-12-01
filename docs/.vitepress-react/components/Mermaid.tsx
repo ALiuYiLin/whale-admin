@@ -3,6 +3,29 @@ import type { PointerEvent as ReactPointerEvent, RefObject } from 'react'
 import { createPortal } from 'react-dom'
 
 let renderCounter = 0
+let wheelGuardInstalled = false
+
+function installWheelGuard() {
+  if (wheelGuardInstalled || typeof window === 'undefined')
+    return
+
+  wheelGuardInstalled = true
+
+  window.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && !event.metaKey)
+      return
+
+    const target = event.target
+    if (!(target instanceof Element))
+      return
+
+    if (!target.closest('.mermaid-diagram, .mermaid-fullscreen'))
+      return
+
+    // 阻止浏览器 Ctrl/Cmd + 滚轮的整页缩放，只交给图表组件处理
+    event.preventDefault()
+  }, { capture: true, passive: false })
+}
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -115,7 +138,7 @@ export function Mermaid({ code }: { code: string }) {
     ].filter(Boolean) as HTMLDivElement[]
 
     const onWheel = (event: WheelEvent) => {
-      if (!event.ctrlKey)
+      if (!event.ctrlKey && !event.metaKey)
         return
 
       event.preventDefault()
