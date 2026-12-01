@@ -41,8 +41,9 @@ export function demoPlugin(md: any) {
       if (token.nesting === 1) {
         const description = matched?.[1] ?? ''
         const sourceFile = token.meta?.sourceFile ?? ''
+        const rawSource = token.meta?.rawSource ?? ''
 
-        return `<Demo path="${sourceFile}" description="${encodeURIComponent(md.render(description))}">`
+        return `<Demo path="${sourceFile}" raw-source="${encodeURIComponent(rawSource)}" description="${encodeURIComponent(md.render(description))}">`
       }
 
       return '</Demo>\n'
@@ -84,7 +85,7 @@ export function demoPlugin(md: any) {
       const sourceFile = tokens[pathIndex].content.trim()
       const { source } = resolveExample(sourceFile)
 
-      tokens[i].meta = { sourceFile }
+      tokens[i].meta = { sourceFile, rawSource: source }
 
       // 用真正的 fence token 替换路径段落，交给 markdown-it 的代码高亮等插件处理
       const fence = new state.Token('fence', 'code_block', 0)
