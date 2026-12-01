@@ -18,8 +18,8 @@ import {
 import { CronExpressionParser } from 'cron-parser'
 import { isEmpty } from 'lodash'
 
+import { PagerDto } from '~/common/dto/pager.dto'
 import { IsUnique } from '~/core/database/constraints/unique.constraint'
-import { PagerDto } from '~/dto/pager.dto'
 
 import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 

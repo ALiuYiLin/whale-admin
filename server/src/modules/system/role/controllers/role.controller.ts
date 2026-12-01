@@ -16,15 +16,15 @@ import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { RoleDto, RoleQueryDto, RoleUpdateDto } from '~/dto/role.dto'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { SseService } from '~/modules/sse/services/sse.service'
+import { MenuService } from '~/modules/system/menu/services/menu.service'
 
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
 import { RoleInfo } from '~/modules/system/role/models/role.model'
-import { MenuService } from '../../menu/services/menu.service'
-import { RoleService } from '../services/role.service'
+import { RoleService } from '~/modules/system/role/services/role.service'
+import { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
 
 export const permissions = definePermission('system:role', {
   LIST: 'list',

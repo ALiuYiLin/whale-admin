@@ -1,10 +1,10 @@
-import type { DictTypeDto, DictTypeQueryDto } from '~/dto/dict-type.dto'
+import type { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
 
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 
-import { DictTypeRepository } from '../repositories/dict-type.repository'
+import { DictTypeRepository } from '~/modules/system/dict-type/repositories/dict-type.repository'
 
 @Injectable()
 export class DictTypeService {

@@ -7,8 +7,8 @@ import { interval, Observable } from 'rxjs'
 
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
-import { OnlineService } from '../../system/online/services/online.service'
-import { MessageEvent, SseService } from '../services/sse.service'
+import { MessageEvent, SseService } from '~/modules/sse/services/sse.service'
+import { OnlineService } from '~/modules/system/online/services/online.service'
 
 @ApiTags('System - sse模块')
 @ApiSecurityAuth()

@@ -1,11 +1,11 @@
-import type { LoginLogQueryDto } from '~/dto/log.dto'
+import type { LoginLogQueryDto } from '../dto/log.dto'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 
 import { Between, LessThan, Like, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { LoginLogEntity } from '~/modules/system/log/entities/login-log.entity'
-import { paginateRaw } from '~/shared/pagination'
+import { paginateRaw } from '~/shared/pagination/index'
 
 @Injectable()
 export class LoginLogRepository extends BaseRepository<LoginLogEntity> {

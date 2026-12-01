@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common'
 import { LoginLogService } from '~/modules/system/log/services/login-log.service'
 import { TaskLogService } from '~/modules/system/log/services/task-log.service'
 
-import { Mission } from '../mission.decorator'
+import { Mission } from '~/modules/system/task/mission.decorator'
 
 /**
  * 管理后台日志清理任务

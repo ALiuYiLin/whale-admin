@@ -10,10 +10,10 @@ import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { generateUUID } from '~/common/utils/index'
 import { genCaptchaImgKey } from '~/core/cache/keys'
 
-import { ImageCaptchaDto } from '~/dto/captcha.dto'
+import { Public } from '~/modules/auth/decorators/public.decorator'
 
 import { ImageCaptcha } from '~/modules/auth/models/auth.model'
-import { Public } from '../decorators/public.decorator'
+import { ImageCaptchaDto } from '../dto/captcha.dto'
 
 @ApiTags('Captcha - 验证码模块')
 // @UseGuards(ThrottlerGuard)

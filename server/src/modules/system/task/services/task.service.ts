@@ -16,18 +16,16 @@ import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 
-import { TaskDto, TaskQueryDto, TaskUpdateDto } from '~/dto/task.dto'
+import {
+  SYS_TASK_QUEUE_NAME,
+  SYS_TASK_QUEUE_PREFIX,
+  TaskStatus,
+} from '~/modules/system/task/constant'
 import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 import { MISSION_DECORATOR_KEY } from '~/modules/system/task/mission.decorator'
 
 import { TaskRepository } from '~/modules/system/task/repositories/task.repository'
 
-import { Pagination } from '~/shared/pagination/pagination'
-import {
-  SYS_TASK_QUEUE_NAME,
-  SYS_TASK_QUEUE_PREFIX,
-  TaskStatus,
-} from '../constant'
 import {
   buildOnceJobId,
   buildRepeatJobAdd,
@@ -36,7 +34,9 @@ import {
   shouldRetireRepeatableTask,
   SYS_TASK_JOB_NAME,
   TASK_JOB_KEEP,
-} from '../task.util'
+} from '~/modules/system/task/task.util'
+import { Pagination } from '~/shared/pagination/pagination'
+import { TaskDto, TaskQueryDto, TaskUpdateDto } from '../dto/task.dto'
 
 @Injectable()
 export class TaskService implements OnModuleInit {

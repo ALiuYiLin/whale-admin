@@ -1,4 +1,4 @@
-import type { LoginLogQueryDto } from '~/dto/log.dto'
+import type { LoginLogQueryDto } from '../dto/log.dto'
 
 import type { LoginLogInfo } from '~/modules/system/log/models/log.model'
 
@@ -8,7 +8,7 @@ import { UAParser } from 'ua-parser-js'
 
 import { getIpAddress } from '~/common/utils/ip.util'
 
-import { LoginLogRepository } from '../repositories/login-log.repository'
+import { LoginLogRepository } from '~/modules/system/log/repositories/login-log.repository'
 
 async function parseLoginLog(e: any, parser: UAParser): Promise<LoginLogInfo> {
   const uaResult = parser.setUA(e.login_log_ua).getResult()

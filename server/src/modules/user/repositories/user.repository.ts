@@ -1,4 +1,4 @@
-import type { UserQueryDto } from '~/dto/user.dto'
+import type { UserQueryDto } from '../dto/user.dto'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { InjectEntityManager, InjectRepository } from '@nestjs/typeorm'
@@ -11,7 +11,7 @@ import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 import { UserStatus } from '~/modules/user/constant'
 import { UserEntity } from '~/modules/user/entities/user.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 export interface CreateUserInput {
   username: string

@@ -3,7 +3,7 @@ import { Subscriber } from 'rxjs'
 
 import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 
-import { SseRepository } from '../repositories/sse.repository'
+import { SseRepository } from '~/modules/sse/repositories/sse.repository'
 
 export interface MessageEvent {
   data?: string | number | object

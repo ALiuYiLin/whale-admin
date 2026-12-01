@@ -1,4 +1,4 @@
-import { TaskType } from './constant'
+import { TaskType } from '~/modules/system/task/constant'
 
 /** Bull 用第一个字符串参数当 job name。业务数据不能放在这个位置。 */
 export const SYS_TASK_JOB_NAME = 'sys-task'

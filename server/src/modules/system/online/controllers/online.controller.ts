@@ -6,13 +6,13 @@ import { FastifyRequest } from 'fastify'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
-import { KickDto } from '~/dto/online.dto'
-
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
+
 import { OnlineUserInfo } from '~/modules/system/online/models/online.model'
-import { OnlineService } from '../services/online.service'
+import { OnlineService } from '~/modules/system/online/services/online.service'
+import { KickDto } from '../dto/online.dto'
 
 export const permissions = definePermission('system:online', ['list', 'kick'] as const)
 

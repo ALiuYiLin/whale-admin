@@ -9,27 +9,27 @@ import { ThrottlerGuard } from '@nestjs/throttler'
 
 import { ClsModule } from 'nestjs-cls'
 
+import { AllExceptionsFilter } from '~/common/filters/any-exception.filter'
+import { IdempotenceInterceptor } from '~/common/interceptors/idempotence.interceptor'
+import { TimeoutInterceptor } from '~/common/interceptors/timeout.interceptor'
+
+import { TransformInterceptor } from '~/common/interceptors/transform.interceptor'
+import { RequestIdMiddleware } from '~/common/middlewares/request-id.middleware'
+
 import config from '~/config/index'
 import { validateEnvironment } from '~/config/validation'
 import { CoreModule } from '~/core/core.module'
+import { DatabaseModule } from '~/core/database/database.module'
+import { AuthModule } from '~/modules/auth/auth.module'
+import { JwtAuthGuard } from '~/modules/auth/guards/jwt-auth.guard'
+import { RbacGuard } from '~/modules/auth/guards/rbac.guard'
+import { FileModule } from '~/modules/file/file.module'
+import { HealthModule } from '~/modules/health/health.module'
+import { SseModule } from '~/modules/sse/sse.module'
+import { SystemModule } from '~/modules/system/system.module'
+import { TodoModule } from '~/modules/todo/todo.module'
 
-import { AllExceptionsFilter } from './common/filters/any-exception.filter'
-import { IdempotenceInterceptor } from './common/interceptors/idempotence.interceptor'
-
-import { TimeoutInterceptor } from './common/interceptors/timeout.interceptor'
-import { TransformInterceptor } from './common/interceptors/transform.interceptor'
-import { RequestIdMiddleware } from './common/middlewares/request-id.middleware'
-import { DatabaseModule } from './core/database/database.module'
-import { AuthModule } from './modules/auth/auth.module'
-import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard'
-import { RbacGuard } from './modules/auth/guards/rbac.guard'
-import { FileModule } from './modules/file/file.module'
-import { HealthModule } from './modules/health/health.module'
-import { SseModule } from './modules/sse/sse.module'
-import { SystemModule } from './modules/system/system.module'
-import { TodoModule } from './modules/todo/todo.module'
-
-import { SocketModule } from './socket/socket.module'
+import { SocketModule } from '~/socket/socket.module'
 
 @Module({
   imports: [

@@ -1,16 +1,16 @@
-import { AppConfig, appRegToken, IAppConfig } from './app.config'
-import { DatabaseConfig, dbRegToken, IDatabaseConfig } from './database.config'
-import { IMailerConfig, MailerConfig, mailerRegToken } from './mailer.config'
-import { IRedisConfig, RedisConfig, redisRegToken } from './redis.config'
-import { ISecurityConfig, SecurityConfig, securityRegToken } from './security.config'
-import { ISwaggerConfig, SwaggerConfig, swaggerRegToken } from './swagger.config'
+import { AppConfig, appRegToken, IAppConfig } from '~/config/app.config'
+import { DatabaseConfig, dbRegToken, IDatabaseConfig } from '~/config/database.config'
+import { IMailerConfig, MailerConfig, mailerRegToken } from '~/config/mailer.config'
+import { IRedisConfig, RedisConfig, redisRegToken } from '~/config/redis.config'
+import { ISecurityConfig, SecurityConfig, securityRegToken } from '~/config/security.config'
+import { ISwaggerConfig, SwaggerConfig, swaggerRegToken } from '~/config/swagger.config'
 
-export * from './app.config'
-export * from './database.config'
-export * from './mailer.config'
-export * from './redis.config'
-export * from './security.config'
-export * from './swagger.config'
+export * from '~/config/app.config'
+export * from '~/config/database.config'
+export * from '~/config/mailer.config'
+export * from '~/config/redis.config'
+export * from '~/config/security.config'
+export * from '~/config/swagger.config'
 
 export interface AllConfigType {
   [appRegToken]: IAppConfig

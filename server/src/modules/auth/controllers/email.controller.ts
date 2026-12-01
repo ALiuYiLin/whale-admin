@@ -7,9 +7,9 @@ import { Ip } from '~/common/decorators/http.decorator'
 
 import { MailerService } from '~/core/mailer/mailer.service'
 
-import { SendEmailCodeDto } from '~/dto/captcha.dto'
+import { Public } from '~/modules/auth/decorators/public.decorator'
 
-import { Public } from '../decorators/public.decorator'
+import { SendEmailCodeDto } from '../dto/captcha.dto'
 
 @ApiTags('Auth - 认证模块')
 @UseGuards(ThrottlerGuard)

@@ -1,5 +1,5 @@
-import type { PagerDto } from '~/dto/pager.dto'
-import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '~/dto/role.dto'
+import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
+import type { PagerDto } from '~/common/dto/pager.dto'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 
@@ -10,7 +10,7 @@ import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class RoleRepository extends BaseRepository<RoleEntity> {

@@ -1,4 +1,4 @@
-import type { DictTypeDto, DictTypeQueryDto } from '~/dto/dict-type.dto'
+import type { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 
@@ -6,7 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Like, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class DictTypeRepository extends BaseRepository<DictTypeEntity> {

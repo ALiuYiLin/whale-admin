@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common'
 
-import { RedisSubPub } from './redis-subpub'
-import { REDIS_PUBSUB } from './redis.constant'
+import { RedisSubPub } from '~/core/cache/redis-subpub'
+import { REDIS_PUBSUB } from '~/core/cache/redis.constant'
 
 @Injectable()
 export class RedisPubSubService {

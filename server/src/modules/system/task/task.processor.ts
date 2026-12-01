@@ -2,12 +2,12 @@ import { OnQueueCompleted, Process, Processor } from '@nestjs/bull'
 import { Logger } from '@nestjs/common'
 import { Job } from 'bull'
 
-import { TaskLogService } from '../log/services/task-log.service'
+import { TaskLogService } from '~/modules/system/log/services/task-log.service'
 
-import { SYS_TASK_QUEUE_NAME } from './constant'
-import { TaskService } from './services/task.service'
+import { SYS_TASK_QUEUE_NAME } from '~/modules/system/task/constant'
+import { TaskService } from '~/modules/system/task/services/task.service'
 
-import { SYS_TASK_JOB_NAME } from './task.util'
+import { SYS_TASK_JOB_NAME } from '~/modules/system/task/task.util'
 
 export interface ExecuteData {
   id: number

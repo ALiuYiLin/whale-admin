@@ -4,13 +4,13 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { Ip } from '~/common/decorators/http.decorator'
 
-import { LoginDto, RegisterDto } from '~/dto/auth.dto'
+import { Public } from '~/modules/auth/decorators/public.decorator'
 
 import { LoginToken } from '~/modules/auth/models/auth.model'
-import { UserService } from '../../user/services/user.service'
-import { Public } from '../decorators/public.decorator'
-import { AuthService } from '../services/auth.service'
-import { CaptchaService } from '../services/captcha.service'
+import { AuthService } from '~/modules/auth/services/auth.service'
+import { CaptchaService } from '~/modules/auth/services/captcha.service'
+import { UserService } from '~/modules/user/services/user.service'
+import { LoginDto, RegisterDto } from '../dto/auth.dto'
 
 @ApiTags('Auth - 认证模块')
 @Public()

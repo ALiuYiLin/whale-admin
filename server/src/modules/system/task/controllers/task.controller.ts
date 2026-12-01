@@ -4,12 +4,12 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { TaskDto, TaskQueryDto, TaskUpdateDto } from '~/dto/task.dto'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { TaskEntity } from '~/modules/system/task/entities/task.entity'
+import { TaskService } from '~/modules/system/task/services/task.service'
 
 import { Pagination } from '~/shared/pagination/pagination'
-import { TaskService } from '../services/task.service'
+import { TaskDto, TaskQueryDto, TaskUpdateDto } from '../dto/task.dto'
 
 export const permissions = definePermission('system:task', {
   LIST: 'list',

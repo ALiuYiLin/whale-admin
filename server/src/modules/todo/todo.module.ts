@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
-import { TodoEntity } from '~/modules/todo/entities/todo.entity'
+import { TodoController } from '~/modules/todo/controllers/todo.controller'
 
-import { TodoController } from './controllers/todo.controller'
-import { TodoRepository } from './repositories/todo.repository'
-import { TodoService } from './services/todo.service'
+import { TodoEntity } from '~/modules/todo/entities/todo.entity'
+import { TodoRepository } from '~/modules/todo/repositories/todo.repository'
+import { TodoService } from '~/modules/todo/services/todo.service'
 
 const repositories = [TodoRepository]
 const services = [TodoService]

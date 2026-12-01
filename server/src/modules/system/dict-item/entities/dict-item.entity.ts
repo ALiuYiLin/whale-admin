@@ -3,7 +3,7 @@ import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm'
 
 import { CompleteEntity } from '~/core/database/entities/base.entity'
 
-import { DictTypeEntity } from '../../dict-type/entities/dict-type.entity'
+import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 
 @Entity({ name: 'sys_dict_item' })
 export class DictItemEntity extends CompleteEntity {

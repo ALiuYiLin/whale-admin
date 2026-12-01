@@ -3,10 +3,10 @@ import { PassportStrategy } from '@nestjs/passport'
 import { ExtractJwt, Strategy } from 'passport-jwt'
 
 import { ISecurityConfig, SecurityConfig } from '~/config/index'
+import { AuthStrategy } from '~/modules/auth/auth.constant'
 import { RoleService } from '~/modules/system/role/services/role.service'
-import { UserService } from '~/modules/user/services/user.service'
 
-import { AuthStrategy } from '../auth.constant'
+import { UserService } from '~/modules/user/services/user.service'
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, AuthStrategy.JWT) {

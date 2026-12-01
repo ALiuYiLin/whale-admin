@@ -1,11 +1,11 @@
-import type { TaskLogQueryDto } from '~/dto/log.dto'
+import type { TaskLogQueryDto } from '../dto/log.dto'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 
 import { LessThan, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { TaskLogEntity } from '~/modules/system/log/entities/task-log.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class TaskLogRepository extends BaseRepository<TaskLogEntity> {

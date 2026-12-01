@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io'
 
-import { BusinessEvents } from './business-event.constant'
+import { BusinessEvents } from '~/socket/business-event.constant'
 
 export abstract class BaseGateway {
   public gatewayMessageFormat(

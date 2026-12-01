@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { SseController } from '~/modules/sse/controllers/sse.controller'
+import { SseRepository } from '~/modules/sse/repositories/sse.repository'
+
+import { SseService } from '~/modules/sse/services/sse.service'
+
+import { OnlineModule } from '~/modules/system/online/online.module'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 import { UserEntity } from '~/modules/user/entities/user.entity'
-
-import { OnlineModule } from '../system/online/online.module'
-
-import { SseController } from './controllers/sse.controller'
-import { SseRepository } from './repositories/sse.repository'
-import { SseService } from './services/sse.service'
 
 @Module({
   imports: [OnlineModule, TypeOrmModule.forFeature([RoleEntity, UserEntity])],

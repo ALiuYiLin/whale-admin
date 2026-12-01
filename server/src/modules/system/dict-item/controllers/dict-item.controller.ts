@@ -5,13 +5,13 @@ import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { DictItemDto, DictItemQueryDto } from '~/dto/dict-item.dto'
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
+import { DictItemService } from '~/modules/system/dict-item/services/dict-item.service'
 
 import { Pagination } from '~/shared/pagination/pagination'
-import { DictItemService } from '../services/dict-item.service'
+import { DictItemDto, DictItemQueryDto } from '../dto/dict-item.dto'
 
 export const permissions = definePermission('system:dict-item', {
   LIST: 'list',

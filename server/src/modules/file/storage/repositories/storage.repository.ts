@@ -1,4 +1,4 @@
-import type { StorageCreateDto, StoragePageDto } from '~/dto/storage.dto'
+import type { StorageCreateDto, StoragePageDto } from '../dto/storage.dto'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 
@@ -6,7 +6,7 @@ import { Between, In, Like, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { Storage } from '~/modules/file/storage/entities/storage.entity'
 import { UserEntity } from '~/modules/user/entities/user.entity'
-import { paginateRaw } from '~/shared/pagination'
+import { paginateRaw } from '~/shared/pagination/index'
 import { PaginationTypeEnum } from '~/shared/pagination/interface'
 
 @Injectable()

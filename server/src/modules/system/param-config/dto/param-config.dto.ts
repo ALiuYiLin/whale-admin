@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsOptional, IsString, MinLength } from 'class-validator'
 
+import { PagerDto } from '~/common/dto/pager.dto'
 import { IsUnique } from '~/core/database/constraints/unique.constraint'
-import { PagerDto } from '~/dto/pager.dto'
 
 import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
 

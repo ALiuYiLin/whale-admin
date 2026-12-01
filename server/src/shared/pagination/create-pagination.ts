@@ -1,5 +1,5 @@
-import { IPaginationMeta } from './interface'
-import { Pagination } from './pagination'
+import { IPaginationMeta } from '~/shared/pagination/interface'
+import { Pagination } from '~/shared/pagination/pagination'
 
 export function createPaginationObject<T>({
   items,

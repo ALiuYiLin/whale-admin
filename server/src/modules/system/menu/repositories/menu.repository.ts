@@ -1,4 +1,4 @@
-import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '~/dto/menu.dto'
+import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '../dto/menu.dto'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 

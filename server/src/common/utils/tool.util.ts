@@ -1,6 +1,6 @@
 import { customAlphabet, nanoid } from 'nanoid'
 
-import { md5 } from './crypto.util'
+import { md5 } from '~/common/utils/crypto.util'
 
 export function getAvatar(mail: string | undefined) {
   if (!mail)

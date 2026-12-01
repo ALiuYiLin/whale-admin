@@ -1,4 +1,4 @@
-import type { ParamConfigDto, ParamConfigQueryDto } from '~/dto/param-config.dto'
+import type { ParamConfigDto, ParamConfigQueryDto } from '../dto/param-config.dto'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 
@@ -6,7 +6,7 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class ParamConfigRepository extends BaseRepository<ParamConfigEntity> {

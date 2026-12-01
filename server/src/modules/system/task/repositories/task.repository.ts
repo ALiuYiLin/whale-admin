@@ -1,4 +1,4 @@
-import type { TaskDto, TaskQueryDto, TaskUpdateDto } from '~/dto/task.dto'
+import type { TaskDto, TaskQueryDto, TaskUpdateDto } from '../dto/task.dto'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
@@ -8,7 +8,7 @@ import { Like, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { TaskStatus } from '~/modules/system/task/constant'
 import { TaskEntity } from '~/modules/system/task/entities/task.entity'
-import { paginate } from '~/shared/pagination'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class TaskRepository extends BaseRepository<TaskEntity> {

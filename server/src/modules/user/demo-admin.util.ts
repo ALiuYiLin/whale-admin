@@ -3,7 +3,7 @@ import { ForbiddenException } from '@nestjs/common'
 import { ROOT_USER_ID } from '~/common/constants/system.constant'
 import { envBoolean } from '~/config/env'
 
-import { UserStatus } from './constant'
+import { UserStatus } from '~/modules/user/constant'
 
 /** 种子数据里的内置超级管理员用户名 */
 export const BUILTIN_ADMIN_USERNAME = 'admin'

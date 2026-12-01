@@ -6,12 +6,12 @@ import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { DictTypeDto, DictTypeQueryDto } from '~/dto/dict-type.dto'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
+import { DictTypeService } from '~/modules/system/dict-type/services/dict-type.service'
 
 import { Pagination } from '~/shared/pagination/pagination'
-import { DictTypeService } from '../services/dict-type.service'
+import { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
 
 export const permissions = definePermission('system:dict-type', {
   LIST: 'list',

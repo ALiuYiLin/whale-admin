@@ -1,9 +1,9 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger'
 import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
 
-import { IsUnique } from '~/core/database/constraints/unique.constraint'
+import { PagerDto } from '~/common/dto/pager.dto'
 
-import { PagerDto } from '~/dto/pager.dto'
+import { IsUnique } from '~/core/database/constraints/unique.constraint'
 
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 

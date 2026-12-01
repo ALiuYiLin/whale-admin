@@ -1,4 +1,4 @@
-import type { DeptDto, DeptQueryDto } from '~/dto/dept.dto'
+import type { DeptDto, DeptQueryDto } from '../dto/dept.dto'
 
 import { Injectable } from '@nestjs/common'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
@@ -6,9 +6,9 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 import { deleteEmptyChildren } from '~/common/utils/list2tree.util'
 
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
-import { UserRepository } from '~/modules/user/repositories/user.repository'
+import { DeptRepository } from '~/modules/system/dept/repositories/dept.repository'
 
-import { DeptRepository } from '../repositories/dept.repository'
+import { UserRepository } from '~/modules/user/repositories/user.repository'
 
 @Injectable()
 export class DeptService {

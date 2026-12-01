@@ -19,7 +19,7 @@ import { SseService } from '~/modules/sse/services/sse.service'
 
 import { OnlineUserInfo } from '~/modules/system/online/models/online.model'
 
-import { UserService } from '../../../user/services/user.service'
+import { UserService } from '~/modules/user/services/user.service'
 
 @Injectable()
 export class OnlineService {

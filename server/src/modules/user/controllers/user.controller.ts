@@ -4,14 +4,14 @@ import { ApiOperation, ApiParam, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { UserPasswordDto } from '~/dto/password.dto'
-
-import { UserDto, UserQueryDto, UserUpdateDto } from '~/dto/user.dto'
+import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 
 import { MenuService } from '~/modules/system/menu/services/menu.service'
+
 import { UserEntity } from '~/modules/user/entities/user.entity'
-import { definePermission, Perm } from '../../auth/decorators/permission.decorator'
-import { UserService } from '../services/user.service'
+import { UserService } from '~/modules/user/services/user.service'
+import { UserPasswordDto } from '../dto/password.dto'
+import { UserDto, UserQueryDto, UserUpdateDto } from '../dto/user.dto'
 
 export const permissions = definePermission('system:user', {
   LIST: 'list',

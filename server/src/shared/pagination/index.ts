@@ -6,9 +6,9 @@ import {
   SelectQueryBuilder,
 } from 'typeorm'
 
-import { createPaginationObject } from './create-pagination'
-import { IPaginationOptions, PaginationTypeEnum } from './interface'
-import { Pagination } from './pagination'
+import { createPaginationObject } from '~/shared/pagination/create-pagination'
+import { IPaginationOptions, PaginationTypeEnum } from '~/shared/pagination/interface'
+import { Pagination } from '~/shared/pagination/pagination'
 
 const DEFAULT_LIMIT = 10
 const DEFAULT_PAGE = 1

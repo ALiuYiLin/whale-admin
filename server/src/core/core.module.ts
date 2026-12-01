@@ -2,13 +2,13 @@ import { Global, Module } from '@nestjs/common'
 import { ScheduleModule } from '@nestjs/schedule'
 import { ThrottlerModule } from '@nestjs/throttler'
 
-import { RedisModule } from './cache/redis.module'
-import { EventModule } from './event/event.module'
-import { HelperModule } from './helper/helper.module'
-import { HttpClientModule } from './http-client/http-client.module'
-import { LoggerModule } from './logger/logger.module'
-import { MailerModule } from './mailer/mailer.module'
-import { QueueModule } from './queue/queue.module'
+import { RedisModule } from '~/core/cache/redis.module'
+import { EventModule } from '~/core/event/event.module'
+import { HelperModule } from '~/core/helper/helper.module'
+import { HttpClientModule } from '~/core/http-client/http-client.module'
+import { LoggerModule } from '~/core/logger/logger.module'
+import { MailerModule } from '~/core/mailer/mailer.module'
+import { QueueModule } from '~/core/queue/queue.module'
 
 @Global()
 @Module({

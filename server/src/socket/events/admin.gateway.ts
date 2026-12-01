@@ -12,7 +12,7 @@ import { Server } from 'socket.io'
 import { CacheService } from '~/core/cache/cache.service'
 import { TokenService } from '~/modules/auth/services/token.service'
 
-import { createAuthGateway } from '../shared/auth.gateway'
+import { createAuthGateway } from '~/socket/shared/auth.gateway'
 
 const AuthGateway = createAuthGateway({ namespace: 'admin' })
 

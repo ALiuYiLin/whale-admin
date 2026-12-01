@@ -1,4 +1,4 @@
-import type { ConfigKeyPaths } from './config/index'
+import type { ConfigKeyPaths } from '~/config/index'
 import cluster from 'node:cluster'
 
 import path from 'node:path'
@@ -15,13 +15,13 @@ import { NestFastifyApplication } from '@nestjs/platform-fastify'
 
 import { useContainer } from 'class-validator'
 
-import { AppModule } from './app.module'
-import { fastifyApp } from './common/adapters/fastify.adapter'
-import { RedisIoAdapter } from './common/adapters/socket.adapter'
-import { LoggingInterceptor } from './common/interceptors/logging.interceptor'
-import { isDev, isMainProcess } from './config/env'
-import { LoggerService } from './core/logger/logger.service'
-import { setupSwagger } from './setup-swagger'
+import { AppModule } from '~/app.module'
+import { fastifyApp } from '~/common/adapters/fastify.adapter'
+import { RedisIoAdapter } from '~/common/adapters/socket.adapter'
+import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
+import { isDev, isMainProcess } from '~/config/env'
+import { LoggerService } from '~/core/logger/logger.service'
+import { setupSwagger } from '~/setup-swagger'
 
 declare const module: any
 

@@ -11,7 +11,7 @@ import {
 
 import { CompleteEntity } from '~/core/database/entities/base.entity'
 
-import { UserEntity } from '../../../user/entities/user.entity'
+import { UserEntity } from '~/modules/user/entities/user.entity'
 
 @Entity({ name: 'sys_dept' })
 @Tree('materialized-path')

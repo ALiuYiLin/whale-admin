@@ -1,12 +1,12 @@
-import type { StorageInfo } from '../storage.modal'
+import type { StorageCreateDto, StoragePageDto } from '../dto/storage.dto'
 
-import type { StorageCreateDto, StoragePageDto } from '~/dto/storage.dto'
 import type { Storage } from '~/modules/file/storage/entities/storage.entity'
+import type { StorageInfo } from '~/modules/file/storage/storage.modal'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 
+import { StorageRepository } from '~/modules/file/storage/repositories/storage.repository'
 import { deleteFile } from '~/modules/file/utils/file.util'
-import { StorageRepository } from '../repositories/storage.repository'
 
 function formatResult(result: Storage[]): StorageInfo[] {
   return result.map((e: any) => ({

@@ -1,8 +1,8 @@
-import type { TaskLogQueryDto } from '~/dto/log.dto'
+import type { TaskLogQueryDto } from '../dto/log.dto'
 
 import { Injectable } from '@nestjs/common'
 
-import { TaskLogRepository } from '../repositories/task-log.repository'
+import { TaskLogRepository } from '~/modules/system/log/repositories/task-log.repository'
 
 @Injectable()
 export class TaskLogService {

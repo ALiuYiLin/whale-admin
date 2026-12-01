@@ -2,7 +2,7 @@ import { Column, Entity, ManyToMany, Relation } from 'typeorm'
 
 import { CompleteEntity } from '~/core/database/entities/base.entity'
 
-import { RoleEntity } from '../../role/entities/role.entity'
+import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
 @Entity({ name: 'sys_menu' })
 export class MenuEntity extends CompleteEntity {

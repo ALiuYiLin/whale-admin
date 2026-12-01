@@ -3,7 +3,7 @@ import { BadRequestException, Injectable } from '@nestjs/common'
 
 import { LoggerService } from '~/core/logger/logger.service'
 
-import { Mission } from '../mission.decorator'
+import { Mission } from '~/modules/system/task/mission.decorator'
 
 /**
  * Api接口请求类型任务

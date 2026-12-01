@@ -1,10 +1,10 @@
 import { forwardRef, Module, Provider } from '@nestjs/common'
 
-import { AuthModule } from '../modules/auth/auth.module'
-import { SystemModule } from '../modules/system/system.module'
+import { AuthModule } from '~/modules/auth/auth.module'
+import { SystemModule } from '~/modules/system/system.module'
 
-import { AdminEventsGateway } from './events/admin.gateway'
-import { WebEventsGateway } from './events/web.gateway'
+import { AdminEventsGateway } from '~/socket/events/admin.gateway'
+import { WebEventsGateway } from '~/socket/events/web.gateway'
 
 const providers: Provider[] = [AdminEventsGateway, WebEventsGateway]
 

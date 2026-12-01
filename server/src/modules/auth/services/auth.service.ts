@@ -12,13 +12,13 @@ import { AppConfig, IAppConfig, ISecurityConfig, SecurityConfig } from '~/config
 
 import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genTokenBlacklistKey } from '~/core/cache/keys'
 
+import { TokenService } from '~/modules/auth/services/token.service'
+
+import { LoginLogService } from '~/modules/system/log/services/login-log.service'
+import { MenuService } from '~/modules/system/menu/services/menu.service'
+import { RoleService } from '~/modules/system/role/services/role.service'
+
 import { UserService } from '~/modules/user/services/user.service'
-
-import { LoginLogService } from '../../system/log/services/login-log.service'
-import { MenuService } from '../../system/menu/services/menu.service'
-import { RoleService } from '../../system/role/services/role.service'
-
-import { TokenService } from './token.service'
 
 @Injectable()
 export class AuthService {

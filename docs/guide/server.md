@@ -19,9 +19,9 @@ server/
 │   ├── common/         # 纯框架能力：adapters/constants/decorators/exceptions/filters/interceptors/middlewares/pipes/utils
 │   ├── core/           # 基础设施：database/cache/logger/mailer/queue/event/http-client/helper
 │   ├── shared/         # 业务共享：pagination/permission
-│   ├── dto/            # 请求/响应 DTO（集中存放）
+│   ├── common/dto/     # 通用 DTO（Pager/Operator）
 │   ├── modules/        # auth / system / file / todo 等业务模块
-│   │   └── <module>/   # entities / models / controllers / services / repositories
+│   │   └── <module>/   # entities / models / dto / controllers / services / repositories
 │   ├── socket/         # WebSocket 网关
 │   └── main.ts
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
@@ -38,7 +38,7 @@ server/
 src/
 ├── config/             # 配置 + 启动时 env 校验（config/validation.ts，zod）
 ├── common/             # 跨业务、无业务语义的框架能力
-│   └── models/response.model.ts
+│   └── dto/            # PagerDto / OperatorDto
 ├── core/               # 基础设施，供所有模块注入
 │   ├── database/       # TypeORM 模块、约束、BaseRepository、entities/base.entity.ts
 │   ├── cache/          # Redis / CacheService / PubSub
@@ -49,18 +49,17 @@ src/
 │   ├── http-client/    # HttpModule 封装
 │   └── core.module.ts
 ├── shared/             # 带业务语义的共享能力（pagination/permission）
-├── dto/                # 请求/响应 DTO（集中存放）
 └── modules/<module>/
     ├── entities/       # 该模块的 @Entity
     ├── models/         # 该模块的 Swagger / 响应模型
+    ├── dto/            # 该模块的请求/响应 DTO
     ├── controllers/    # 只收参数、调用 service
     ├── services/       # 业务逻辑
     ├── repositories/   # 所有 ORM / SQL 查询
     └── x.module.ts
 ```
 
-- 实体与模型跟随业务模块；`base.entity.ts` 在 `core/database/entities/`，通用响应模型在 `common/models/`；
-- DTO 仍集中放在 `src/dto`，引用走别名 `~/dto/user.dto`；
+- 实体、模型、DTO 都跟随业务模块；`base.entity.ts` 在 `core/database/entities/`，通用 Pager/Operator DTO 在 `common/dto/`，通用响应模型在 `common/models/`；
 - TypeORM 的实体加载规则是 `dist/modules/**/*.entity{.ts,.js}`。
 
 ### 仓库与队列

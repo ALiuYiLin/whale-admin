@@ -1,12 +1,12 @@
-import type { PagerDto } from '~/dto/pager.dto'
+import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
 
-import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '~/dto/role.dto'
+import type { PagerDto } from '~/common/dto/pager.dto'
 import type { RoleEntity } from '~/modules/system/role/entities/role.entity'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 
-import { RoleRepository } from '../repositories/role.repository'
+import { RoleRepository } from '~/modules/system/role/repositories/role.repository'
 
 @Injectable()
 export class RoleService {

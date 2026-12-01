@@ -13,15 +13,15 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 
-import { TodoDto, TodoQueryDto, TodoUpdateDto } from '~/dto/todo.dto'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { Resource } from '~/modules/auth/decorators/resource.decorator'
-
 import { ResourceGuard } from '~/modules/auth/guards/resource.guard'
+
 import { TodoEntity } from '~/modules/todo/entities/todo.entity'
+import { TodoService } from '~/modules/todo/services/todo.service'
 
 import { Pagination } from '~/shared/pagination/pagination'
-import { TodoService } from '../services/todo.service'
+import { TodoDto, TodoQueryDto, TodoUpdateDto } from '../dto/todo.dto'
 
 export const permissions = definePermission('todo', {
   LIST: 'list',

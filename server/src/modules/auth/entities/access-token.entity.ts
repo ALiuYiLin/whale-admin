@@ -9,9 +9,9 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm'
 
-import { UserEntity } from '~/modules/user/entities/user.entity'
+import { RefreshTokenEntity } from '~/modules/auth/entities/refresh-token.entity'
 
-import { RefreshTokenEntity } from './refresh-token.entity'
+import { UserEntity } from '~/modules/user/entities/user.entity'
 
 @Entity('user_access_tokens')
 export class AccessTokenEntity extends BaseEntity {

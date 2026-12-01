@@ -1,4 +1,4 @@
-import type { TodoDto, TodoQueryDto, TodoUpdateDto } from '~/dto/todo.dto'
+import type { TodoDto, TodoQueryDto, TodoUpdateDto } from '../dto/todo.dto'
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 

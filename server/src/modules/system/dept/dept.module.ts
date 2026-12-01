@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { DeptController } from '~/modules/system/dept/controllers/dept.controller'
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
-import { UserModule } from '../../user/user.module'
 
-import { RoleModule } from '../role/role.module'
-import { DeptController } from './controllers/dept.controller'
-import { DeptRepository } from './repositories/dept.repository'
-import { DeptService } from './services/dept.service'
+import { DeptRepository } from '~/modules/system/dept/repositories/dept.repository'
+import { DeptService } from '~/modules/system/dept/services/dept.service'
+import { RoleModule } from '~/modules/system/role/role.module'
+import { UserModule } from '~/modules/user/user.module'
 
 const repositories = [DeptRepository]
 const services = [DeptService]

@@ -3,7 +3,7 @@ import { Column, Entity, JoinColumn, ManyToOne, Relation } from 'typeorm'
 
 import { CommonEntity } from '~/core/database/entities/base.entity'
 
-import { TaskEntity } from '../../task/entities/task.entity'
+import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 
 @Entity({ name: 'sys_task_log' })
 export class TaskLogEntity extends CommonEntity {

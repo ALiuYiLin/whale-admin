@@ -1,8 +1,8 @@
-import type { CaptchaLogQueryDto } from '~/dto/log.dto'
+import type { CaptchaLogQueryDto } from '../dto/log.dto'
 
 import { Injectable } from '@nestjs/common'
 
-import { CaptchaLogRepository } from '../repositories/captcha-log.repository'
+import { CaptchaLogRepository } from '~/modules/system/log/repositories/captcha-log.repository'
 
 @Injectable()
 export class CaptchaLogService {

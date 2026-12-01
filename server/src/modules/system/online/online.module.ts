@@ -4,10 +4,10 @@ import { AuthModule } from '~/modules/auth/auth.module'
 
 import { SseModule } from '~/modules/sse/sse.module'
 
-import { UserModule } from '../../user/user.module'
+import { OnlineController } from '~/modules/system/online/controllers/online.controller'
 
-import { OnlineController } from './controllers/online.controller'
-import { OnlineService } from './services/online.service'
+import { OnlineService } from '~/modules/system/online/services/online.service'
+import { UserModule } from '~/modules/user/user.module'
 
 const providers = [OnlineService]
 

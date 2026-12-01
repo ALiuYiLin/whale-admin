@@ -1,4 +1,4 @@
-import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '~/dto/menu.dto'
+import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '../dto/menu.dto'
 import { Injectable } from '@nestjs/common'
 import Redis from 'ioredis'
 
@@ -14,10 +14,10 @@ import { genAuthPermKey, genAuthTokenKey } from '~/core/cache/keys'
 import { SseService } from '~/modules/sse/services/sse.service'
 
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
-import { generatorMenu, generatorRouters } from '~/shared/permission/permission.util'
+import { MenuRepository } from '~/modules/system/menu/repositories/menu.repository'
 
-import { RoleService } from '../../role/services/role.service'
-import { MenuRepository } from '../repositories/menu.repository'
+import { RoleService } from '~/modules/system/role/services/role.service'
+import { generatorMenu, generatorRouters } from '~/shared/permission/permission.util'
 
 @Injectable()
 export class MenuService {

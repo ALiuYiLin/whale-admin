@@ -10,8 +10,8 @@ import { ErrorEnum } from '~/common/constants/error-code.constant'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
 
-import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '../auth.constant'
-import { ResourceObject } from '../decorators/resource.decorator'
+import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '~/modules/auth/auth.constant'
+import { ResourceObject } from '~/modules/auth/decorators/resource.decorator'
 
 @Injectable()
 export class ResourceGuard implements CanActivate {

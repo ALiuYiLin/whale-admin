@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common'
 
-import { LoggerService } from './logger.service'
+import { LoggerService } from '~/core/logger/logger.service'
 
 @Module({})
 export class LoggerModule {

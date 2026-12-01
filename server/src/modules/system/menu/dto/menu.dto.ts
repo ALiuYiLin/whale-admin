@@ -10,7 +10,7 @@ import {
   ValidateIf,
 } from 'class-validator'
 
-import { OperatorDto } from '~/dto/operator.dto'
+import { OperatorDto } from '~/common/dto/operator.dto'
 
 /**
  * 与库表 sys_menu.type、种子数据以及前端选项一致，数值不可对调：

@@ -1,10 +1,10 @@
-import type { ParamConfigDto, ParamConfigQueryDto } from '~/dto/param-config.dto'
+import type { ParamConfigDto, ParamConfigQueryDto } from '../dto/param-config.dto'
 
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
 
-import { ParamConfigRepository } from '../repositories/param-config.repository'
+import { ParamConfigRepository } from '~/modules/system/param-config/repositories/param-config.repository'
 
 @Injectable()
 export class ParamConfigService {

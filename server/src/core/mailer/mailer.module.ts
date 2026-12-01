@@ -7,7 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config'
 
 import { ConfigKeyPaths, IAppConfig, IMailerConfig } from '~/config/index'
 
-import { MailerService } from './mailer.service'
+import { MailerService } from '~/core/mailer/mailer.service'
 
 const providers: Provider<any>[] = [
   MailerService,

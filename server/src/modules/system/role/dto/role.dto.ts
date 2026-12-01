@@ -8,9 +8,9 @@ import {
   MinLength,
 } from 'class-validator'
 
+import { OperatorDto } from '~/common/dto/operator.dto'
+import { PagerDto } from '~/common/dto/pager.dto'
 import { IsUnique } from '~/core/database/constraints/unique.constraint'
-import { OperatorDto } from '~/dto/operator.dto'
-import { PagerDto } from '~/dto/pager.dto'
 
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 

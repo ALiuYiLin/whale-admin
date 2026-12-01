@@ -1,9 +1,9 @@
 import { forwardRef, Module } from '@nestjs/common'
 
-import { SystemModule } from '../system.module'
+import { ServeController } from '~/modules/system/serve/controllers/serve.controller'
 
-import { ServeController } from './controllers/serve.controller'
-import { ServeService } from './services/serve.service'
+import { ServeService } from '~/modules/system/serve/services/serve.service'
+import { SystemModule } from '~/modules/system/system.module'
 
 const providers = [ServeService]
 

@@ -5,13 +5,13 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
-import { StorageDeleteDto, StoragePageDto } from '~/dto/storage.dto'
-
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 
+import { StorageService } from '~/modules/file/storage/services/storage.service'
+
+import { StorageInfo } from '~/modules/file/storage/storage.modal'
 import { Pagination } from '~/shared/pagination/pagination'
-import { StorageService } from '../services/storage.service'
-import { StorageInfo } from '../storage.modal'
+import { StorageDeleteDto, StoragePageDto } from '../dto/storage.dto'
 
 export const permissions = definePermission('tool:storage', {
   LIST: 'list',

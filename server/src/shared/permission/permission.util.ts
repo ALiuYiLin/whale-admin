@@ -1,10 +1,10 @@
 import { ForbiddenException } from '@nestjs/common'
 
 import { isExternal } from '~/common/utils/is.util'
+import { uniqueSlash } from '~/common/utils/tool.util'
 import { envBoolean } from '~/config/env'
-import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 
-import { uniqueSlash } from '../../common/utils/tool.util'
+import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 
 export interface RouteRecordRaw {
   id: number

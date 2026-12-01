@@ -14,8 +14,8 @@ import { EventBusEvents } from '~/common/constants/event-bus.constant'
 import { CacheService } from '~/core/cache/cache.service'
 import { TokenService } from '~/modules/auth/services/token.service'
 
-import { BroadcastBaseGateway } from '../base.gateway'
-import { BusinessEvents } from '../business-event.constant'
+import { BroadcastBaseGateway } from '~/socket/base.gateway'
+import { BusinessEvents } from '~/socket/business-event.constant'
 
 export interface AuthGatewayOptions {
   namespace: string

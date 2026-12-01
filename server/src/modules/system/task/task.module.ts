@@ -3,18 +3,18 @@ import { Module } from '@nestjs/common'
 
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { LogModule } from '~/modules/system/log/log.module'
+
+import { SYS_TASK_QUEUE_NAME, SYS_TASK_QUEUE_PREFIX } from '~/modules/system/task/constant'
+
+import { TaskController } from '~/modules/system/task/controllers/task.controller'
 import { TaskEntity } from '~/modules/system/task/entities/task.entity'
-
-import { LogModule } from '../log/log.module'
-
-import { SYS_TASK_QUEUE_NAME, SYS_TASK_QUEUE_PREFIX } from './constant'
-import { TaskController } from './controllers/task.controller'
-import { EmailJob } from './jobs/email.job'
-import { HttpRequestJob } from './jobs/http-request.job'
-import { LogClearJob } from './jobs/log-clear.job'
-import { TaskRepository } from './repositories/task.repository'
-import { TaskService } from './services/task.service'
-import { TaskConsumer } from './task.processor'
+import { EmailJob } from '~/modules/system/task/jobs/email.job'
+import { HttpRequestJob } from '~/modules/system/task/jobs/http-request.job'
+import { LogClearJob } from '~/modules/system/task/jobs/log-clear.job'
+import { TaskRepository } from '~/modules/system/task/repositories/task.repository'
+import { TaskService } from '~/modules/system/task/services/task.service'
+import { TaskConsumer } from '~/modules/system/task/task.processor'
 
 const repositories = [TaskRepository]
 const providers = [TaskService, TaskConsumer, LogClearJob, HttpRequestJob, EmailJob]

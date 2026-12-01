@@ -1,8 +1,8 @@
-import type { AccountUpdateDto } from '~/dto/account.dto'
-import type { RegisterDto } from '~/dto/auth.dto'
-import type { PasswordUpdateDto } from '~/dto/password.dto'
+import type { PasswordUpdateDto } from '../dto/password.dto'
+import type { UserDto, UserQueryDto, UserUpdateDto } from '../dto/user.dto'
+import type { AccountUpdateDto } from '~/modules/auth/dto/account.dto'
 
-import type { UserDto, UserQueryDto, UserUpdateDto } from '~/dto/user.dto'
+import type { RegisterDto } from '~/modules/auth/dto/auth.dto'
 
 import type { Pagination } from '~/shared/pagination/pagination'
 import { BadRequestException, Injectable } from '@nestjs/common'
@@ -20,11 +20,11 @@ import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genOnlineUserKey } from 
 import { QQService } from '~/core/helper/qq.service'
 import { AccessTokenRepository } from '~/modules/auth/repositories/access-token.repository'
 
+import { ParamConfigService } from '~/modules/system/param-config/services/param-config.service'
+import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from '~/modules/user/demo-admin.util'
 import { UserEntity } from '~/modules/user/entities/user.entity'
 import { AccountInfo } from '~/modules/user/models/user.model'
-import { ParamConfigService } from '../../system/param-config/services/param-config.service'
-import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from '../demo-admin.util'
-import { UserRepository } from '../repositories/user.repository'
+import { UserRepository } from '~/modules/user/repositories/user.repository'
 
 @Injectable()
 export class UserService {

@@ -8,12 +8,12 @@ import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { DeptDto, DeptQueryDto } from '~/dto/dept.dto'
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
-import { DeptService } from '../services/dept.service'
+
+import { DeptService } from '~/modules/system/dept/services/dept.service'
+import { DeptDto, DeptQueryDto } from '../dto/dept.dto'
 
 export const permissions = definePermission('system:dept', {
   LIST: 'list',

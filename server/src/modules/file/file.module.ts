@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common'
 
 import { RouterModule } from '@nestjs/core'
 
-import { StorageModule } from './storage/storage.module'
-import { UploadModule } from './upload/upload.module'
+import { StorageModule } from '~/modules/file/storage/storage.module'
+import { UploadModule } from '~/modules/file/upload/upload.module'
 
 const modules = [StorageModule, UploadModule]
 

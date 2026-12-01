@@ -3,7 +3,7 @@ import { Column, Entity, JoinColumn, ManyToOne, Relation } from 'typeorm'
 
 import { CommonEntity } from '~/core/database/entities/base.entity'
 
-import { UserEntity } from '../../../user/entities/user.entity'
+import { UserEntity } from '~/modules/user/entities/user.entity'
 
 @Entity({ name: 'sys_login_log' })
 export class LoginLogEntity extends CommonEntity {

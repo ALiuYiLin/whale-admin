@@ -8,9 +8,9 @@ import { FastifyRequest } from 'fastify'
 
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { AuthService } from '~/modules/auth/services/auth.service'
+import { ALLOW_ANON_KEY, PERMISSION_KEY, PUBLIC_KEY, Roles } from '~/modules/auth/auth.constant'
 
-import { ALLOW_ANON_KEY, PERMISSION_KEY, PUBLIC_KEY, Roles } from '../auth.constant'
+import { AuthService } from '~/modules/auth/services/auth.service'
 
 @Injectable()
 export class RbacGuard implements CanActivate {

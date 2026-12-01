@@ -9,9 +9,9 @@ import { env } from '~/config/env'
 
 import { ConfigKeyPaths, IDatabaseConfig } from '~/config/index'
 
-import { EntityExistConstraint } from './constraints/entity-exist.constraint'
-import { UniqueConstraint } from './constraints/unique.constraint'
-import { TypeORMLogger } from './typeorm-logger'
+import { EntityExistConstraint } from '~/core/database/constraints/entity-exist.constraint'
+import { UniqueConstraint } from '~/core/database/constraints/unique.constraint'
+import { TypeORMLogger } from '~/core/database/typeorm-logger'
 
 const providers = [EntityExistConstraint, UniqueConstraint]
 

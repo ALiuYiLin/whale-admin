@@ -1,9 +1,9 @@
 import { forwardRef, Module } from '@nestjs/common'
 
-import { StorageModule } from '../storage/storage.module'
+import { StorageModule } from '~/modules/file/storage/storage.module'
 
-import { UploadController } from './controllers/upload.controller'
-import { UploadService } from './services/upload.service'
+import { UploadController } from '~/modules/file/upload/controllers/upload.controller'
+import { UploadService } from '~/modules/file/upload/services/upload.service'
 
 const services = [UploadService]
 

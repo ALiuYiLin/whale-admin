@@ -18,12 +18,12 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 import { AppConfig, IAppConfig, RouterWhiteList } from '~/config/index'
 import { genTokenBlacklistKey } from '~/core/cache/keys'
 
+import { AuthStrategy, PUBLIC_KEY } from '~/modules/auth/auth.constant'
+
 import { AuthService } from '~/modules/auth/services/auth.service'
 
+import { TokenService } from '~/modules/auth/services/token.service'
 import { checkIsDemoMode } from '~/shared/permission/permission.util'
-
-import { AuthStrategy, PUBLIC_KEY } from '../auth.constant'
-import { TokenService } from '../services/token.service'
 
 /** @type {import('fastify').RequestGenericInterface} */
 interface RequestType {
