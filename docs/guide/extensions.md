@@ -186,16 +186,15 @@ AUTH_AUDIENCE = admin
 
 已完成：
 
-- `server-auth`：装饰器、JwtStrategy、JwtAuthGuard、AuthService、TokenService、CaptchaService；
-- `server-rbac`：RequirePermissions、RbacGuard、PermissionService、IAM 实体与启动同步；
-- auth 服务通过 `AuthUserPort` / `AuthRolePort` / `AuthMenuPort` / `AuthLoginLogPort` / `AuthCachePort` / `AuthTokenStorePort` 与 server 领域解耦；
+- `server-auth`：装饰器、JwtStrategy、JwtAuthGuard、AuthService、TokenService、CaptchaService、auth Controller/DTO/model、access/refresh token entity 与 repository；
+- `server-rbac`：RequirePermissions、RbacGuard、PermissionService、PermissionSyncService、IAM 实体/Repository、PermissionController；
+- auth 服务通过 `AuthUserPort` / `AuthRolePort` / `AuthMenuPort` / `AuthLoginLogPort` / `AuthCachePort` / `AuthTokenStorePort` / `AuthAccountPort` / `AuthMailPort` 与 server 领域解耦；
 - rbac 服务通过 `RbacMenuPort` / `RbacRolePort` 与 server 菜单、角色解耦；
 - JWT audience 校验与权限 audience 过滤。
 
 仍未完成：
 
-- auth 的 Controller、DTO、登录 model，以及 token entity/repository 仍在 `server/`（通过 `AuthTokenStorePort` 适配）；
-- `PermissionController` 与 `AuthModule`/`PermissionModule` 的 DI 组装仍在 `server/`；
+- `AuthModule` / `PermissionModule` 的 DI 组装仍在 `server/`，负责把领域端口和 TypeORM Repository 接起来；
 - 尚未创建独立的 `apps/client-api`，客户端 audience 目前是配置与 token 层准备；
 - 菜单权限仍通过 `menuIds` 选择，扩展权限通过独立的 `extraPermissionIds` 授予；
 - `server-db-mysql` / `server-db-postgres` 只有连接模块骨架，现有 server 仍使用原有 TypeORM 连接；

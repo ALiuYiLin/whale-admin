@@ -1,8 +1,7 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
-import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
-import { AccessTokenRepository } from '~/modules/auth/repositories/access-token.repository'
+import { AccessTokenEntity, AccessTokenRepository } from '@whale-admin/server-auth'
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
 import { MenuModule } from '~/modules/system/menu/menu.module'
 import { ParamConfigModule } from '~/modules/system/param-config/param-config.module'

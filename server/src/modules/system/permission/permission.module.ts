@@ -5,6 +5,7 @@ import {
   IamPermissionEntity,
   IamPermissionRepository,
   IamRolePermissionEntity,
+  PermissionController,
   PermissionService,
   PermissionSyncService,
 } from '@whale-admin/server-rbac'
@@ -12,7 +13,6 @@ import {
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
-import { PermissionController } from './controllers/permission.controller'
 import { permissionPortProviders } from './permission-port.providers'
 
 @Global()

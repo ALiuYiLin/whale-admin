@@ -1,10 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { Type } from 'class-transformer'
-import {
-  IsEmail,
-  IsInt,
-  IsOptional,
-} from 'class-validator'
+import { IsEmail, IsInt, IsOptional } from 'class-validator'
 
 export class ImageCaptchaDto {
   @ApiProperty({
@@ -20,7 +16,7 @@ export class ImageCaptchaDto {
   @ApiProperty({
     required: false,
     default: 50,
-    description: '验证码宽度',
+    description: '验证码高度',
   })
   @Type(() => Number)
   @IsInt()

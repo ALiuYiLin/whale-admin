@@ -1,10 +1,10 @@
 import { Controller, Get } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
-import { IamPermissionEntity, PermissionService } from '@whale-admin/server-rbac'
-import { ApiResult } from '~/common/decorators/api-result.decorator'
-import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { Perm } from '~/modules/auth/decorators/permission.decorator'
+import { ApiResult, ApiSecurityAuth, Perm } from '@whale-admin/server-auth'
+
+import { IamPermissionEntity } from '../entities/iam-permission.entity'
+import { PermissionService } from '../permission.service'
 
 @ApiTags('System - 权限模块')
 @ApiSecurityAuth()

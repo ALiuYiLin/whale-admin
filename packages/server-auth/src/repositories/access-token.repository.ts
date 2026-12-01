@@ -2,25 +2,21 @@ import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 
-import { BaseRepository } from '~/core/database/repository/base.repository'
-import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
+import { AccessTokenEntity } from '../entities/access-token.entity'
 
 @Injectable()
-export class AccessTokenRepository extends BaseRepository<AccessTokenEntity> {
+export class AccessTokenRepository {
   constructor(
     @InjectRepository(AccessTokenEntity)
-    repository: Repository<AccessTokenEntity>,
-  ) {
-    super(repository)
-  }
+    private readonly repository: Repository<AccessTokenEntity>,
+  ) {}
 
   async create(value: string, uid: number, expiredAt: Date): Promise<AccessTokenEntity> {
-    const token = this.repository.create({
+    return this.repository.save(this.repository.create({
       value,
-      user: { id: uid } as any,
+      userId: uid,
       expired_at: expiredAt,
-    })
-    return this.repository.save(token)
+    }))
   }
 
   findByTokenId(id: string): Promise<AccessTokenEntity | null> {
@@ -34,7 +30,7 @@ export class AccessTokenRepository extends BaseRepository<AccessTokenEntity> {
   findByValueWithRelations(value: string): Promise<AccessTokenEntity | null> {
     return this.repository.findOne({
       where: { value },
-      relations: ['user', 'refreshToken'],
+      relations: ['refreshToken'],
       cache: true,
     })
   }

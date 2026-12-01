@@ -6,13 +6,10 @@ import {
   JoinTable,
   ManyToMany,
   ManyToOne,
-  OneToMany,
   Relation,
 } from 'typeorm'
 
 import { CommonEntity } from '~/core/database/entities/base.entity'
-
-import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
 
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
@@ -61,9 +58,4 @@ export class UserEntity extends CommonEntity {
   @ManyToOne(() => DeptEntity, dept => dept.users)
   @JoinColumn({ name: 'dept_id' })
   dept: Relation<DeptEntity>
-
-  @OneToMany(() => AccessTokenEntity, accessToken => accessToken.user, {
-    cascade: true,
-  })
-  accessTokens: Relation<AccessTokenEntity[]>
 }

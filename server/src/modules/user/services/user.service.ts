@@ -1,24 +1,21 @@
-import type { PasswordUpdateDto } from '../dto/password.dto'
+import type { AccountUpdateDto, PasswordUpdateDto, RegisterDto } from '@whale-admin/server-auth'
 import type { UserDto, UserQueryDto, UserUpdateDto } from '../dto/user.dto'
-import type { AccountUpdateDto } from '~/modules/auth/dto/account.dto'
-
-import type { RegisterDto } from '~/modules/auth/dto/auth.dto'
 
 import type { Pagination } from '~/shared/pagination/pagination'
 import { BadRequestException, Injectable } from '@nestjs/common'
+import { AccessTokenRepository } from '@whale-admin/server-auth'
 import Redis from 'ioredis'
-import { isEmpty, isNil } from 'lodash'
 
+import { isEmpty, isNil } from 'lodash'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { ROOT_USER_ID, SYS_USER_INITPASSWORD } from '~/common/constants/system.constant'
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
+
 import { md5, randomValue } from '~/common/utils/index'
 
 import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genOnlineUserKey } from '~/core/cache/keys'
-
 import { QQService } from '~/core/helper/qq.service'
-import { AccessTokenRepository } from '~/modules/auth/repositories/access-token.repository'
 
 import { ParamConfigService } from '~/modules/system/param-config/services/param-config.service'
 import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from '~/modules/user/demo-admin.util'

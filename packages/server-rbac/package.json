@@ -10,6 +10,7 @@
   "dependencies": {
     "@nestjs/common": "^11.0.13",
     "@nestjs/core": "^11.0.13",
+    "@nestjs/swagger": "^11.1.0",
     "@whale-admin/server-auth": "workspace:*",
     "@whale-admin/server-contracts": "workspace:*"
   },

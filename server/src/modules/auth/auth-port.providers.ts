@@ -3,20 +3,23 @@ import type { ConfigKeyPaths, IAppConfig, ISecurityConfig } from '~/config/index
 import { ConfigService } from '@nestjs/config'
 
 import {
+  AccessTokenRepository,
+  AUTH_ACCOUNT_PORT,
   AUTH_CACHE_PORT,
   AUTH_CAPTCHA_LOG_PORT,
   AUTH_LOGIN_LOG_PORT,
+  AUTH_MAIL_PORT,
   AUTH_MENU_PORT,
   AUTH_ROLE_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   AUTH_USER_PORT,
+  RefreshTokenRepository,
 } from '@whale-admin/server-auth'
 
 import Redis from 'ioredis'
 import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
-import { AccessTokenRepository } from '~/modules/auth/repositories/access-token.repository'
-import { RefreshTokenRepository } from '~/modules/auth/repositories/refresh-token.repository'
+import { MailerService } from '~/core/mailer/mailer.service'
 import { CaptchaLogService } from '~/modules/system/log/services/captcha-log.service'
 import { LoginLogService } from '~/modules/system/log/services/login-log.service'
 import { MenuService } from '~/modules/system/menu/services/menu.service'
@@ -24,6 +27,25 @@ import { RoleService } from '~/modules/system/role/services/role.service'
 import { UserService } from '~/modules/user/services/user.service'
 
 export const authPortProviders: Provider[] = [
+  {
+    provide: AUTH_ACCOUNT_PORT,
+    inject: [UserService],
+    useFactory: (userService: UserService) => ({
+      register: (dto: any) => userService.register(dto),
+      getAccountInfo: (uid: number) => userService.getAccountInfo(uid),
+      updateAccountInfo: (uid: number, dto: any) => userService.updateAccountInfo(uid, dto),
+      updatePassword: (uid: number, dto: any) => userService.updatePassword(uid, dto),
+    }),
+  },
+  {
+    provide: AUTH_MAIL_PORT,
+    inject: [MailerService],
+    useFactory: (mailerService: MailerService) => ({
+      checkLimit: (to: string, ip: string) => mailerService.checkLimit(to, ip),
+      sendVerificationCode: (to: string) => mailerService.sendVerificationCode(to),
+      log: (to: string, code: string, ip: string) => mailerService.log(to, code, ip),
+    }),
+  },
   {
     provide: AUTH_USER_PORT,
     inject: [UserService],
@@ -124,7 +146,7 @@ export const authPortProviders: Provider[] = [
           id: token.id,
           value: token.value,
           expiredAt: token.expired_at,
-          userId: token.user?.id ?? 0,
+          userId: token.userId,
           refreshToken: token.refreshToken
             ? { value: token.refreshToken.value, expiredAt: token.refreshToken.expired_at }
             : null,
@@ -146,7 +168,7 @@ export const authPortProviders: Provider[] = [
             id: token.accessToken.id,
             value: token.accessToken.value,
             expiredAt: token.accessToken.expired_at,
-            userId: token.accessToken.user?.id ?? 0,
+            userId: token.accessToken.userId,
           },
         }
       },

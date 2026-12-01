@@ -4,14 +4,11 @@ import {
   CreateDateColumn,
   Entity,
   JoinColumn,
-  ManyToOne,
   OneToOne,
   PrimaryGeneratedColumn,
 } from 'typeorm'
 
-import { RefreshTokenEntity } from '~/modules/auth/entities/refresh-token.entity'
-
-import { UserEntity } from '~/modules/user/entities/user.entity'
+import { RefreshTokenEntity } from './refresh-token.entity'
 
 @Entity('user_access_tokens')
 export class AccessTokenEntity extends BaseEntity {
@@ -27,14 +24,11 @@ export class AccessTokenEntity extends BaseEntity {
   @CreateDateColumn({ comment: '令牌创建时间' })
   created_at!: Date
 
+  @Column({ name: 'user_id' })
+  userId!: number
+
   @OneToOne(() => RefreshTokenEntity, refreshToken => refreshToken.accessToken, {
     cascade: true,
   })
   refreshToken!: RefreshTokenEntity
-
-  @ManyToOne(() => UserEntity, user => user.accessTokens, {
-    onDelete: 'CASCADE',
-  })
-  @JoinColumn({ name: 'user_id' })
-  user!: UserEntity
 }
