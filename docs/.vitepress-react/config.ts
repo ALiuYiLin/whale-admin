@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress-react'
 import { demoPlugin } from './plugins/demo'
+import { mermaidPlugin } from './plugins/mermaid'
 
 export default defineConfig({
   title: 'Whale Admin',
@@ -9,6 +10,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(demoPlugin)
+      md.use(mermaidPlugin)
     },
   },
   themeConfig: {
@@ -25,6 +27,7 @@ export default defineConfig({
             { text: '后端 server', link: '/guide/server' },
             { text: '前端 web', link: '/guide/web' },
             { text: '组件库', link: '/guide/components' },
+            { text: 'Mermaid 图表', link: '/guide/mermaid' },
           ],
         },
       ],
