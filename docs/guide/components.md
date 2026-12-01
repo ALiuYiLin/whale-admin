@@ -82,3 +82,33 @@ export function App() {
 | `Sidebar` | 侧边导航：品牌区、分组、菜单项、状态卡、用户区，`collapsed` 折叠 |
 
 具体用法与在线效果见 [组件总览](/components/)。
+
+## 编写组件示例（:::demo）
+
+文档站内置 `demo` 容器插件，示例源码放在 `docs/examples/`，Markdown 里只需写：
+
+```md
+:::demo 通过 `variant` 切换视觉风格。
+button/variants
+:::
+```
+
+插件会读取 `docs/examples/button/variants.tsx`，渲染为「可交互示例 + 查看源码」，实现见 `docs/.vitepress-react/plugins/demo.ts`。
+
+页面需要通过 `<script>` 引入一次 `Demo` 组件：
+
+```md
+<script>
+import { Demo } from './Demo.tsx'
+</script>
+```
+
+示例文件使用默认导出：
+
+```tsx
+import { Button } from '@whale-admin/components'
+
+export default function ButtonVariants() {
+  return <Button>Default</Button>
+}
+```

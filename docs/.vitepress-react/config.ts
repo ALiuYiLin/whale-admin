@@ -1,10 +1,16 @@
 import { defineConfig } from 'vitepress-react'
+import { demoPlugin } from './plugins/demo'
 
 export default defineConfig({
   title: 'Whale Admin',
   description: 'Whale Admin 全栈管理系统文档：NestJS 后端 + Vue3 管理端 + React 组件库',
   lang: 'zh-CN',
   cleanUrls: true,
+  markdown: {
+    config(md) {
+      md.use(demoPlugin)
+    },
+  },
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/' },

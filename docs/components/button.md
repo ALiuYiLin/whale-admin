@@ -3,8 +3,7 @@ title: Button 按钮
 ---
 
 <script>
-import { Button } from '@whale-admin/components'
-import { DemoBox } from './DemoBox.tsx'
+import { Demo } from './Demo.tsx'
 </script>
 
 # Button 按钮
@@ -13,64 +12,27 @@ import { DemoBox } from './DemoBox.tsx'
 
 ## 变体
 
-<DemoBox title="variant">
-  <div className="demo-row">
-    <Button>Default</Button>
-    <Button variant="neutral">Neutral</Button>
-    <Button variant="secondary">Secondary</Button>
-    <Button variant="outline">Outline</Button>
-    <Button variant="ghost">Ghost</Button>
-    <Button variant="link">Link</Button>
-    <Button variant="destructive">Destructive</Button>
-  </div>
-</DemoBox>
-
-```tsx
-<Button>Default</Button>
-<Button variant="neutral">Neutral</Button>
-<Button variant="secondary">Secondary</Button>
-<Button variant="outline">Outline</Button>
-<Button variant="ghost">Ghost</Button>
-<Button variant="link">Link</Button>
-<Button variant="destructive">Destructive</Button>
-```
+:::demo 通过 `variant` 切换视觉风格。
+button/variants
+:::
 
 ## 尺寸
 
-<DemoBox title="size">
-  <div className="demo-row">
-    <Button size="sm">Small</Button>
-    <Button>Default</Button>
-    <Button size="lg">Large</Button>
-    <Button size="icon" aria-label="add">+</Button>
-  </div>
-</DemoBox>
-
-```tsx
-<Button size="sm">Small</Button>
-<Button>Default</Button>
-<Button size="lg">Large</Button>
-<Button size="icon" aria-label="add">+</Button>
-```
+:::demo 通过 `size` 切换尺寸；`icon` 用于正方形图标按钮。
+button/sizes
+:::
 
 ## 禁用状态
 
-<DemoBox>
-  <div className="demo-row">
-    <Button disabled>Disabled</Button>
-    <Button variant="outline" disabled>Disabled Outline</Button>
-  </div>
-</DemoBox>
+:::demo 设置 `disabled` 后按钮不可交互，`outline` 变体同样适用。
+button/disabled
+:::
 
 ## asChild
 
-`asChild` 会把按钮样式与行为交给子元素，常用于把链接渲染成按钮：
-
-```tsx
-<Button asChild>
-  <a href="/components/">打开组件文档</a>
-</Button>
-```
+:::demo `asChild` 会把按钮样式与行为交给子元素，常用于把链接渲染成按钮。
+button/as-child
+:::
 
 ## Props
 
