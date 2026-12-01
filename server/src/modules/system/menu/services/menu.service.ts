@@ -11,8 +11,6 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 import { deleteEmptyChildren } from '~/common/utils/index'
 import { genAuthPermKey, genAuthTokenKey } from '~/core/cache/keys'
 
-import { SseService } from '~/modules/sse/services/sse.service'
-
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { MenuRepository } from '~/modules/system/menu/repositories/menu.repository'
 
@@ -25,7 +23,7 @@ export class MenuService {
     @InjectRedis() private readonly redis: Redis,
     private readonly menuRepository: MenuRepository,
     private readonly roleService: RoleService,
-    private readonly sseService: SseService,
+
   ) {}
 
   /**
@@ -44,12 +42,10 @@ export class MenuService {
 
   async create(menu: MenuDto): Promise<void> {
     const result = await this.menuRepository.create(menu)
-    this.sseService.noticeClientToUpdateMenusByMenuIds([result.id])
   }
 
   async update(id: number, menu: MenuUpdateDto): Promise<void> {
     await this.menuRepository.update(id, menu)
-    this.sseService.noticeClientToUpdateMenusByMenuIds([id])
   }
 
   /**
@@ -160,14 +156,13 @@ export class MenuService {
     const online = await this.redis.get(genAuthTokenKey(uid))
     if (online) {
       await this.redis.set(genAuthPermKey(uid), JSON.stringify(perms))
-      this.sseService.noticeClientToUpdateMenusByUserIds([uid])
     }
   }
 
   /**
    * 刷新所有在线用户的权限
    */
-  async refreshOnlineUserPerms(isNoticeUser = true): Promise<void> {
+  async refreshOnlineUserPerms(): Promise<void> {
     const onlineUserIds: string[] = await this.redis.keys(genAuthTokenKey('*'))
     if (onlineUserIds && onlineUserIds.length > 0) {
       const promiseArr = onlineUserIds
@@ -179,8 +174,6 @@ export class MenuService {
           return uid
         })
       const uids = await Promise.all(promiseArr)
-      if (isNoticeUser)
-        this.sseService.noticeClientToUpdateMenusByUserIds(uids)
     }
   }
 

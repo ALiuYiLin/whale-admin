@@ -6,9 +6,29 @@
 
 - NestJS 11 + Fastify
 - TypeORM + MySQL
-- Redis（缓存、验证码、在线用户、Socket.IO adapter）
-- Bull 队列 + `@nestjs/schedule` 定时任务
+- Redis（缓存、验证码、JWT 黑名单/在线状态）
 - Swagger（`/api-docs`）
+- 无 WebSocket / SSE / Bull / 本地定时任务（Serverless 裁剪）
+
+## Serverless（阿里云 FC）适配
+
+当前分支 `refactor/serverless` 已移除依赖长连接、本地磁盘和常驻进程的能力：
+
+- 移除 `socket/`（Socket.IO 网关）、`modules/sse/`（SSE 推送）、`modules/system/online/`（在线用户）
+- 移除 `modules/system/task/`、`modules/tasks/`（Bull 队列与调度）、`core/queue/`、`@nestjs/schedule` 定时任务
+- 移除 `modules/file/`（本地上传/存储）与静态资源服务，文件能力需改为 OSS 直传
+- 移除 `modules/system/serve/`（systeminformation）
+- 日志改为 stdout（由 SLS 采集），不再写本地文件
+- `main.ts` 支持 `PORT` 环境变量（FC Web 函数注入），本地仍用 `APP_PORT`
+- Fastify 保留，但仅保留最小 HTTP 适配器（无 static/cookie/multipart 插件）
+
+如果后续需要实时通知或文件上传：
+
+- 实时：API Gateway WebSocket + FC，或独立常驻实时服务；不建议在 FC 内维持 SSE/WebSocket
+- 定时任务：FC 定时触发器调用受保护接口
+- 文件：前端直传 OSS，FC 只签发 STS/回调
+
+> 前端仍保留原 WebSocket/SSE/文件/任务页面代码，部署到 FC 时需要同步裁剪或隐藏这些入口。
 
 ## 目录结构
 
@@ -20,9 +40,8 @@ server/
 │   ├── core/           # 基础设施：database/cache/logger/mailer/queue/event/http-client/helper
 │   ├── shared/         # 业务共享：pagination/permission
 │   ├── common/dto/     # 通用 DTO（Pager/Operator）
-│   ├── modules/        # auth / system / file / todo 等业务模块
+│   ├── modules/        # auth / system / todo 等业务模块
 │   │   └── <module>/   # entities / models / dto / controllers / services / repositories
-│   ├── socket/         # WebSocket 网关
 │   └── main.ts
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
 ├── test/               # 测试（unit/ 镜像 src 结构）
@@ -42,10 +61,8 @@ src/
 ├── core/               # 基础设施，供所有模块注入
 │   ├── database/       # TypeORM 模块、约束、BaseRepository、entities/base.entity.ts
 │   ├── cache/          # Redis / CacheService / PubSub
-│   ├── logger/         # Winston
+│   ├── logger/         # stdout（ConsoleLogger）
 │   ├── mailer/         # 邮件
-│   ├── queue/          # Bull 根配置
-│   ├── event/          # EventEmitter
 │   ├── http-client/    # HttpModule 封装
 │   └── core.module.ts
 ├── shared/             # 带业务语义的共享能力（pagination/permission）
@@ -62,11 +79,10 @@ src/
 - 实体、模型、DTO 都跟随业务模块；`base.entity.ts` 在 `core/database/entities/`，通用 Pager/Operator DTO 在 `common/dto/`，通用响应模型在 `common/models/`；
 - TypeORM 的实体加载规则是 `dist/modules/**/*.entity{.ts,.js}`。
 
-### 仓库与队列
+### 仓库
 
 - `core/database/repository/base.repository.ts` 提供 `BaseRepository`；
-- 每个业务模块有 `repositories/xxx.repository.ts`，所有 ORM 查询、`createQueryBuilder`、raw SQL 都收在 Repository 内，Service 不再直接依赖 TypeORM `Repository`；
-- 队列根配置在 `core/queue/queue.module.ts`，任务队列的注册与 Job 定义在 `modules/system/task/`（`jobs/` 下为任务执行器）。
+- 每个业务模块有 `repositories/xxx.repository.ts`，所有 ORM 查询、`createQueryBuilder`、raw SQL 都收在 Repository 内，Service 不再直接依赖 TypeORM `Repository`。
 
 ## 环境变量
 

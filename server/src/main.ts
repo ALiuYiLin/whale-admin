@@ -1,7 +1,4 @@
 import type { ConfigKeyPaths } from '~/config/index'
-import cluster from 'node:cluster'
-
-import path from 'node:path'
 import {
   HttpStatus,
   Logger,
@@ -17,9 +14,8 @@ import { useContainer } from 'class-validator'
 
 import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
-import { RedisIoAdapter } from '~/common/adapters/socket.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
-import { isDev, isMainProcess } from '~/config/env'
+import { isDev } from '~/config/env'
 import { LoggerService } from '~/core/logger/logger.service'
 import { setupSwagger } from '~/setup-swagger'
 
@@ -32,71 +28,57 @@ async function bootstrap() {
     {
       bufferLogs: true,
       snapshot: true,
-      // forceCloseConnections: true,
     },
   )
 
   const configService = app.get(ConfigService<ConfigKeyPaths>)
-
   const { port, globalPrefix } = configService.get('app', { infer: true })
+
+  // FC Web 函数会注入 PORT，本地仍使用 APP_PORT
+  const listenPort = Number(process.env.PORT) || port
 
   // class-validator 的 DTO 类中注入 nest 容器的依赖 (用于自定义验证器)
   useContainer(app.select(AppModule), { fallbackOnErrors: true })
 
-  // 允许跨域
   app.enableCors({
     origin: '*',
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'], // 明确允许方法
-    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'], // 按需配置允许的请求头
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   })
 
   app.setGlobalPrefix(globalPrefix)
-  app.useStaticAssets({ root: path.join(__dirname, '..', 'public') })
-  // Starts listening for shutdown hooks
   !isDev && app.enableShutdownHooks()
 
-  if (isDev) {
+  if (isDev)
     app.useGlobalInterceptors(new LoggingInterceptor())
-  }
 
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
       whitelist: true,
       transformOptions: { enableImplicitConversion: true },
-      // forbidNonWhitelisted: true, // 禁止 无装饰器验证的数据通过
       errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
       stopAtFirstError: true,
       exceptionFactory: errors =>
         new UnprocessableEntityException(
           errors.map((e) => {
             const rule = Object.keys(e.constraints!)[0]
-            const msg = e.constraints![rule]
-            return msg
+            return e.constraints![rule]
           })[0],
         ),
     }),
   )
 
-  app.useWebSocketAdapter(new RedisIoAdapter(app))
-
   const printSwaggerLog = setupSwagger(app, configService)
 
-  await app.listen(port, '0.0.0.0', async () => {
+  await app.listen(listenPort, '0.0.0.0', async () => {
     app.useLogger(app.get(LoggerService))
     const url = await app.getUrl()
     const { pid } = process
-    const env = cluster.isPrimary
-    const prefix = env ? 'P' : 'W'
-
-    if (!isMainProcess)
-      return
 
     printSwaggerLog?.()
-
-    const logger = new Logger('NestApplication')
-    logger.log(`[${prefix + pid}] Server running on ${url}`)
+    new Logger('NestApplication').log(`[P${pid}] Server running on ${url}`)
   })
 
   if (module.hot) {

@@ -27,9 +27,7 @@ export class ResourceGuard implements CanActivate {
     ])
 
     const request = context.switchToHttp().getRequest<FastifyRequest>()
-    const isSse = request.headers.accept === 'text/event-stream'
-    // 忽略 sse 请求
-    if (isPublic || isSse)
+    if (isPublic)
       return true
 
     const { user } = request

@@ -1,13 +1,9 @@
 import type { Provider } from '@nestjs/common'
 import { Global, Module } from '@nestjs/common'
 
-import { CronService } from '~/core/helper/cron.service'
 import { QQService } from '~/core/helper/qq.service'
 
-const providers: Provider[] = [
-  CronService,
-  QQService,
-]
+const providers: Provider[] = [QQService]
 
 @Global()
 @Module({

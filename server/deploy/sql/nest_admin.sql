@@ -204,12 +204,7 @@ INSERT INTO `sys_menu` (`id`, `parent_id`, `path`, `name`, `permission`, `type`,
 (3, 1, '/system/role', '角色管理', 'system:role:list', 1, 'ep:user', 1, 'system/role/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (4, 1, '/system/menu', '菜单管理', 'system:menu:list', 1, 'ep:menu', 2, 'system/menu/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (5, 1, '/system/monitor', '系统监控', '', 0, 'ep:monitor', 5, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(6, 5, '/system/monitor/online', '在线用户', 'system:online:list', 1, '', 0, 'system/monitor/online/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (7, 5, '/sys/monitor/login-log', '登录日志', 'system:log:login:list', 1, '', 0, 'system/monitor/log/login/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(8, 5, '/system/monitor/serve', '服务监控', 'system:serve:stat', 1, '', 4, 'system/monitor/serve/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(9, 1, '/system/schedule', '任务调度', '', 0, 'ant-design:schedule-filled', 6, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(10, 9, '/system/task', '任务管理', '', 1, '', 0, 'system/schedule/task/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(11, 9, '/system/task/log', '任务日志', 'system:task:list', 1, '', 0, 'system/schedule/log/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (20, 2, NULL, '新增', 'system:user:create', 2, '', 0, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (21, 2, '', '删除', 'system:user:delete', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (22, 2, '', '更新', 'system:user:update', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
@@ -222,21 +217,8 @@ INSERT INTO `sys_menu` (`id`, `parent_id`, `path`, `name`, `permission`, `type`,
 (29, 4, NULL, '删除', 'system:menu:delete', 2, NULL, 0, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (30, 4, '', '修改', 'system:menu:update', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (31, 4, NULL, '查询', 'system:menu:read', 2, NULL, 0, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(32, 6, '', '下线', 'system:online:kick', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(34, 10, '', '新增', 'system:task:create', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(35, 10, '', '删除', 'system:task:delete', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(36, 10, '', '执行一次', 'system:task:once', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(37, 10, '', '查询', 'system:task:read', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(38, 10, '', '运行', 'system:task:start', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(39, 10, '', '暂停', 'system:task:stop', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(40, 10, '', '更新', 'system:task:update', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (41, 7, '', '查询登录日志', 'system:log:login:list', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(42, 7, '', '查询任务日志', 'system:log:task:list', 2, '', 0, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (43, NULL, '/about', '关于', '', 1, 'ant-design:info-circle-outlined', 260, 'account/about', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(48, NULL, '/tool', '系统工具', NULL, 0, 'ant-design:tool-outlined', 254, '', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(51, 48, '/tool/storage', '存储管理', 'tool:storage:list', 1, 'ant-design:appstore-outlined', 2, 'tool/storage/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(52, 51, NULL, '文件上传', 'upload:upload', 2, '', 0, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
-(53, 51, NULL, '文件删除', 'tool:storage:delete', 2, '', 2, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (54, 2, NULL, '修改密码', 'system:user:password', 2, '', 5, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (56, 1, '/system/dict-type', '字典管理', 'system:dict-type:list', 1, 'ant-design:book-outlined', 4, 'system/dict-type/index', 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
 (57, 56, NULL, '新增', 'system:dict-type:create', 2, '', 1, NULL, 0, 1, 1, '2023-11-10 00:31:44.023393', '2024-02-28 22:05:52.102649', 0, 1, NULL, NULL, NULL),
@@ -314,12 +296,7 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (1, 3),
 (1, 4),
 (1, 5),
-(1, 6),
 (1, 7),
-(1, 8),
-(1, 9),
-(1, 10),
-(1, 11),
 (1, 20),
 (1, 21),
 (1, 22),
@@ -332,21 +309,8 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (1, 29),
 (1, 30),
 (1, 31),
-(1, 32),
-(1, 34),
-(1, 35),
-(1, 36),
-(1, 37),
-(1, 38),
-(1, 39),
-(1, 40),
 (1, 41),
-(1, 42),
 (1, 43),
-(1, 48),
-(1, 51),
-(1, 52),
-(1, 53),
 (1, 54),
 (1, 56),
 (1, 57),
@@ -374,27 +338,9 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (1, 111),
 (2, 1),
 (2, 5),
-(2, 6),
 (2, 7),
-(2, 8),
-(2, 9),
-(2, 10),
-(2, 11),
-(2, 32),
-(2, 34),
-(2, 35),
-(2, 36),
-(2, 37),
-(2, 38),
-(2, 39),
-(2, 40),
 (2, 41),
-(2, 42),
 (2, 43),
-(2, 48),
-(2, 51),
-(2, 52),
-(2, 53),
 (2, 56),
 (2, 57),
 (2, 58),
@@ -419,12 +365,7 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (9, 3),
 (9, 4),
 (9, 5),
-(9, 6),
 (9, 7),
-(9, 8),
-(9, 9),
-(9, 10),
-(9, 11),
 (9, 20),
 (9, 21),
 (9, 22),
@@ -437,16 +378,7 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (9, 29),
 (9, 30),
 (9, 31),
-(9, 32),
-(9, 34),
-(9, 35),
-(9, 36),
-(9, 37),
-(9, 38),
-(9, 39),
-(9, 40),
 (9, 41),
-(9, 42),
 (9, 54),
 (9, 56),
 (9, 57),
@@ -467,56 +399,6 @@ INSERT INTO `sys_role_menus` (`role_id`, `menu_id`) VALUES
 (9, 88),
 (9, 89),
 (9, 92);
-
--- ----------------------------
--- Table structure for `sys_task`
--- ----------------------------
-DROP TABLE IF EXISTS `sys_task`;
-CREATE TABLE `sys_task` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `service` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
-  `type` tinyint NOT NULL DEFAULT '0',
-  `status` tinyint NOT NULL DEFAULT '1',
-  `start_time` datetime DEFAULT NULL,
-  `end_time` datetime DEFAULT NULL,
-  `limit` int DEFAULT '0',
-  `cron` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `every` int DEFAULT NULL,
-  `data` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `job_opts` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
-  `created_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  `updated_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
-  PRIMARY KEY (`id`) USING BTREE,
-  UNIQUE KEY `IDX_ef8e5ab5ef2fe0ddb1428439ef` (`name`) USING BTREE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
-
--- ----------------------------
--- Records of sys_task
--- ----------------------------
-INSERT INTO `sys_task` (`id`, `name`, `service`, `type`, `status`, `start_time`, `end_time`, `limit`, `cron`, `every`, `data`, `job_opts`, `remark`, `created_at`, `updated_at`) VALUES
-(2, '定时清空登录日志', 'LogClearJob.clearLoginLog', 0, 1, NULL, NULL, 0, '0 0 3 ? * 1', 0, '', '{\"name\":\"sys-task\",\"jobId\":\"task-2\",\"repeat\":{\"jobId\":\"task-2\",\"cron\":\"0 0 3 ? * 1\"}}', '定时清空登录日志', '2023-11-10 00:31:44.197779', '2026-11-30 19:00:22.000000'),
-(3, '定时清空任务日志', 'LogClearJob.clearTaskLog', 0, 1, NULL, NULL, 0, '0 0 3 ? * 1', 0, '', '{\"name\":\"sys-task\",\"jobId\":\"task-3\",\"repeat\":{\"jobId\":\"task-3\",\"cron\":\"0 0 3 ? * 1\"}}', '定时清空任务日志', '2023-11-10 00:31:44.197779', '2026-11-30 19:00:23.000000'),
-(4, '访问百度首页', 'HttpRequestJob.handle', 0, 0, NULL, NULL, 1, '* * * * * ?', NULL, '{\"url\":\"https://www.baidu.com\",\"method\":\"get\"}', NULL, '访问百度首页', '2023-11-10 00:31:44.197779', '2023-11-10 00:31:44.206935'),
-(5, '发送邮箱', 'EmailJob.send', 0, 0, NULL, NULL, -1, '0 0 0 1 * ?', NULL, '{\"subject\":\"这是标题\",\"to\":\"zeyu57@163.com\",\"content\":\"这是正文\"}', NULL, '每月发送邮箱', '2023-11-10 00:31:44.197779', '2023-11-10 00:31:44.206935');
-
--- ----------------------------
--- Table structure for `sys_task_log`
--- ----------------------------
-DROP TABLE IF EXISTS `sys_task_log`;
-CREATE TABLE `sys_task_log` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `task_id` int DEFAULT NULL,
-  `status` tinyint NOT NULL DEFAULT '0',
-  `detail` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
-  `consume_time` int DEFAULT '0',
-  `created_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  `updated_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
-  PRIMARY KEY (`id`) USING BTREE,
-  KEY `FK_f4d9c36052fdb188ff5c089454b` (`task_id`),
-  CONSTRAINT `FK_f4d9c36052fdb188ff5c089454b` FOREIGN KEY (`task_id`) REFERENCES `sys_task` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Table structure for `sys_user`
@@ -588,24 +470,6 @@ CREATE TABLE `todo` (
   KEY `FK_9cb7989853c4cb7fe427db4b260` (`user_id`),
   CONSTRAINT `FK_9cb7989853c4cb7fe427db4b260` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- ----------------------------
--- Table structure for `tool_storage`
--- ----------------------------
-DROP TABLE IF EXISTS `tool_storage`;
-CREATE TABLE `tool_storage` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `created_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
-  `updated_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
-  `name` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '文件名',
-  `fileName` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT '真实文件名',
-  `ext_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `size` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `user_id` int DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Table structure for `user_access_tokens`

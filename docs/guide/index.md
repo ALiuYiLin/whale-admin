@@ -18,7 +18,7 @@ whale-admin/
 
 | 包 | 技术 |
 | --- | --- |
-| `server` | NestJS 11、TypeORM、MySQL 8、Redis、Bull、Socket.IO |
+| `server` | NestJS 11、TypeORM、MySQL 8、Redis |
 | `web` | Vue 3、Ant Design Vue、Vite+（`vp`）、Pinia、UnoCSS |
 | `packages/components` | React 19、TypeScript、Radix UI、设计令牌 + 原生 CSS、Rollup |
 | `docs` | vitepress-react（Vite + React 驱动的文档站） |

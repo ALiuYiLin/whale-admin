@@ -10,34 +10,21 @@ import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
 
 import { ConfigKeyPaths, IRedisConfig } from '~/config/index'
 import { CacheService } from '~/core/cache/cache.service'
-import { RedisSubPub } from '~/core/cache/redis-subpub'
-import { REDIS_PUBSUB } from '~/core/cache/redis.constant'
-import { RedisPubSubService } from '~/core/cache/subpub.service'
 
 const providers: Provider[] = [
   CacheService,
-  {
-    provide: REDIS_PUBSUB,
-    useFactory: (configService: ConfigService<ConfigKeyPaths>) => {
-      const redisOptions: RedisOptions = configService.get<IRedisConfig>('redis')
-      return new RedisSubPub(redisOptions)
-    },
-    inject: [ConfigService],
-  },
-  RedisPubSubService,
   {
     provide: REDIS_CLIENT,
     useFactory: (redisService: RedisService) => {
       return redisService.getOrThrow()
     },
-    inject: [RedisService], // 注入 RedisService
+    inject: [RedisService],
   },
 ]
 
 @Global()
 @Module({
   imports: [
-    // cache
     CacheModule.registerAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService<ConfigKeyPaths>) => {
@@ -52,7 +39,6 @@ const providers: Provider[] = [
       },
       inject: [ConfigService],
     }),
-    // redis
     NestRedisModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService<ConfigKeyPaths>) => ({

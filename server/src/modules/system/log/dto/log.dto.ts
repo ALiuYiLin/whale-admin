@@ -25,22 +25,6 @@ export class LoginLogQueryDto extends PagerDto {
   time?: string[]
 }
 
-export class TaskLogQueryDto extends PagerDto {
-  @ApiProperty({ description: '用户名' })
-  @IsOptional()
-  @IsString()
-  username: string
-
-  @ApiProperty({ description: '登录IP' })
-  @IsString()
-  @IsOptional()
-  ip?: string
-
-  @ApiProperty({ description: '登录时间' })
-  @IsOptional()
-  time?: string[]
-}
-
 export class CaptchaLogQueryDto extends PagerDto {
   @ApiProperty({ description: '用户名' })
   @IsOptional()

@@ -25,16 +25,6 @@ import { AuthService } from '~/modules/auth/services/auth.service'
 import { TokenService } from '~/modules/auth/services/token.service'
 import { checkIsDemoMode } from '~/shared/permission/permission.util'
 
-/** @type {import('fastify').RequestGenericInterface} */
-interface RequestType {
-  Params: {
-    uid?: string
-  }
-  Querystring: {
-    token?: string
-  }
-}
-
 // https://docs.nestjs.com/recipes/passport#implement-protected-route-and-jwt-strategy-guards
 @Injectable()
 export class JwtAuthGuard extends AuthGuard(AuthStrategy.JWT) {
@@ -55,21 +45,13 @@ export class JwtAuthGuard extends AuthGuard(AuthStrategy.JWT) {
       context.getHandler(),
       context.getClass(),
     ])
-    const request = context.switchToHttp().getRequest<FastifyRequest<RequestType>>()
+    const request = context.switchToHttp().getRequest<FastifyRequest>()
     // const response = context.switchToHttp().getResponse<FastifyReply>()
     if (RouterWhiteList.includes(request.routeOptions.url))
       return true
     // TODO 此处代码的作用是判断如果在演示环境下，则拒绝用户的增删改操作，去掉此代码不影响正常的业务逻辑
     if (request.method !== 'GET' && !request.url.includes('/auth/login'))
       checkIsDemoMode()
-
-    const isSse = request.headers.accept === 'text/event-stream'
-
-    if (isSse && !request.headers.authorization?.startsWith('Bearer ')) {
-      const { token } = request.query
-      if (token)
-        request.headers.authorization = `Bearer ${token}`
-    }
 
     const token = this.jwtFromRequestFn(request)
 
@@ -117,14 +99,6 @@ export class JwtAuthGuard extends AuthGuard(AuthStrategy.JWT) {
 
     if (!isPublic && !request.user?.uid)
       throw new BusinessException(ErrorEnum.INVALID_LOGIN)
-
-    // SSE 请求
-    if (isSse) {
-      const { uid } = request.params
-
-      if (Number(uid) !== request.user.uid)
-        throw new UnauthorizedException('路径参数 uid 与当前 token 登录的用户 uid 不一致')
-    }
 
     const pv = await this.authService.getPasswordVersionByUid(request.user.uid)
     if (pv !== `${request.user.pv}`) {

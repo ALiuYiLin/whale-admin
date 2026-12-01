@@ -1,10 +1,7 @@
 import type { Redis } from 'ioredis'
 import { CACHE_MANAGER } from '@nestjs/cache-manager'
 import { Inject, Injectable } from '@nestjs/common'
-import { Emitter } from '@socket.io/redis-emitter'
 import { Cache } from 'cache-manager'
-
-import { RedisIoAdapterKey } from '~/common/adapters/socket.adapter'
 
 import { API_CACHE_PREFIX } from '~/common/constants/cache.constant'
 import { getRedisKey } from '~/core/cache/redis.util'
@@ -38,19 +35,6 @@ export class CacheService {
 
   public getClient() {
     return this.redisClient
-  }
-
-  private _emitter: Emitter
-
-  public get emitter(): Emitter {
-    if (this._emitter)
-      return this._emitter
-
-    this._emitter = new Emitter(this.redisClient, {
-      key: RedisIoAdapterKey,
-    })
-
-    return this._emitter
   }
 
   public async cleanCatch() {

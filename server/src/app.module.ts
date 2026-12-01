@@ -23,13 +23,9 @@ import { DatabaseModule } from '~/core/database/database.module'
 import { AuthModule } from '~/modules/auth/auth.module'
 import { JwtAuthGuard } from '~/modules/auth/guards/jwt-auth.guard'
 import { RbacGuard } from '~/modules/auth/guards/rbac.guard'
-import { FileModule } from '~/modules/file/file.module'
 import { HealthModule } from '~/modules/health/health.module'
-import { SseModule } from '~/modules/sse/sse.module'
 import { SystemModule } from '~/modules/system/system.module'
 import { TodoModule } from '~/modules/todo/todo.module'
-
-import { SocketModule } from '~/socket/socket.module'
 
 @Module({
   imports: [
@@ -61,10 +57,7 @@ import { SocketModule } from '~/socket/socket.module'
 
     AuthModule,
     SystemModule,
-    FileModule,
-    SocketModule,
     HealthModule,
-    SseModule,
 
     // biz
 

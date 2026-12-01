@@ -15,7 +15,7 @@ hero:
 
 features:
   - title: server · NestJS
-    details: NestJS 11 + TypeORM + MySQL + Redis，内置认证、RBAC、任务调度、WebSocket、邮件与网盘等模块。
+    details: NestJS 11 + TypeORM + MySQL + Redis，内置认证、RBAC、系统管理、日志、待办等模块，并针对 Serverless（阿里云 FC）做了裁剪。
   - title: web · Vue3
     details: Vue3 + Ant Design Vue + Vite+ 管理端，通过 /api 代理连接本地后端，内置动态表格与 schema 表单。
   - title: components · React
