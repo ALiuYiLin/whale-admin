@@ -4,6 +4,7 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
+import { PermissionController } from './controllers/permission.controller'
 import { IamPermissionEntity } from './entities/iam-permission.entity'
 import { IamRolePermissionEntity } from './entities/iam-role-permission.entity'
 import { IamPermissionRepository } from './repositories/iam-permission.repository'
@@ -20,6 +21,7 @@ import { PermissionService } from './services/permission.service'
       RoleEntity,
     ]),
   ],
+  controllers: [PermissionController],
   providers: [
     IamPermissionRepository,
     PermissionService,

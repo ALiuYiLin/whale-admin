@@ -57,4 +57,25 @@ export const roleSchemas: FormSchema<API.RoleDto>[] = [
       },
     },
   },
+  {
+    field: 'extraPermissionIds',
+    component: 'Tree',
+    label: '扩展权限',
+    componentProps: {
+      checkable: true,
+      vModelKey: 'checkedKeys',
+      fieldNames: {
+        title: 'name',
+        key: 'id',
+      },
+      style: {
+        height: '180px',
+        paddingTop: '5px',
+        overflow: 'auto',
+        borderRadius: '6px',
+        border: '1px solid #dcdfe6',
+        resize: 'vertical',
+      },
+    },
+  },
 ];

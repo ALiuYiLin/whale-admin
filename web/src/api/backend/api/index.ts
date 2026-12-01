@@ -8,6 +8,7 @@ import * as captcha from './captcha';
 import * as authEmail from './authEmail';
 import * as systemUser from './systemUser';
 import * as systemRole from './systemRole';
+import * as systemPermission from './systemPermission';
 import * as systemMenu from './systemMenu';
 import * as systemParamConfig from './systemParamConfig';
 import * as systemLog from './systemLog';
@@ -23,6 +24,7 @@ export default {
   authEmail,
   systemUser,
   systemRole,
+  systemPermission,
   systemMenu,
   systemParamConfig,
   systemLog,

@@ -55,9 +55,11 @@
         onFinish: async (values) => {
           record.id && (values.roleId = record.id);
           const menusRef = formRef?.compRefMap.get('menuIds')!;
+          const extraPermissionsRef = formRef?.compRefMap.get('extraPermissionIds')!;
           const params = {
             ...values,
             menuIds: [...menusRef.halfCheckedKeys, ...menusRef.checkedKeys],
+            extraPermissionIds: extraPermissionsRef?.checkedKeys ?? [],
           };
           console.log('新增/编辑角色', params);
           if (record.id) {
@@ -76,11 +78,17 @@
     });
 
     const menuTreeData = await Api.systemMenu.menuList({});
+    const permissionList = await Api.systemPermission.permissionList();
+    const extensionPermissions = permissionList.filter(item => item.source === 'extension');
 
     formRef?.updateSchema([
       {
         field: 'menuIds',
         componentProps: { treeData: menuTreeData },
+      },
+      {
+        field: 'extraPermissionIds',
+        componentProps: { treeData: extensionPermissions },
       },
     ]);
     // 如果是编辑的话，需要获取角色详情
@@ -90,6 +98,7 @@
       formRef?.setFieldsValue({
         ...record,
         menuIds: getCheckedKeys(roleInfo.menuIds, menuTreeData),
+        extraPermissionIds: roleInfo.extraPermissionIds,
       });
     }
   };

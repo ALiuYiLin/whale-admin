@@ -1,11 +1,13 @@
+import type { IamPermissionEntity } from '../entities/iam-permission.entity'
+import type { PermissionDefinitionInput } from '../repositories/iam-permission.repository'
 import { Injectable } from '@nestjs/common'
+
 import { InjectRepository } from '@nestjs/typeorm'
 import { In, Repository } from 'typeorm'
 
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
-
-import { IamPermissionRepository, PermissionDefinitionInput } from '../repositories/iam-permission.repository'
+import { IamPermissionRepository } from '../repositories/iam-permission.repository'
 
 @Injectable()
 export class PermissionService {
@@ -55,23 +57,74 @@ export class PermissionService {
     return this.permissionRepository.findAllCodes()
   }
 
+  async listPermissions(): Promise<IamPermissionEntity[]> {
+    return this.permissionRepository.findAll()
+  }
+
+  async getPermissionIdsByRoleId(roleId: number): Promise<number[]> {
+    return this.permissionRepository.findIdsByRoleId(roleId)
+  }
+
+  /** 角色身上“非菜单来源”的权限，当前用于扩展权限 */
+  async getExtraPermissionIds(roleId: number): Promise<number[]> {
+    return this.permissionRepository.findIdsByRoleId(roleId, 'extension')
+  }
+
   /**
-   * 把角色的菜单选择转换为角色-权限关系。
-   * 兼容旧后台：菜单仍然是导航和授权选择的 UI，但授权数据落到 IAM 表。
+   * 角色权限 = 菜单权限 + 扩展权限。
+   * extraPermissionIds 为 undefined 时保留当前扩展权限，避免菜单变更时误删扩展授权。
    */
+  async syncRolePermissions(
+    roleId: number,
+    menuIds?: number[],
+    extraPermissionIds?: number[],
+  ): Promise<void> {
+    const menuPermissionIds = await this.getMenuPermissionIds(
+      await this.resolveMenuIds(roleId, menuIds),
+    )
+
+    const extras = extraPermissionIds === undefined
+      ? await this.getExtraPermissionIds(roleId)
+      : await this.permissionRepository.findExistingIds(extraPermissionIds)
+
+    const permissionIds = [...new Set([...menuPermissionIds, ...extras])]
+    await this.permissionRepository.replaceRolePermissions(roleId, permissionIds)
+  }
+
+  /** 兼容旧调用：只按菜单同步，但保留已有扩展权限 */
   async syncRoleMenuPermissions(roleId: number, menuIds?: number[]): Promise<void> {
-    let ids = menuIds
+    await this.syncRolePermissions(roleId, menuIds)
+  }
 
-    if (ids === undefined) {
-      const role = await this.roleRepository.findOne({
-        where: { id: roleId },
-        relations: ['menus'],
-      })
-      ids = role?.menus?.map(menu => menu.id) ?? []
+  /** 启动时或菜单变更后，重新同步所有角色的权限 */
+  async syncAllRoleMenuPermissions(): Promise<void> {
+    const roles = await this.roleRepository.find({ relations: ['menus'] })
+
+    for (const role of roles) {
+      const menuPermissionIds = await this.getMenuPermissionIds(
+        (role.menus ?? []).map(menu => menu.id),
+      )
+      const extras = await this.getExtraPermissionIds(role.id)
+      const permissionIds = [...new Set([...menuPermissionIds, ...extras])]
+
+      await this.permissionRepository.replaceRolePermissions(role.id, permissionIds)
     }
+  }
 
-    const menus = ids.length
-      ? await this.menuRepository.find({ where: { id: In(ids) } })
+  private async resolveMenuIds(roleId: number, menuIds?: number[]): Promise<number[]> {
+    if (menuIds !== undefined)
+      return menuIds
+
+    const role = await this.roleRepository.findOne({
+      where: { id: roleId },
+      relations: ['menus'],
+    })
+    return role?.menus?.map(menu => menu.id) ?? []
+  }
+
+  private async getMenuPermissionIds(menuIds: number[]): Promise<number[]> {
+    const menus = menuIds.length
+      ? await this.menuRepository.find({ where: { id: In(menuIds) } })
       : []
     const codes = this.extractCodes(menus.map(menu => menu.permission))
 
@@ -83,28 +136,7 @@ export class PermissionService {
       source: 'menu',
     })))
 
-    const permissionIds = await this.permissionRepository.findIdsByCodes(codes)
-    await this.permissionRepository.replaceRolePermissions(roleId, permissionIds)
-  }
-
-  /** 启动时或菜单变更后，重新同步所有角色的权限 */
-  async syncAllRoleMenuPermissions(): Promise<void> {
-    const roles = await this.roleRepository.find({ relations: ['menus'] })
-
-    for (const role of roles) {
-      const codes = this.extractCodes((role.menus ?? []).map(menu => menu.permission))
-
-      await this.syncDefinitions(codes.map(code => ({
-        code,
-        name: code,
-        group: 'menu',
-        audience: 'admin',
-        source: 'menu',
-      })))
-
-      const permissionIds = await this.permissionRepository.findIdsByCodes(codes)
-      await this.permissionRepository.replaceRolePermissions(role.id, permissionIds)
-    }
+    return this.permissionRepository.findIdsByCodes(codes)
   }
 
   private extractCodes(values: Array<string | null | undefined>): string[] {

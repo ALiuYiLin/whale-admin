@@ -60,7 +60,7 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
     await this.repository.delete(id)
   }
 
-  async create({ menuIds, ...data }: RoleDto): Promise<{ roleId: number }> {
+  async create({ menuIds, extraPermissionIds: _extraPermissionIds, ...data }: RoleDto): Promise<{ roleId: number }> {
     const role = await this.repository.save({
       ...data,
       menus: menuIds ? await this.menuRepository.findBy({ id: In(menuIds) }) : [],
@@ -68,7 +68,7 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
     return { roleId: role.id }
   }
 
-  async update(id: number, { menuIds, ...data }: RoleUpdateDto): Promise<void> {
+  async update(id: number, { menuIds, extraPermissionIds: _extraPermissionIds, ...data }: RoleUpdateDto): Promise<void> {
     await this.repository.update(id, data)
 
     if (menuIds === undefined)

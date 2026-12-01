@@ -593,6 +593,22 @@ declare namespace API {
     id: number;
   };
 
+  type PermissionEntity = {
+    /** 权限码 */
+    code: string;
+    /** 权限名称 */
+    name: string;
+    /** 权限分组 */
+    groupName: string;
+    /** 适用端 */
+    audience: string;
+    /** 来源：menu / extension / system */
+    source: string;
+    id: number;
+    createdAt: string;
+    updatedAt: string;
+  };
+
   type RoleDto = {
     /** 角色名称 */
     name: string;
@@ -604,6 +620,8 @@ declare namespace API {
     status: 0 | 1;
     /** 关联菜单、权限编号 */
     menuIds?: number[];
+    /** 扩展权限编号（非菜单来源） */
+    extraPermissionIds?: number[];
   };
 
   type RoleEntity = {
@@ -642,6 +660,8 @@ declare namespace API {
     /** 是否默认用户 */
     default: boolean;
     menuIds: number[];
+    permissionIds: number[];
+    extraPermissionIds: number[];
     id: number;
     createdAt: string;
     updatedAt: string;

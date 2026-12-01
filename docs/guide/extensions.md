@@ -1,6 +1,6 @@
 # 后端扩展机制
 
-第一、二阶段已经完成「启动期扩展编排 + IAM 权限同步」：业务包导出 `Extension`，应用启动前 `app.use()` 组装模块，启动时把扩展声明的权限同步到 IAM 表。
+第一、二、三阶段已经完成「启动期扩展编排 + IAM 权限同步 + 角色扩展权限管理」：业务包导出 `Extension`，应用启动前 `app.use()` 组装模块，启动时把扩展声明的权限同步到 IAM 表，后台角色表单可以单独授予扩展权限。
 
 ## 目录
 
@@ -113,6 +113,23 @@ iam_role_permission     # 角色-权限关系
 
 不再通过 `sys_menu` 反查权限。`sys_menu` 退回为后台导航与权限选择的 UI。
 
+## 角色扩展权限
+
+后台角色编辑弹窗新增「扩展权限」树：
+
+- 菜单权限仍然通过 `menuIds` 管理导航；
+- 扩展权限通过 `extraPermissionIds` 单独授予，例如 `extension:todo:list`；
+- 后端合并「菜单权限 + 扩展权限」后写入 `iam_role_permission`；
+- 菜单变化不会清空已授予的扩展权限。
+
+相关接口：
+
+```text
+GET /api/system/permissions   # IAM 权限列表，前端筛选 source=extension
+GET /api/system/roles/:id     # 返回 permissionIds 与 extraPermissionIds
+PUT /api/system/roles/:id     # 接收 menuIds + extraPermissionIds
+```
+
 ## 新增一个后端扩展
 
 1. 在 `packages/server-<name>/` 建包；
@@ -139,7 +156,7 @@ iam_role_permission     # 角色-权限关系
 仍未完成：
 
 - `auth.service`、`rbac.guard` 等运行实现仍在 `server/`，尚未整体迁入包；
-- 后台角色表单仍提交 `menuIds`，扩展权限暂时通过 IAM 数据/后续权限管理界面授权；
+- 菜单权限仍通过 `menuIds` 选择，扩展权限通过独立的 `extraPermissionIds` 授予；
 - `server-db-mysql` / `server-db-postgres` 只有连接模块骨架，现有 server 仍使用原有 TypeORM 连接；
 - `server-admin` / `server-member` 尚未拆包。
 

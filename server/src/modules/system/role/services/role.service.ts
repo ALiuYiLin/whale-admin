@@ -25,7 +25,11 @@ export class RoleService {
   }
 
   async info(id: number) {
-    return this.roleRepository.info(id)
+    const info = await this.roleRepository.info(id)
+    const permissionIds = await this.permissionService.getPermissionIdsByRoleId(id)
+    const extraPermissionIds = await this.permissionService.getExtraPermissionIds(id)
+
+    return { ...info, permissionIds, extraPermissionIds }
   }
 
   async delete(id: number): Promise<void> {
@@ -34,13 +38,13 @@ export class RoleService {
 
   async create(dto: RoleDto): Promise<{ roleId: number }> {
     const result = await this.roleRepository.create(dto)
-    await this.permissionService.syncRoleMenuPermissions(result.roleId, dto.menuIds)
+    await this.permissionService.syncRolePermissions(result.roleId, dto.menuIds, dto.extraPermissionIds)
     return result
   }
 
   async update(id: number, dto: RoleUpdateDto): Promise<void> {
     await this.roleRepository.update(id, dto)
-    await this.permissionService.syncRoleMenuPermissions(id, dto.menuIds)
+    await this.permissionService.syncRolePermissions(id, dto.menuIds, dto.extraPermissionIds)
   }
 
   async getRoleIdsByUser(id: number): Promise<number[]> {

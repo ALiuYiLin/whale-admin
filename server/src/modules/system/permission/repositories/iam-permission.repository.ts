@@ -58,6 +58,41 @@ export class IamPermissionRepository {
     return rows.map(row => row.code)
   }
 
+  async findAll(): Promise<IamPermissionEntity[]> {
+    return this.permissionRepository.find({
+      order: { groupName: 'ASC', code: 'ASC' },
+    })
+  }
+
+  async findIdsByRoleId(roleId: number, source?: string): Promise<number[]> {
+    const query = this.permissionRepository
+      .createQueryBuilder('permission')
+      .innerJoin(
+        IamRolePermissionEntity,
+        'rolePermission',
+        'rolePermission.permission_id = permission.id',
+      )
+      .select('permission.id', 'id')
+      .where('rolePermission.role_id = :roleId', { roleId })
+
+    if (source)
+      query.andWhere('permission.source = :source', { source })
+
+    const rows = await query.getRawMany<{ id: number }>()
+    return rows.map(row => row.id)
+  }
+
+  async findExistingIds(ids: number[]): Promise<number[]> {
+    if (!ids.length)
+      return []
+
+    const rows = await this.permissionRepository.find({
+      where: { id: In(ids) },
+      select: ['id'],
+    })
+    return rows.map(row => row.id)
+  }
+
   async findCodesByRoleIds(roleIds: number[]): Promise<string[]> {
     if (!roleIds.length)
       return []

@@ -40,6 +40,11 @@ export class RoleDto extends OperatorDto {
   @IsOptional()
   @IsArray()
   menuIds?: number[]
+
+  @ApiProperty({ description: '扩展权限编号（非菜单来源）', required: false })
+  @IsOptional()
+  @IsArray()
+  extraPermissionIds?: number[]
 }
 
 export class RoleUpdateDto extends PartialType(RoleDto) {}
