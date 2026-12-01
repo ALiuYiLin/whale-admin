@@ -1,0 +1,21 @@
+{
+  "name": "@whale-admin/server-todo",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.13",
+    "@nestjs/typeorm": "^11.0.0",
+    "@whale-admin/server-contracts": "workspace:*",
+    "@whale-admin/server-db-core": "workspace:*",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "0.3.22"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

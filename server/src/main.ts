@@ -6,12 +6,13 @@ import {
   ValidationPipe,
 } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
-import { NestFactory } from '@nestjs/core'
 
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 
-import { useContainer } from 'class-validator'
+import { createWhaleApp } from '@whale-admin/server-core'
 
+import { TodoExtension } from '@whale-admin/server-todo'
+import { useContainer } from 'class-validator'
 import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
@@ -22,14 +23,18 @@ import { setupSwagger } from '~/setup-swagger'
 declare const module: any
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule,
-    fastifyApp,
-    {
+  const whale = createWhaleApp({
+    baseModule: AppModule,
+    adapter: fastifyApp,
+    nestOptions: {
       bufferLogs: true,
       snapshot: true,
     },
-  )
+  })
+
+  whale.use(TodoExtension)
+
+  const app = await whale.create<NestFastifyApplication>()
 
   const configService = app.get(ConfigService<ConfigKeyPaths>)
   const { port, globalPrefix } = configService.get('app', { infer: true })

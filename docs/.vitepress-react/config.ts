@@ -28,6 +28,7 @@ export default defineConfig({
             { text: '前端 web', link: '/guide/web' },
             { text: '组件库', link: '/guide/components' },
             { text: 'Mermaid 图表', link: '/guide/mermaid' },
+            { text: '后端扩展机制', link: '/guide/extensions' },
           ],
         },
       ],

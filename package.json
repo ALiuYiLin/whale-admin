@@ -13,8 +13,8 @@
     "lint": "pnpm --filter nest-admin lint",
     "lint:all": "pnpm -r --if-present lint",
     "test": "pnpm -r --if-present test",
-    "server:dev": "pnpm --filter nest-admin dev",
-    "server:build": "pnpm --filter nest-admin build",
+    "server:dev": "pnpm build:server-packages && pnpm --filter nest-admin dev",
+    "server:build": "pnpm build:server-packages && pnpm --filter nest-admin build",
     "server:start:prod": "pnpm --filter nest-admin start:prod",
     "web:dev": "pnpm --filter vue3-antdv-admin dev",
     "web:build": "pnpm --filter vue3-antdv-admin build",
@@ -22,7 +22,8 @@
     "web:lint": "pnpm --filter vue3-antdv-admin lint",
     "docs:dev": "pnpm --filter @whale-admin/docs dev",
     "docs:build": "pnpm --filter @whale-admin/docs build",
-    "docs:preview": "pnpm --filter @whale-admin/docs preview"
+    "docs:preview": "pnpm --filter @whale-admin/docs preview",
+    "build:server-packages": "pnpm -r --filter \"./packages/server-*\" build"
   },
   "devDependencies": {
     "typescript": "5.8.3"
