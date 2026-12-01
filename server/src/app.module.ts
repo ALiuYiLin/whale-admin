@@ -9,7 +9,7 @@ import { ThrottlerGuard } from '@nestjs/throttler'
 
 import { JwtAuthGuard } from '@whale-admin/server-auth'
 
-import { RbacGuard } from '@whale-admin/server-rbac'
+import { PermissionModule, RbacGuard } from '@whale-admin/server-rbac'
 import { ClsModule } from 'nestjs-cls'
 import { AllExceptionsFilter } from '~/common/filters/any-exception.filter'
 
@@ -23,9 +23,9 @@ import { validateEnvironment } from '~/config/validation'
 import { CoreModule } from '~/core/core.module'
 import { DatabaseModule } from '~/core/database/database.module'
 
-import { AuthModule } from '~/modules/auth/auth.module'
+import { createAuthModule } from '~/modules/auth/auth.module'
 import { HealthModule } from '~/modules/health/health.module'
-import { PermissionModule } from '~/modules/system/permission/permission.module'
+import { permissionPortProviders } from '~/modules/system/permission/permission-port.providers'
 import { SystemModule } from '~/modules/system/system.module'
 import { TodoModule } from '~/modules/todo/todo.module'
 
@@ -57,8 +57,8 @@ import { TodoModule } from '~/modules/todo/todo.module'
     CoreModule,
     DatabaseModule,
 
-    AuthModule,
-    PermissionModule,
+    createAuthModule(),
+    PermissionModule.forRoot({ providers: permissionPortProviders }),
     SystemModule,
     HealthModule,
 
