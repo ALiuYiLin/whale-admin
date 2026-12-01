@@ -1,5 +1,5 @@
 <script>
-import { Mermaid } from '../components/Mermaid.tsx'
+import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 </script>
 
 # Mermaid 图表

@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
-const modules = import.meta.glob('../examples/**/*.tsx', { eager: true }) as Record<string, { default: ComponentType }>
+const modules = import.meta.glob('../../examples/**/*.tsx', { eager: true }) as Record<string, { default: ComponentType }>
 
 const demos = Object.fromEntries(
   Object.entries(modules).map(([file, module]) => [
-    file.replace('../examples/', '').replace(/\.tsx$/, ''),
+    file.replace('../../examples/', '').replace(/\.tsx$/, ''),
     module.default,
   ]),
 )

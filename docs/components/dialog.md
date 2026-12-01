@@ -3,7 +3,7 @@ title: Dialog 对话框
 ---
 
 <script>
-import { Demo } from './Demo.tsx'
+import { Demo } from '../.vitepress-react/components/Demo.tsx'
 </script>
 
 # Dialog 对话框

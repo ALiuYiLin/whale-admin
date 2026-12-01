@@ -3,7 +3,7 @@ title: Badge 徽标
 ---
 
 <script>
-import { Demo } from './Demo.tsx'
+import { Demo } from '../.vitepress-react/components/Demo.tsx'
 </script>
 
 # Badge 徽标

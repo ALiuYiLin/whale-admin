@@ -3,7 +3,7 @@ title: Label 标签
 ---
 
 <script>
-import { Demo } from './Demo.tsx'
+import { Demo } from '../.vitepress-react/components/Demo.tsx'
 </script>
 
 # Label 标签

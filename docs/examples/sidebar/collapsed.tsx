@@ -15,7 +15,7 @@ import {
   IconMonitor,
   IconShield,
   IconUsers,
-} from '../../components/demo-icons'
+} from '../../.vitepress-react/components/demo-icons'
 
 export default function SidebarCollapsed() {
   return (

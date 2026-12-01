@@ -1,5 +1,5 @@
 <script>
-import { Mermaid } from '../components/Mermaid.tsx'
+import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 </script>
 
 # 权限模块 rbac
