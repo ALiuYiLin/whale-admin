@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # 总体架构
 
 Whale Admin 后端按「可组合扩展模块」设计：核心只负责启动、装配和公共能力，业务能力由独立模块提供。

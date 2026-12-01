@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # Todo 扩展示例
 
 `@whale-admin/server-todo` 演示一个业务扩展如何独立拥有路由、实体、仓储、服务和权限。

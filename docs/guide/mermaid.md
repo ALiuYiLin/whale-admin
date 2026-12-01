@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # Mermaid 图表
 
 文档站内置 `:::mermaid` 容器，可以直接写 Mermaid 语法，客户端会自动渲染为 SVG，支持流程图、实体关系图、时序图、状态图等。
@@ -59,3 +63,10 @@ graph TD
 ````
 
 实现位于 `docs/.vitepress-react/plugins/mermaid.ts`，占位节点由 `docs/.vitepress-react/theme/mermaid.ts` 在客户端渲染；亮色/暗色主题切换时会自动重新渲染。
+
+## 交互
+
+- `Ctrl + 滚轮`：放大 / 缩小图表
+- 鼠标左键拖动：平移图表
+- 「重置」：恢复 100% 与初始位置
+- 「全屏」：打开全屏预览，`Esc` 退出

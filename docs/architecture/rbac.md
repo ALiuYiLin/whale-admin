@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # 权限模块 rbac
 
 `@whale-admin/server-rbac` 负责“你能做什么”：权限码、角色授权、IAM 同步和授权 Guard。

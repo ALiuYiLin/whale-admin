@@ -172,7 +172,7 @@ RBAC_ERROR_FACTORY       无权限错误
 
 配置：
 
-```env
+```ini
 AUTH_AUDIENCE = admin
 ```
 

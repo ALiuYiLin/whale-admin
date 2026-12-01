@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # 数据库适配
 
 数据库包只提供连接、事务和仓储基类，不拥有任何业务实体。

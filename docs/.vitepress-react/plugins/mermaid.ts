@@ -50,19 +50,7 @@ export function mermaidPlugin(md: any) {
 
   md.renderer.rules.mermaid = (tokens: any[], idx: number) => {
     const code = tokens[idx].content.trim()
-    const escaped = md.utils.escapeHtml(code)
     const encoded = encodeURIComponent(code)
-
-    return `<div class="mermaid-diagram" data-code="${encoded}">
-  <div class="mermaid-diagram__toolbar">
-    <button type="button" class="mermaid-diagram__fullscreen" title="全屏查看" aria-label="全屏查看">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3" />
-      </svg>
-      <span>全屏</span>
-    </button>
-  </div>
-  <div class="mermaid-diagram__canvas"><pre class="mermaid-diagram__fallback"><code>${escaped}</code></pre></div>
-</div>\n`
+    return `<Mermaid code="${encoded}" />`
   }
 }

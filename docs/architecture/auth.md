@@ -1,3 +1,7 @@
+<script>
+import { Mermaid } from '../components/Mermaid.tsx'
+</script>
+
 # 认证模块 auth
 
 `@whale-admin/server-auth` 负责“你是谁”：登录、Token、验证码、JWT 认证和账户 API。
