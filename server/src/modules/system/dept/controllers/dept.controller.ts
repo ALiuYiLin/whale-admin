@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, Post, Put, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { AuthUser, definePermission, Perm } from '@whale-admin/server-auth'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
@@ -8,8 +9,6 @@ import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { DeptEntity } from '~/modules/system/dept/entities/dept.entity'
 
 import { DeptService } from '~/modules/system/dept/services/dept.service'

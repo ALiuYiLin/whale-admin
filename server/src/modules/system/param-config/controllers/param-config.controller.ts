@@ -1,10 +1,10 @@
 import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { definePermission, Perm } from '@whale-admin/server-auth'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
 import { ParamConfigService } from '~/modules/system/param-config/services/param-config.service'
 

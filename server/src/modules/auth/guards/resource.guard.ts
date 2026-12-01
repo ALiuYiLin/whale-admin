@@ -1,5 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
+import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '@whale-admin/server-auth'
+
 import { FastifyRequest } from 'fastify'
 
 import { isArray, isEmpty, isNil } from 'lodash'
@@ -9,8 +11,6 @@ import { DataSource, In, Repository } from 'typeorm'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
-
-import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '~/modules/auth/auth.constant'
 import { ResourceObject } from '~/modules/auth/decorators/resource.decorator'
 
 @Injectable()

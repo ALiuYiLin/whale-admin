@@ -10,11 +10,11 @@ import {
 } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { definePermission, Perm } from '@whale-admin/server-auth'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { MenuService } from '~/modules/system/menu/services/menu.service'
 
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'

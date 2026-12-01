@@ -10,10 +10,10 @@ import {
 } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { definePermission, Perm } from '@whale-admin/server-auth'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
-import { IdParam } from '~/common/decorators/id-param.decorator'
 
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
+import { IdParam } from '~/common/decorators/id-param.decorator'
 import { Resource } from '~/modules/auth/decorators/resource.decorator'
 import { ResourceGuard } from '~/modules/auth/guards/resource.guard'
 

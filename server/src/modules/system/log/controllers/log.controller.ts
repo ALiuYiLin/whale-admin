@@ -1,9 +1,9 @@
 import { Controller, Get, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { definePermission, Perm } from '@whale-admin/server-auth'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 import { CaptchaLogEntity } from '~/modules/system/log/entities/captcha-log.entity'
 
 import { LoginLogInfo } from '~/modules/system/log/models/log.model'

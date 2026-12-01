@@ -9,14 +9,14 @@ import {
   Query,
 } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
-import { flattenDeep } from 'lodash'
+import { definePermission, Perm } from '@whale-admin/server-auth'
 
+import { flattenDeep } from 'lodash'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 
 import { MenuItemInfo } from '~/modules/system/menu/models/menu.model'
 import { MenuService } from '~/modules/system/menu/services/menu.service'
