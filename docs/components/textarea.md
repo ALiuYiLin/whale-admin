@@ -3,25 +3,16 @@ title: Textarea 文本域
 ---
 
 <script>
-import { Textarea } from '@whale-admin/components'
-import { DemoBox } from './DemoBox.tsx'
+import { Demo } from './Demo.tsx'
 </script>
 
 # Textarea 文本域
 
 多行文本输入，默认最小高度 60px。
 
-<DemoBox>
-  <div className="demo-field">
-    <Textarea placeholder="请输入内容..." />
-    <Textarea placeholder="禁用状态" disabled />
-  </div>
-</DemoBox>
-
-```tsx
-<Textarea placeholder="请输入内容..." />
-<Textarea placeholder="禁用状态" disabled />
-```
+:::demo 基础文本域与禁用状态。
+textarea/basic
+:::
 
 ## Props
 

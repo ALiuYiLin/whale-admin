@@ -3,8 +3,7 @@ title: Badge 徽标
 ---
 
 <script>
-import { Badge as UiBadge } from '@whale-admin/components'
-import { DemoBox } from './DemoBox.tsx'
+import { Demo } from './Demo.tsx'
 </script>
 
 # Badge 徽标
@@ -13,56 +12,23 @@ import { DemoBox } from './DemoBox.tsx'
 
 ## 变体
 
-<DemoBox>
-  <div className="demo-badge-row">
-    <UiBadge>Default</UiBadge>
-    <UiBadge variant="secondary">Secondary</UiBadge>
-    <UiBadge variant="destructive">Destructive</UiBadge>
-    <UiBadge variant="outline">Outline</UiBadge>
-  </div>
-</DemoBox>
-
-```tsx
-<Badge>Default</Badge>
-<Badge variant="secondary">Secondary</Badge>
-<Badge variant="destructive">Destructive</Badge>
-<Badge variant="outline">Outline</Badge>
-```
-
-> 这里把组件库的 `Badge` 以 `UiBadge` 别名导入，避免和文档主题内置的 `Badge` 重名。
+:::demo 通过 `variant` 切换视觉变体。
+badge/variants
+:::
 
 ## 状态色与圆点
 
 对应设计稿里的状态标签（浅色底 + 同色文字 + 5px 圆点）：
 
-<DemoBox>
-  <div className="demo-badge-row">
-    <UiBadge variant="success" dot>正常</UiBadge>
-    <UiBadge variant="warning" dot>待审核</UiBadge>
-    <UiBadge variant="destructive" dot>已停用</UiBadge>
-    <UiBadge variant="info" dot>新消息</UiBadge>
-    <UiBadge variant="secondary" dot>未开始</UiBadge>
-  </div>
-</DemoBox>
-
-```tsx
-<Badge variant="success" dot>正常</Badge>
-<Badge variant="warning" dot>待审核</Badge>
-<Badge variant="destructive" dot>已停用</Badge>
-<Badge variant="info" dot>新消息</Badge>
-<Badge variant="secondary" dot>未开始</Badge>
-```
+:::demo 使用 `dot` 显示状态圆点。
+badge/dots
+:::
 
 ## 带图标
 
-```tsx
-<Badge variant="secondary">
-  <CheckIcon />
-  已启用
-</Badge>
-```
-
-徽标内的 `svg` 会自动缩放到 `size-3`。
+:::demo 徽标内的 `svg` 会自动缩放到 `size-3`。
+badge/icon
+:::
 
 ## Props
 
