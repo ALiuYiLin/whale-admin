@@ -6,11 +6,15 @@ import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 
+import { PermissionService } from '~/modules/system/permission/services/permission.service'
 import { RoleRepository } from '~/modules/system/role/repositories/role.repository'
 
 @Injectable()
 export class RoleService {
-  constructor(private readonly roleRepository: RoleRepository) {}
+  constructor(
+    private readonly roleRepository: RoleRepository,
+    private readonly permissionService: PermissionService,
+  ) {}
 
   async findAll(dto: PagerDto): Promise<Pagination<RoleEntity>> {
     return this.roleRepository.page(dto)
@@ -29,11 +33,14 @@ export class RoleService {
   }
 
   async create(dto: RoleDto): Promise<{ roleId: number }> {
-    return this.roleRepository.create(dto)
+    const result = await this.roleRepository.create(dto)
+    await this.permissionService.syncRoleMenuPermissions(result.roleId, dto.menuIds)
+    return result
   }
 
   async update(id: number, dto: RoleUpdateDto): Promise<void> {
     await this.roleRepository.update(id, dto)
+    await this.permissionService.syncRoleMenuPermissions(id, dto.menuIds)
   }
 
   async getRoleIdsByUser(id: number): Promise<number[]> {

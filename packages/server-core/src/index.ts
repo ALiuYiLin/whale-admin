@@ -1,10 +1,14 @@
 import 'reflect-metadata'
 
 import type { DynamicModule, INestApplication, NestApplicationOptions } from '@nestjs/common'
-import { Module } from '@nestjs/common'
+import { Global, Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { WHALE_EXTENSIONS } from '@whale-admin/server-contracts'
 import type { WhaleExtension } from '@whale-admin/server-contracts'
+
+@Global()
+@Module({})
+class ExtensionRegistryModule {}
 
 @Module({})
 class ExtensionHostModule {}
@@ -54,14 +58,23 @@ export class WhaleApplication {
       }
     }
 
-    const rootModule: DynamicModule = {
-      module: ExtensionHostModule,
-      imports: [this.options.baseModule, ...this.extensions.map(item => item.module)],
+    const registryModule: DynamicModule = {
+      module: ExtensionRegistryModule,
       providers: [
         {
           provide: WHALE_EXTENSIONS,
           useValue: this.extensions,
         },
+      ],
+      exports: [WHALE_EXTENSIONS],
+    }
+
+    const rootModule: DynamicModule = {
+      module: ExtensionHostModule,
+      imports: [
+        registryModule,
+        this.options.baseModule,
+        ...this.extensions.map(item => item.module),
       ],
     }
 
@@ -81,3 +94,6 @@ export class WhaleApplication {
 export function createWhaleApp(options: WhaleAppOptions): WhaleApplication {
   return new WhaleApplication(options)
 }
+
+export { WHALE_EXTENSIONS }
+export type { WhaleExtension } from '@whale-admin/server-contracts'

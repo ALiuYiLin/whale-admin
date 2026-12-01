@@ -24,6 +24,7 @@ import { AuthModule } from '~/modules/auth/auth.module'
 import { JwtAuthGuard } from '~/modules/auth/guards/jwt-auth.guard'
 import { RbacGuard } from '~/modules/auth/guards/rbac.guard'
 import { HealthModule } from '~/modules/health/health.module'
+import { PermissionModule } from '~/modules/system/permission/permission.module'
 import { SystemModule } from '~/modules/system/system.module'
 import { TodoModule } from '~/modules/todo/todo.module'
 
@@ -56,6 +57,7 @@ import { TodoModule } from '~/modules/todo/todo.module'
     DatabaseModule,
 
     AuthModule,
+    PermissionModule,
     SystemModule,
     HealthModule,
 

@@ -101,6 +101,16 @@ importers:
         specifier: ^5.6.0
         version: 5.8.3
 
+  packages/server-auth:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.0.13
+        version: 11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+    devDependencies:
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
   packages/server-contracts:
     dependencies:
       '@nestjs/common':
@@ -191,6 +201,19 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
 
+  packages/server-rbac:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.0.13
+        version: 11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@whale-admin/server-auth':
+        specifier: workspace:*
+        version: link:../server-auth
+    devDependencies:
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
   packages/server-todo:
     dependencies:
       '@nestjs/common':
@@ -205,6 +228,9 @@ importers:
       '@whale-admin/server-db-core':
         specifier: workspace:*
         version: link:../server-db-core
+      '@whale-admin/server-rbac':
+        specifier: workspace:*
+        version: link:../server-rbac
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -260,6 +286,9 @@ importers:
       '@nestjs/typeorm':
         specifier: ^11.0.0
         version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3)))
+      '@whale-admin/server-auth':
+        specifier: workspace:*
+        version: link:../packages/server-auth
       '@whale-admin/server-core':
         specifier: workspace:*
         version: link:../packages/server-core
@@ -12924,7 +12953,8 @@ snapshots:
 
   '@oxc-project/types@0.155.0': {}
 
-  '@oxc-project/types@0.160.0': {}
+  '@oxc-project/types@0.160.0':
+    optional: true
 
   '@oxfmt/binding-android-arm-eabi@0.74.0':
     optional: true
@@ -14265,6 +14295,7 @@ snapshots:
     optionalDependencies:
       msw: 2.15.0(@types/node@22.20.7)(typescript@5.8.3)
       vite: 8.4.0(@types/node@22.20.7)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(yaml@2.9.1)
+    optional: true
 
   '@vitest/pretty-format@5.0.5':
     dependencies:
@@ -14287,7 +14318,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.5(@types/node@22.20.7)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(happy-dom@20.14.6)(msw@2.15.0(@types/node@22.20.7)(typescript@5.8.3))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(yaml@2.9.1))
+      vitest: 5.0.5(@types/node@22.20.7)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5(vitest@5.0.5))(@voidzero-dev/vite-plus-core@1.4.0(@types/node@22.20.7)(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(typescript@6.0.3)(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(happy-dom@20.14.6)(msw@2.15.0(@types/node@22.20.7)(typescript@6.0.3))
 
   '@vitest/utils@5.0.5':
     dependencies:
@@ -20328,6 +20359,7 @@ snapshots:
       '@rolldown/binding-wasm32-wasi': 1.3.4
       '@rolldown/binding-win32-arm64-msvc': 1.3.4
       '@rolldown/binding-win32-x64-msvc': 1.3.4
+    optional: true
 
   rollup-plugin-esbuild@6.2.1(esbuild@0.25.2)(rollup@4.69.0):
     dependencies:
@@ -21704,6 +21736,7 @@ snapshots:
       terser: 5.39.0
       tsx: 4.19.3
       yaml: 2.9.1
+    optional: true
 
   vitepress-react@2.0.1(@types/node@22.20.7)(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(less@4.9.1)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(terser@5.39.0)(tsx@4.19.3)(typescript@6.0.3)(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1):
     dependencies:
@@ -21794,6 +21827,7 @@ snapshots:
       happy-dom: 20.14.6
     transitivePeerDependencies:
       - msw
+    optional: true
 
   void-elements@3.1.0:
     optional: true

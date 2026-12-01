@@ -70,9 +70,13 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
 
   async update(id: number, { menuIds, ...data }: RoleUpdateDto): Promise<void> {
     await this.repository.update(id, data)
+
+    if (menuIds === undefined)
+      return
+
     await this.entityManager.transaction(async (manager) => {
       const role = await this.repository.findOne({ where: { id } })
-      role.menus = menuIds?.length
+      role.menus = menuIds.length
         ? await this.menuRepository.findBy({ id: In(menuIds) })
         : []
       await manager.save(role)

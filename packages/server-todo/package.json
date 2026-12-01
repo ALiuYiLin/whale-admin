@@ -13,7 +13,8 @@
     "@whale-admin/server-contracts": "workspace:*",
     "@whale-admin/server-db-core": "workspace:*",
     "reflect-metadata": "^0.2.2",
-    "typeorm": "0.3.22"
+    "typeorm": "0.3.22",
+    "@whale-admin/server-rbac": "workspace:*"
   },
   "devDependencies": {
     "typescript": "~5.8.3"

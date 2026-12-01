@@ -16,7 +16,7 @@ import { IdParam } from '~/common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
-import { definePermission, getDefinePermissions, Perm } from '~/modules/auth/decorators/permission.decorator'
+import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
 
 import { MenuItemInfo } from '~/modules/system/menu/models/menu.model'
 import { MenuService } from '~/modules/system/menu/services/menu.service'
@@ -100,6 +100,6 @@ export class MenuController {
   @Get('permissions')
   @ApiOperation({ summary: '获取后端定义的所有权限集' })
   async getPermissions(): Promise<string[]> {
-    return getDefinePermissions()
+    return this.menuService.getAllPermissions()
   }
 }

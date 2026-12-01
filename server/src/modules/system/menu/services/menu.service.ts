@@ -2,7 +2,7 @@ import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '../dto/menu.dto'
 import { Injectable } from '@nestjs/common'
 import Redis from 'ioredis'
 
-import { concat, isEmpty, uniq } from 'lodash'
+import { isEmpty } from 'lodash'
 
 import { RedisKeys } from '~/common/constants/cache.constant'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
@@ -14,6 +14,7 @@ import { genAuthPermKey, genAuthTokenKey } from '~/core/cache/keys'
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { MenuRepository } from '~/modules/system/menu/repositories/menu.repository'
 
+import { PermissionService } from '~/modules/system/permission/services/permission.service'
 import { RoleService } from '~/modules/system/role/services/role.service'
 import { generatorMenu, generatorRouters } from '~/shared/permission/permission.util'
 
@@ -23,7 +24,7 @@ export class MenuService {
     @InjectRedis() private readonly redis: Redis,
     private readonly menuRepository: MenuRepository,
     private readonly roleService: RoleService,
-
+    private readonly permissionService: PermissionService,
   ) {}
 
   /**
@@ -41,11 +42,13 @@ export class MenuService {
   }
 
   async create(menu: MenuDto): Promise<void> {
-    const result = await this.menuRepository.create(menu)
+    await this.menuRepository.create(menu)
+    await this.syncPermissionsAfterMenuChange()
   }
 
   async update(id: number, menu: MenuUpdateDto): Promise<void> {
     await this.menuRepository.update(id, menu)
+    await this.syncPermissionsAfterMenuChange()
   }
 
   /**
@@ -126,26 +129,28 @@ export class MenuService {
    */
   async getPermissions(uid: number): Promise<string[]> {
     const roleIds = await this.roleService.getRoleIdsByUser(uid)
-    let permission: any[] = []
-    let result: MenuEntity[] = []
 
     if (this.roleService.hasAdminRole(roleIds))
-      result = await this.menuRepository.findPermissionMenus()
-    else if (!isEmpty(roleIds))
-      result = await this.menuRepository.findPermissionMenusByRoles(roleIds)
+      return this.permissionService.getAllCodes()
 
-    if (!isEmpty(result)) {
-      result.forEach((e) => {
-        if (e.permission)
-          permission = concat(permission, e.permission.split(','))
-      })
-      permission = uniq(permission)
-    }
-    return permission
+    if (isEmpty(roleIds))
+      return []
+
+    return this.permissionService.getCodesByRoleIds(roleIds)
+  }
+
+  private async syncPermissionsAfterMenuChange(): Promise<void> {
+    await this.permissionService.syncMenuDefinitions()
+    await this.permissionService.syncAllRoleMenuPermissions()
   }
 
   async deleteMenuItem(mids: number[]): Promise<void> {
     await this.menuRepository.deleteMany(mids)
+    await this.syncPermissionsAfterMenuChange()
+  }
+
+  async getAllPermissions(): Promise<string[]> {
+    return this.permissionService.getAllCodes()
   }
 
   /**

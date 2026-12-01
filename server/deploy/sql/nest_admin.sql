@@ -502,6 +502,37 @@ CREATE TABLE `user_refresh_tokens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
+-- ----------------------------
+-- Table structure for iam_permission
+-- ----------------------------
+DROP TABLE IF EXISTS `iam_role_permission`;
+DROP TABLE IF EXISTS `iam_permission`;
+CREATE TABLE `iam_permission` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `code` varchar(128) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `group_name` varchar(64) NOT NULL DEFAULT '',
+  `audience` varchar(16) NOT NULL DEFAULT 'admin',
+  `source` varchar(32) NOT NULL DEFAULT 'system',
+  `created_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UQ_iam_permission_code` (`code`),
+  KEY `IDX_iam_permission_group` (`group_name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ----------------------------
+-- Table structure for iam_role_permission
+-- ----------------------------
+CREATE TABLE `iam_role_permission` (
+  `role_id` int NOT NULL,
+  `permission_id` int NOT NULL,
+  PRIMARY KEY (`role_id`,`permission_id`),
+  KEY `IDX_iam_role_permission_permission` (`permission_id`),
+  CONSTRAINT `FK_iam_role_permission_role` FOREIGN KEY (`role_id`) REFERENCES `sys_role` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `FK_iam_role_permission_permission` FOREIGN KEY (`permission_id`) REFERENCES `iam_permission` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Table structure for ext_todo
 -- ----------------------------
 DROP TABLE IF EXISTS `ext_todo`;

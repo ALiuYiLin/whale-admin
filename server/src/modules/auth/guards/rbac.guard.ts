@@ -59,7 +59,10 @@ export class RbacGuard implements CanActivate {
     if (roles.includes(Roles.ADMIN))
       return true
 
-    const allPermissions = await this.authService.getPermissionsCache(user.uid) ?? await this.authService.getPermissions(user.uid)
+    const cachedPermissions = await this.authService.getPermissionsCache(user.uid)
+    const allPermissions = cachedPermissions.length
+      ? cachedPermissions
+      : await this.authService.getPermissions(user.uid)
     // console.log(allPermissions)
     let canNext = false
 
