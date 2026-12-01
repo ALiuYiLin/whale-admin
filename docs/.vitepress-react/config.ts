@@ -16,6 +16,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '指南', link: '/guide/' },
+      { text: '架构', link: '/architecture/' },
       { text: '组件', link: '/components/' },
     ],
     sidebar: {
@@ -28,7 +29,19 @@ export default defineConfig({
             { text: '前端 web', link: '/guide/web' },
             { text: '组件库', link: '/guide/components' },
             { text: 'Mermaid 图表', link: '/guide/mermaid' },
-            { text: '后端扩展机制', link: '/guide/extensions' },
+          ],
+        },
+      ],
+      '/architecture/': [
+        {
+          text: '架构',
+          items: [
+            { text: '总体架构', link: '/architecture/' },
+            { text: '认证模块 auth', link: '/architecture/auth' },
+            { text: '权限模块 rbac', link: '/architecture/rbac' },
+            { text: 'Todo 扩展', link: '/architecture/todo' },
+            { text: '数据库适配', link: '/architecture/database' },
+            { text: '扩展机制实现', link: '/architecture/mechanism' },
           ],
         },
       ],
