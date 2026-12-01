@@ -16,7 +16,7 @@ const dataSourceOptions: DataSourceOptions = {
   password: env('DB_PASSWORD'),
   database: env('DB_DATABASE'),
   synchronize: envBoolean('DB_SYNCHRONIZE', false),
-  entities: ['dist/entities/**/*.entity{.ts,.js}'],
+  entities: ['dist/modules/**/*.entity{.ts,.js}'],
   subscribers: ['dist/modules/**/*.subscriber{.ts,.js}'],
 }
 export const dbRegToken = 'database'

@@ -5,7 +5,7 @@ import { IsUnique } from '~/core/database/constraints/unique.constraint'
 
 import { PagerDto } from '~/dto/pager.dto'
 
-import { DictTypeEntity } from '~/entities/dict-type.entity'
+import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 
 export class DictTypeDto extends PartialType(DictTypeEntity) {
   @ApiProperty({ description: '字典类型名称' })

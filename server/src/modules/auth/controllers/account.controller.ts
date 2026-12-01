@@ -8,10 +8,10 @@ import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { AccountMenus, AccountUpdateDto } from '~/dto/account.dto'
 import { PasswordUpdateDto } from '~/dto/password.dto'
 
-import { AccountInfo } from '~/model/user.model'
-
 import { AllowAnon } from '~/modules/auth/decorators/allow-anon.decorator'
+
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
+import { AccountInfo } from '~/modules/user/models/user.model'
 import { UserService } from '../../user/services/user.service'
 import { AuthService } from '../services/auth.service'
 

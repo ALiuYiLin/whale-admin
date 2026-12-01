@@ -1,6 +1,6 @@
 import type { TodoDto, TodoQueryDto, TodoUpdateDto } from '~/dto/todo.dto'
 
-import type { TodoEntity } from '~/entities/todo.entity'
+import type { TodoEntity } from '~/modules/todo/entities/todo.entity'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable, NotFoundException } from '@nestjs/common'
 

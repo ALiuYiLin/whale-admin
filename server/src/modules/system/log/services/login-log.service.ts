@@ -1,17 +1,14 @@
-import { Injectable } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
+import type { LoginLogQueryDto } from '~/dto/log.dto'
 
-import { Between, LessThan, Like, Repository } from 'typeorm'
+import type { LoginLogInfo } from '~/modules/system/log/models/log.model'
+
+import { Injectable } from '@nestjs/common'
 
 import { UAParser } from 'ua-parser-js'
 
 import { getIpAddress } from '~/common/utils/ip.util'
 
-import { LoginLogQueryDto } from '~/dto/log.dto'
-
-import { LoginLogEntity } from '~/entities/login-log.entity'
-import { LoginLogInfo } from '~/model/log.model'
-import { paginateRaw } from '~/shared/pagination/index'
+import { LoginLogRepository } from '../repositories/login-log.repository'
 
 async function parseLoginLog(e: any, parser: UAParser): Promise<LoginLogInfo> {
   const uaResult = parser.setUA(e.login_log_ua).getResult()
@@ -29,59 +26,24 @@ async function parseLoginLog(e: any, parser: UAParser): Promise<LoginLogInfo> {
 
 @Injectable()
 export class LoginLogService {
-  constructor(
-    @InjectRepository(LoginLogEntity)
-    private loginLogRepository: Repository<LoginLogEntity>,
-
-  ) {}
+  constructor(private readonly loginLogRepository: LoginLogRepository) {}
 
   async create(uid: number, ip: string, ua: string): Promise<void> {
     try {
       const address = await getIpAddress(ip)
-
-      await this.loginLogRepository.save({
-        ip,
-        ua,
-        address,
-        user: { id: uid },
-      })
+      await this.loginLogRepository.create(uid, ip, ua, address)
     }
     catch (e) {
       console.error(e)
     }
   }
 
-  async list({
-    page,
-    pageSize,
-    username,
-    ip,
-    address,
-    time,
-  }: LoginLogQueryDto) {
-    const queryBuilder = await this.loginLogRepository
-      .createQueryBuilder('login_log')
-      .innerJoinAndSelect('login_log.user', 'user')
-      .where({
-        ...(ip && { ip: Like(`%${ip}%`) }),
-        ...(address && { address: Like(`%${address}%`) }),
-        ...(time && { createdAt: Between(time[0], time[1]) }),
-        ...(username && {
-          user: {
-            username: Like(`%${username}%`),
-          },
-        }),
-      })
-      .orderBy('login_log.created_at', 'DESC')
-
-    const { items, ...rest } = await paginateRaw<LoginLogEntity>(queryBuilder, {
-      page,
-      pageSize,
-    })
+  async list(dto: LoginLogQueryDto) {
+    const { items, ...rest } = await this.loginLogRepository.rawPage(dto)
 
     const parser = new UAParser()
     const loginLogInfos = await Promise.all(
-      items.map(item => parseLoginLog(item, parser)),
+      items.map((item: any) => parseLoginLog(item, parser)),
     )
 
     return {
@@ -91,10 +53,10 @@ export class LoginLogService {
   }
 
   async clearLog(): Promise<void> {
-    await this.loginLogRepository.clear()
+    await this.loginLogRepository.clearLog()
   }
 
   async clearLogBeforeTime(time: Date): Promise<void> {
-    await this.loginLogRepository.delete({ createdAt: LessThan(time) })
+    await this.loginLogRepository.clearLogBeforeTime(time)
   }
 }

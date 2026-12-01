@@ -6,7 +6,7 @@ import { Ip } from '~/common/decorators/http.decorator'
 
 import { LoginDto, RegisterDto } from '~/dto/auth.dto'
 
-import { LoginToken } from '~/model/auth.model'
+import { LoginToken } from '~/modules/auth/models/auth.model'
 import { UserService } from '../../user/services/user.service'
 import { Public } from '../decorators/public.decorator'
 import { AuthService } from '../services/auth.service'

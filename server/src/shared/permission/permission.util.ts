@@ -2,7 +2,7 @@ import { ForbiddenException } from '@nestjs/common'
 
 import { isExternal } from '~/common/utils/is.util'
 import { envBoolean } from '~/config/env'
-import { MenuEntity } from '~/entities/menu.entity'
+import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 
 import { uniqueSlash } from '../../common/utils/tool.util'
 

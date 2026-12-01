@@ -1,50 +1,26 @@
+import type { CaptchaLogQueryDto } from '~/dto/log.dto'
+
 import { Injectable } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
 
-import { LessThan, Repository } from 'typeorm'
-
-import { CaptchaLogQueryDto } from '~/dto/log.dto'
-
-import { CaptchaLogEntity } from '~/entities/captcha-log.entity'
-import { paginate } from '~/shared/pagination/index'
+import { CaptchaLogRepository } from '../repositories/captcha-log.repository'
 
 @Injectable()
 export class CaptchaLogService {
-  constructor(
-    @InjectRepository(CaptchaLogEntity)
-    private captchaLogRepository: Repository<CaptchaLogEntity>,
-  ) {}
+  constructor(private readonly captchaLogRepository: CaptchaLogRepository) {}
 
-  async create(
-    account: string,
-    code: string,
-    provider: 'sms' | 'email',
-    uid?: number,
-  ): Promise<void> {
-    await this.captchaLogRepository.save({
-      account,
-      code,
-      provider,
-      userId: uid,
-    })
+  async create(account: string, code: string, provider: 'sms' | 'email', uid?: number): Promise<void> {
+    await this.captchaLogRepository.create(account, code, provider, uid)
   }
 
-  async paginate({ page, pageSize }: CaptchaLogQueryDto) {
-    const queryBuilder = await this.captchaLogRepository
-      .createQueryBuilder('captcha_log')
-      .orderBy('captcha_log.id', 'DESC')
-
-    return paginate<CaptchaLogEntity>(queryBuilder, {
-      page,
-      pageSize,
-    })
+  async paginate(dto: CaptchaLogQueryDto) {
+    return this.captchaLogRepository.page(dto)
   }
 
   async clearLog(): Promise<void> {
-    await this.captchaLogRepository.clear()
+    await this.captchaLogRepository.clearLog()
   }
 
   async clearLogBeforeTime(time: Date): Promise<void> {
-    await this.captchaLogRepository.delete({ createdAt: LessThan(time) })
+    await this.captchaLogRepository.clearLogBeforeTime(time)
   }
 }

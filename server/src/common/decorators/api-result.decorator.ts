@@ -2,7 +2,7 @@ import { applyDecorators, HttpStatus, RequestMethod, Type } from '@nestjs/common
 import { METHOD_METADATA } from '@nestjs/common/constants'
 import { ApiExtraModels, ApiResponse, getSchemaPath } from '@nestjs/swagger'
 
-import { ResOp } from '~/model/response.model'
+import { ResOp } from '~/common/models/response.model'
 
 const baseTypeNames = ['String', 'Number', 'Boolean']
 

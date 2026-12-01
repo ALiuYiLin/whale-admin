@@ -1,181 +1,63 @@
+import type { PagerDto } from '~/dto/pager.dto'
+
+import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '~/dto/role.dto'
+import type { RoleEntity } from '~/modules/system/role/entities/role.entity'
+import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-import { InjectEntityManager, InjectRepository } from '@nestjs/typeorm'
-import { isEmpty, isNil } from 'lodash'
-import { EntityManager, In, Like, Repository } from 'typeorm'
-
 import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
-import { PagerDto } from '~/dto/pager.dto'
-import { RoleDto, RoleQueryDto, RoleUpdateDto } from '~/dto/role.dto'
-import { MenuEntity } from '~/entities/menu.entity'
-import { RoleEntity } from '~/entities/role.entity'
-import { paginate } from '~/shared/pagination/index'
 
-import { Pagination } from '~/shared/pagination/pagination'
+import { RoleRepository } from '../repositories/role.repository'
 
 @Injectable()
 export class RoleService {
-  constructor(
-    @InjectRepository(RoleEntity)
-    private roleRepository: Repository<RoleEntity>,
-    @InjectRepository(MenuEntity)
-    private menuRepository: Repository<MenuEntity>,
-    @InjectEntityManager() private entityManager: EntityManager,
-  ) {}
+  constructor(private readonly roleRepository: RoleRepository) {}
 
-  /**
-   * 列举所有角色：除去超级管理员
-   */
-  async findAll({
-    page,
-    pageSize,
-  }: PagerDto): Promise<Pagination<RoleEntity>> {
-    return paginate(this.roleRepository, { page, pageSize })
+  async findAll(dto: PagerDto): Promise<Pagination<RoleEntity>> {
+    return this.roleRepository.page(dto)
   }
 
-  /**
-   * 查询角色列表
-   */
-  async list({
-    page,
-    pageSize,
-    name,
-    value,
-    remark,
-    status,
-  }: RoleQueryDto): Promise<Pagination<RoleEntity>> {
-    const queryBuilder = await this.roleRepository
-      .createQueryBuilder('role')
-      .where({
-        ...(name ? { name: Like(`%${name}%`) } : null),
-        ...(value ? { value: Like(`%${value}%`) } : null),
-        ...(remark ? { remark: Like(`%${remark}%`) } : null),
-        ...(!isNil(status) ? { status } : null),
-      })
-
-    return paginate<RoleEntity>(queryBuilder, {
-      page,
-      pageSize,
-    })
+  async list(dto: RoleQueryDto): Promise<Pagination<RoleEntity>> {
+    return this.roleRepository.queryPage(dto)
   }
 
-  /**
-   * 根据角色获取角色信息
-   */
   async info(id: number) {
-    const info = await this.roleRepository
-      .createQueryBuilder('role')
-      .where({
-        id,
-      })
-      .getOne()
-
-    const menus = await this.menuRepository.find({
-      where: { roles: { id } },
-      select: ['id'],
-    })
-
-    return { ...info, menuIds: menus.map(m => m.id) }
+    return this.roleRepository.info(id)
   }
 
   async delete(id: number): Promise<void> {
-    if (id === ROOT_ROLE_ID)
-      throw new Error('不能删除超级管理员')
     await this.roleRepository.delete(id)
   }
 
-  /**
-   * 增加角色
-   */
-  async create({ menuIds, ...data }: RoleDto): Promise<{ roleId: number }> {
-    const role = await this.roleRepository.save({
-      ...data,
-      menus: menuIds
-        ? await this.menuRepository.findBy({ id: In(menuIds) })
-        : [],
-    })
-
-    return { roleId: role.id }
+  async create(dto: RoleDto): Promise<{ roleId: number }> {
+    return this.roleRepository.create(dto)
   }
 
-  /**
-   * 更新角色信息
-   * 如果传入的menuIds为空，则清空sys_role_menus表中存有的关联数据，参考新增
-   */
-  async update(id, { menuIds, ...data }: RoleUpdateDto): Promise<void> {
-    await this.roleRepository.update(id, data)
-    await this.entityManager.transaction(async (manager) => {
-      const role = await this.roleRepository.findOne({ where: { id } })
-      role.menus = menuIds?.length
-        ? await this.menuRepository.findBy({ id: In(menuIds) })
-        : []
-      await manager.save(role)
-    })
+  async update(id: number, dto: RoleUpdateDto): Promise<void> {
+    await this.roleRepository.update(id, dto)
   }
 
-  /**
-   * 根据用户id查找角色信息
-   */
   async getRoleIdsByUser(id: number): Promise<number[]> {
-    const roles = await this.roleRepository.find({
-      where: {
-        users: { id },
-      },
-    })
-
-    if (!isEmpty(roles))
-      return roles.map(r => r.id)
-
-    return []
+    return this.roleRepository.findRoleIdsByUser(id)
   }
 
   async getRoleValues(ids: number[]): Promise<string[]> {
-    if (isEmpty(ids))
-      return []
-
-    return (
-      await this.roleRepository.findBy({
-        id: In(ids),
-      })
-    ).map(r => r.value)
+    return this.roleRepository.findValuesByIds(ids)
   }
 
-  /**
-   * 按用户当前的角色绑定取值。鉴权使用该结果，而不是 JWT 自带的 roles。
-   */
   async getRoleValuesByUser(uid: number): Promise<string[]> {
     const roleIds = await this.getRoleIdsByUser(uid)
     return this.getRoleValues(roleIds)
   }
 
   async isAdminRoleByUser(uid: number): Promise<boolean> {
-    const roles = await this.roleRepository.find({
-      where: {
-        users: { id: uid },
-      },
-    })
-
-    if (!isEmpty(roles)) {
-      return roles.some(
-        r => r.id === ROOT_ROLE_ID,
-      )
-    }
-    return false
+    return this.roleRepository.isAdminByUser(uid)
   }
 
   hasAdminRole(rids: number[]): boolean {
     return rids.includes(ROOT_ROLE_ID)
   }
 
-  /**
-   * 根据角色ID查找是否有关联用户
-   */
   async checkUserByRoleId(id: number): Promise<boolean> {
-    return this.roleRepository.exist({
-      where: {
-        users: {
-          roles: { id },
-        },
-      },
-    })
+    return this.roleRepository.checkUserByRoleId(id)
   }
 }

@@ -5,8 +5,8 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 
 import { BaseRepository } from '~/core/database/repository/base.repository'
-import { TodoEntity } from '~/entities/todo.entity'
-import { paginate } from '~/shared/pagination'
+import { TodoEntity } from '~/modules/todo/entities/todo.entity'
+import { paginate } from '~/shared/pagination/index'
 import { Pagination } from '~/shared/pagination/pagination'
 
 @Injectable()

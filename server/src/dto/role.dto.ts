@@ -12,7 +12,7 @@ import { IsUnique } from '~/core/database/constraints/unique.constraint'
 import { OperatorDto } from '~/dto/operator.dto'
 import { PagerDto } from '~/dto/pager.dto'
 
-import { RoleEntity } from '~/entities/role.entity'
+import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
 export class RoleDto extends OperatorDto {
   @ApiProperty({ description: '角色名称' })

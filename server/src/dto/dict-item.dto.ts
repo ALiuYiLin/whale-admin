@@ -3,7 +3,7 @@ import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
 
 import { PagerDto } from '~/dto/pager.dto'
 
-import { DictItemEntity } from '~/entities/dict-item.entity'
+import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
 
 export class DictItemDto extends PartialType(DictItemEntity) {
   @ApiProperty({ description: '字典类型 ID' })

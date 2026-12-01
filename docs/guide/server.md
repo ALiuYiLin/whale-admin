@@ -19,10 +19,9 @@ server/
 │   ├── common/         # 纯框架能力：adapters/constants/decorators/exceptions/filters/interceptors/middlewares/pipes/utils
 │   ├── core/           # 基础设施：database/cache/logger/mailer/queue/event/http-client/helper
 │   ├── shared/         # 业务共享：pagination/permission
-│   ├── entities/       # 集中存放所有 @Entity
-│   ├── dto/            # 集中存放所有 DTO
-│   ├── model/          # 集中存放 Swagger / 响应模型
+│   ├── dto/            # 请求/响应 DTO（集中存放）
 │   ├── modules/        # auth / system / file / todo 等业务模块
+│   │   └── <module>/   # entities / models / controllers / services / repositories
 │   ├── socket/         # WebSocket 网关
 │   └── main.ts
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
@@ -39,8 +38,9 @@ server/
 src/
 ├── config/             # 配置 + 启动时 env 校验（config/validation.ts，zod）
 ├── common/             # 跨业务、无业务语义的框架能力
+│   └── models/response.model.ts
 ├── core/               # 基础设施，供所有模块注入
-│   ├── database/       # TypeORM 模块、约束、BaseRepository
+│   ├── database/       # TypeORM 模块、约束、BaseRepository、entities/base.entity.ts
 │   ├── cache/          # Redis / CacheService / PubSub
 │   ├── logger/         # Winston
 │   ├── mailer/         # 邮件
@@ -49,22 +49,24 @@ src/
 │   ├── http-client/    # HttpModule 封装
 │   └── core.module.ts
 ├── shared/             # 带业务语义的共享能力（pagination/permission）
-├── entities/ dto/ model/
+├── dto/                # 请求/响应 DTO（集中存放）
 └── modules/<module>/
+    ├── entities/       # 该模块的 @Entity
+    ├── models/         # 该模块的 Swagger / 响应模型
     ├── controllers/    # 只收参数、调用 service
     ├── services/       # 业务逻辑
-    ├── repositories/   # 可选，数据访问（Todo 已示范）
-    ├── events/         # 可选，领域事件
+    ├── repositories/   # 所有 ORM / SQL 查询
     └── x.module.ts
 ```
 
-- 实体、DTO、模型按类型集中存放，引用走别名：`~/entities/user.entity`、`~/dto/user.dto`、`~/model/user.model`；
-- 业务模块内部统一使用 `controllers/`、`services/` 子目录；
-- TypeORM 的实体加载规则是 `dist/entities/**/*.entity{.ts,.js}`。
+- 实体与模型跟随业务模块；`base.entity.ts` 在 `core/database/entities/`，通用响应模型在 `common/models/`；
+- DTO 仍集中放在 `src/dto`，引用走别名 `~/dto/user.dto`；
+- TypeORM 的实体加载规则是 `dist/modules/**/*.entity{.ts,.js}`。
 
 ### 仓库与队列
 
-- `core/database/repository/base.repository.ts` 提供 `BaseRepository`，业务 Repository 继承后只暴露领域方法；目前 Todo 模块已接入，其余模块可渐进迁移；
+- `core/database/repository/base.repository.ts` 提供 `BaseRepository`；
+- 每个业务模块有 `repositories/xxx.repository.ts`，所有 ORM 查询、`createQueryBuilder`、raw SQL 都收在 Repository 内，Service 不再直接依赖 TypeORM `Repository`；
 - 队列根配置在 `core/queue/queue.module.ts`，任务队列的注册与 Job 定义在 `modules/system/task/`（`jobs/` 下为任务执行器）。
 
 ## 环境变量

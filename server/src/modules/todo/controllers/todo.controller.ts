@@ -14,11 +14,11 @@ import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'
 
 import { TodoDto, TodoQueryDto, TodoUpdateDto } from '~/dto/todo.dto'
-import { TodoEntity } from '~/entities/todo.entity'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
-
 import { Resource } from '~/modules/auth/decorators/resource.decorator'
+
 import { ResourceGuard } from '~/modules/auth/guards/resource.guard'
+import { TodoEntity } from '~/modules/todo/entities/todo.entity'
 
 import { Pagination } from '~/shared/pagination/pagination'
 import { TodoService } from '../services/todo.service'

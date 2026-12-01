@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common'
 
 import { TypeOrmModule } from '@nestjs/typeorm'
 
-import { TaskEntity } from '~/entities/task.entity'
+import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 
 import { LogModule } from '../log/log.module'
 
@@ -12,9 +12,11 @@ import { TaskController } from './controllers/task.controller'
 import { EmailJob } from './jobs/email.job'
 import { HttpRequestJob } from './jobs/http-request.job'
 import { LogClearJob } from './jobs/log-clear.job'
+import { TaskRepository } from './repositories/task.repository'
 import { TaskService } from './services/task.service'
 import { TaskConsumer } from './task.processor'
 
+const repositories = [TaskRepository]
 const providers = [TaskService, TaskConsumer, LogClearJob, HttpRequestJob, EmailJob]
 
 @Module({
@@ -34,7 +36,7 @@ const providers = [TaskService, TaskConsumer, LogClearJob, HttpRequestJob, Email
     LogModule,
   ],
   controllers: [TaskController],
-  providers: [...providers],
-  exports: [TypeOrmModule, ...providers],
+  providers: [...repositories, ...providers],
+  exports: [TypeOrmModule, ...repositories, ...providers],
 })
 export class TaskModule {}

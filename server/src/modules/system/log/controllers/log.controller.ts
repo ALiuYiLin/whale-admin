@@ -8,11 +8,11 @@ import {
   LoginLogQueryDto,
   TaskLogQueryDto,
 } from '~/dto/log.dto'
-import { CaptchaLogEntity } from '~/entities/captcha-log.entity'
-
-import { TaskLogEntity } from '~/entities/task-log.entity'
-import { LoginLogInfo } from '~/model/log.model'
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
+
+import { CaptchaLogEntity } from '~/modules/system/log/entities/captcha-log.entity'
+import { TaskLogEntity } from '~/modules/system/log/entities/task-log.entity'
+import { LoginLogInfo } from '~/modules/system/log/models/log.model'
 import { Pagination } from '~/shared/pagination/pagination'
 import { CaptchaLogService } from '../services/captcha-log.service'
 import { LoginLogService } from '../services/login-log.service'

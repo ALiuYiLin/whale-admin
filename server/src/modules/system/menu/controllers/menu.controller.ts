@@ -18,8 +18,8 @@ import { CreatorPipe } from '~/common/pipes/creator.pipe'
 import { UpdaterPipe } from '~/common/pipes/updater.pipe'
 import { MenuDto, MenuQueryDto, MenuUpdateDto } from '~/dto/menu.dto'
 
-import { MenuItemInfo } from '~/model/menu.model'
 import { definePermission, getDefinePermissions, Perm } from '~/modules/auth/decorators/permission.decorator'
+import { MenuItemInfo } from '~/modules/system/menu/models/menu.model'
 import { MenuService } from '../services/menu.service'
 
 export const permissions = definePermission('system:menu', {

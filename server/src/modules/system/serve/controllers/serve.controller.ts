@@ -6,9 +6,9 @@ import { ApiResult } from '~/common/decorators/api-result.decorator'
 
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
-import { ServeStatInfo } from '~/model/serve.model'
-
 import { AllowAnon } from '~/modules/auth/decorators/allow-anon.decorator'
+
+import { ServeStatInfo } from '~/modules/system/serve/models/serve.model'
 import { ServeService } from '../services/serve.service'
 
 @ApiTags('System - 服务监控')

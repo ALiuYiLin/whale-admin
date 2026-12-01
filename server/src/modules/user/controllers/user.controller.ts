@@ -8,8 +8,8 @@ import { UserPasswordDto } from '~/dto/password.dto'
 
 import { UserDto, UserQueryDto, UserUpdateDto } from '~/dto/user.dto'
 
-import { UserEntity } from '~/entities/user.entity'
 import { MenuService } from '~/modules/system/menu/services/menu.service'
+import { UserEntity } from '~/modules/user/entities/user.entity'
 import { definePermission, Perm } from '../../auth/decorators/permission.decorator'
 import { UserService } from '../services/user.service'
 

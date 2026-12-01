@@ -1,11 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import { Subscriber } from 'rxjs'
-import { In } from 'typeorm'
 
 import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 
-import { RoleEntity } from '~/entities/role.entity'
-import { UserEntity } from '~/entities/user.entity'
+import { SseRepository } from '../repositories/sse.repository'
 
 export interface MessageEvent {
   data?: string | number | object
@@ -18,6 +16,8 @@ const clientMap: Map<number, Subscriber<MessageEvent>[]> = new Map()
 
 @Injectable()
 export class SseService {
+  constructor(private readonly sseRepository: SseRepository) {}
+
   addClient(uid: number, subscriber: Subscriber<MessageEvent>) {
     const clients = clientMap.get(uid) || []
     clientMap.set(uid, clients.concat(subscriber))
@@ -57,8 +57,6 @@ export class SseService {
 
   /**
    * 通知前端重新获取权限菜单
-   * @param uid
-   * @constructor
    */
   async noticeClientToUpdateMenusByUserIds(uid: number | number[]) {
     const userIds = [].concat(uid) as number[]
@@ -71,31 +69,15 @@ export class SseService {
    * 通过menuIds通知用户更新权限菜单
    */
   async noticeClientToUpdateMenusByMenuIds(menuIds: number[]): Promise<void> {
-    const roleMenus = await RoleEntity.find({
-      where: {
-        menus: {
-          id: In(menuIds),
-        },
-      },
-    })
-    const roleIds = roleMenus.map(n => n.id).concat(ROOT_ROLE_ID)
-    await this.noticeClientToUpdateMenusByRoleIds(roleIds)
+    const roleIds = await this.sseRepository.findRoleIdsByMenuIds(menuIds)
+    await this.noticeClientToUpdateMenusByRoleIds(roleIds.concat(ROOT_ROLE_ID))
   }
 
   /**
    * 通过roleIds通知用户更新权限菜单
    */
   async noticeClientToUpdateMenusByRoleIds(roleIds: number[]): Promise<void> {
-    const users = await UserEntity.find({
-      where: {
-        roles: {
-          id: In(roleIds),
-        },
-      },
-    })
-    if (users) {
-      const userIds = users.map(n => n.id)
-      await this.noticeClientToUpdateMenusByUserIds(userIds)
-    }
+    const userIds = await this.sseRepository.findUserIdsByRoleIds(roleIds)
+    await this.noticeClientToUpdateMenusByUserIds(userIds)
   }
 }

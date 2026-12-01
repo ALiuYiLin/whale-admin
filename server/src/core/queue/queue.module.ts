@@ -2,7 +2,7 @@ import { BullModule } from '@nestjs/bull'
 import { Global, Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 
-import { ConfigKeyPaths, IRedisConfig } from '~/config'
+import { ConfigKeyPaths, IRedisConfig } from '~/config/index'
 
 @Global()
 @Module({

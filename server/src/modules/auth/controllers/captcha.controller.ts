@@ -12,7 +12,7 @@ import { genCaptchaImgKey } from '~/core/cache/keys'
 
 import { ImageCaptchaDto } from '~/dto/captcha.dto'
 
-import { ImageCaptcha } from '~/model/auth.model'
+import { ImageCaptcha } from '~/modules/auth/models/auth.model'
 import { Public } from '../decorators/public.decorator'
 
 @ApiTags('Captcha - 验证码模块')

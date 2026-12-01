@@ -8,10 +8,10 @@ import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 
 import { KickDto } from '~/dto/online.dto'
 
-import { OnlineUserInfo } from '~/model/online.model'
-
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
+
 import { definePermission, Perm } from '~/modules/auth/decorators/permission.decorator'
+import { OnlineUserInfo } from '~/modules/system/online/models/online.model'
 import { OnlineService } from '../services/online.service'
 
 export const permissions = definePermission('system:online', ['list', 'kick'] as const)

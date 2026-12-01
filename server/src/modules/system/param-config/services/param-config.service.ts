@@ -1,83 +1,40 @@
+import type { ParamConfigDto, ParamConfigQueryDto } from '~/dto/param-config.dto'
+
+import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
+import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
 
-import { Repository } from 'typeorm'
-
-import { ParamConfigDto, ParamConfigQueryDto } from '~/dto/param-config.dto'
-import { ParamConfigEntity } from '~/entities/param-config.entity'
-import { paginate } from '~/shared/pagination/index'
-
-import { Pagination } from '~/shared/pagination/pagination'
+import { ParamConfigRepository } from '../repositories/param-config.repository'
 
 @Injectable()
 export class ParamConfigService {
-  constructor(
-    @InjectRepository(ParamConfigEntity)
-    private paramConfigRepository: Repository<ParamConfigEntity>,
-  ) {}
+  constructor(private readonly paramConfigRepository: ParamConfigRepository) {}
 
-  /**
-   * 罗列所有配置
-   */
-  async page({
-    page,
-    pageSize,
-    name,
-  }: ParamConfigQueryDto): Promise<Pagination<ParamConfigEntity>> {
-    const queryBuilder = this.paramConfigRepository.createQueryBuilder('config')
-
-    if (name) {
-      queryBuilder.where('config.name LIKE :name', {
-        name: `%${name}%`,
-      })
-    }
-
-    return paginate(queryBuilder, { page, pageSize })
+  async page(dto: ParamConfigQueryDto): Promise<Pagination<ParamConfigEntity>> {
+    return this.paramConfigRepository.page(dto)
   }
 
-  /**
-   * 获取参数总数
-   */
   async countConfigList(): Promise<number> {
     return this.paramConfigRepository.count()
   }
 
-  /**
-   * 新增
-   */
   async create(dto: ParamConfigDto): Promise<void> {
-    await this.paramConfigRepository.insert(dto)
+    await this.paramConfigRepository.create(dto)
   }
 
-  /**
-   * 更新
-   */
   async update(id: number, dto: Partial<ParamConfigDto>): Promise<void> {
     await this.paramConfigRepository.update(id, dto)
   }
 
-  /**
-   * 删除
-   */
   async delete(id: number): Promise<void> {
     await this.paramConfigRepository.delete(id)
   }
 
-  /**
-   * 查询单个
-   */
   async findOne(id: number): Promise<ParamConfigEntity> {
-    return this.paramConfigRepository.findOneBy({ id })
+    return this.paramConfigRepository.findOneById(id)
   }
 
   async findValueByKey(key: string): Promise<string | null> {
-    const result = await this.paramConfigRepository.findOne({
-      where: { key },
-      select: ['value'],
-    })
-    if (result)
-      return result.value
-
-    return null
+    return this.paramConfigRepository.findValueByKey(key)
   }
 }

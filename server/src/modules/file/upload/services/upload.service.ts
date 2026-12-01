@@ -1,11 +1,9 @@
-import { MultipartFile } from '@fastify/multipart'
+import type { MultipartFile } from '@fastify/multipart'
 import { Injectable, NotFoundException } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
 import dayjs from 'dayjs'
 import { isNil } from 'lodash'
-import { Repository } from 'typeorm'
 
-import { Storage } from '~/entities/storage.entity'
+import { StorageRepository } from '~/modules/file/storage/repositories/storage.repository'
 
 import {
   fileRename,
@@ -18,10 +16,7 @@ import {
 
 @Injectable()
 export class UploadService {
-  constructor(
-    @InjectRepository(Storage)
-    private storageRepository: Repository<Storage>,
-  ) {}
+  constructor(private readonly storageRepository: StorageRepository) {}
 
   /**
    * 保存文件上传记录
@@ -40,15 +35,14 @@ export class UploadService {
 
     saveLocalFile(await file.toBuffer(), name, currentDate, type)
 
-    await this.storageRepository.save({
+    await this.storageRepository.create({
       name,
       fileName,
       extName,
       path,
       type,
       size,
-      userId,
-    })
+    }, userId)
 
     return path
   }

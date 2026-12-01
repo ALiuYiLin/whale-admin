@@ -1,86 +1,36 @@
+import type { DictItemDto, DictItemQueryDto } from '~/dto/dict-item.dto'
+
+import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
+import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
 
-import { Like, Repository } from 'typeorm'
-
-import { DictItemDto, DictItemQueryDto } from '~/dto/dict-item.dto'
-import { DictItemEntity } from '~/entities/dict-item.entity'
-import { paginate } from '~/shared/pagination/index'
-
-import { Pagination } from '~/shared/pagination/pagination'
+import { DictItemRepository } from '../repositories/dict-item.repository'
 
 @Injectable()
 export class DictItemService {
-  constructor(
-    @InjectRepository(DictItemEntity)
-    private dictItemRepository: Repository<DictItemEntity>,
-  ) {}
+  constructor(private readonly dictItemRepository: DictItemRepository) {}
 
-  /**
-   * 罗列所有配置
-   */
-  async page({
-    page,
-    pageSize,
-    label,
-    value,
-    typeId,
-  }: DictItemQueryDto): Promise<Pagination<DictItemEntity>> {
-    const queryBuilder = this.dictItemRepository.createQueryBuilder('dict_item').orderBy({ orderNo: 'ASC' }).where({
-      ...(label && { label: Like(`%${label}%`) }),
-      ...(value && { value: Like(`%${value}%`) }),
-      type: {
-        id: typeId,
-      },
-    })
-
-    return paginate(queryBuilder, { page, pageSize })
+  async page(dto: DictItemQueryDto): Promise<Pagination<DictItemEntity>> {
+    return this.dictItemRepository.page(dto)
   }
 
-  /**
-   * 获取参数总数
-   */
   async countConfigList(): Promise<number> {
     return this.dictItemRepository.count()
   }
 
-  /**
-   * 新增
-   */
   async create(dto: DictItemDto): Promise<void> {
-    const { typeId, ...rest } = dto
-    await this.dictItemRepository.insert({
-      ...rest,
-      type: {
-        id: typeId,
-      },
-    })
+    await this.dictItemRepository.create(dto)
   }
 
-  /**
-   * 更新
-   */
   async update(id: number, dto: Partial<DictItemDto>): Promise<void> {
-    const { typeId, ...rest } = dto
-    await this.dictItemRepository.update(id, {
-      ...rest,
-      type: {
-        id: typeId,
-      },
-    })
+    await this.dictItemRepository.update(id, dto)
   }
 
-  /**
-   * 删除
-   */
   async delete(id: number): Promise<void> {
     await this.dictItemRepository.delete(id)
   }
 
-  /**
-   * 查询单个
-   */
   async findOne(id: number): Promise<DictItemEntity> {
-    return this.dictItemRepository.findOneBy({ id })
+    return this.dictItemRepository.findOneById(id)
   }
 }

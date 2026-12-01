@@ -21,7 +21,7 @@ import { isEmpty } from 'lodash'
 import { IsUnique } from '~/core/database/constraints/unique.constraint'
 import { PagerDto } from '~/dto/pager.dto'
 
-import { TaskEntity } from '~/entities/task.entity'
+import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 
 // cron 表达式验证，bull lib下引用了cron-parser
 @ValidatorConstraint({ name: 'isCronExpression', async: false })

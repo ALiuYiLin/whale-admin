@@ -8,21 +8,19 @@ import {
 } from '@nestjs/common'
 import { ModuleRef, Reflector } from '@nestjs/core'
 import { UnknownElementException } from '@nestjs/core/errors/exceptions/unknown-element.exception'
-import { InjectRepository } from '@nestjs/typeorm'
 import { Job, JobOptions, Queue } from 'bull'
 import Redis from 'ioredis'
-import { isEmpty, isNil } from 'lodash'
-import { Like, Repository } from 'typeorm'
+import { isEmpty } from 'lodash'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 
 import { TaskDto, TaskQueryDto, TaskUpdateDto } from '~/dto/task.dto'
-import { TaskEntity } from '~/entities/task.entity'
-
+import { TaskEntity } from '~/modules/system/task/entities/task.entity'
 import { MISSION_DECORATOR_KEY } from '~/modules/system/task/mission.decorator'
-import { paginate } from '~/shared/pagination/index'
+
+import { TaskRepository } from '~/modules/system/task/repositories/task.repository'
 
 import { Pagination } from '~/shared/pagination/pagination'
 import {
@@ -45,8 +43,7 @@ export class TaskService implements OnModuleInit {
   private logger = new Logger(TaskService.name)
 
   constructor(
-    @InjectRepository(TaskEntity)
-    private taskRepository: Repository<TaskEntity>,
+    private readonly taskRepository: TaskRepository,
     @InjectQueue(SYS_TASK_QUEUE_NAME) private taskQueue: Queue,
     private moduleRef: ModuleRef,
     private reflector: Reflector,
@@ -80,7 +77,7 @@ export class TaskService implements OnModuleInit {
       await this.clearQueueSchedules()
 
       // 查找所有需要运行的任务
-      const tasks = await this.taskRepository.findBy({ status: TaskStatus.Activited })
+      const tasks = await this.taskRepository.findActivated()
       for (const task of tasks) {
         try {
           await this.start(task)
@@ -114,35 +111,15 @@ export class TaskService implements OnModuleInit {
     await this.removeJobs(() => true)
   }
 
-  async list({
-    page,
-    pageSize,
-    name,
-    service,
-    type,
-    status,
-  }: TaskQueryDto): Promise<Pagination<TaskEntity>> {
-    const queryBuilder = this.taskRepository
-      .createQueryBuilder('task')
-      .where({
-        ...(name ? { name: Like(`%${name}%`) } : null),
-        ...(service ? { service: Like(`%${service}%`) } : null),
-        ...(type ? { type } : null),
-        ...(!isNil(status) ? { status } : null),
-      })
-      .orderBy('task.id', 'ASC')
-
-    return paginate(queryBuilder, { page, pageSize })
+  async list(dto: TaskQueryDto): Promise<Pagination<TaskEntity>> {
+    return this.taskRepository.page(dto)
   }
 
   /**
    * task info
    */
   async info(id: number): Promise<TaskEntity> {
-    const task = this.taskRepository
-      .createQueryBuilder('task')
-      .where({ id })
-      .getOne()
+    const task = await this.taskRepository.findById(id)
 
     if (!task)
       throw new NotFoundException('Task Not Found')
@@ -180,7 +157,7 @@ export class TaskService implements OnModuleInit {
   }
 
   async create(dto: TaskDto): Promise<void> {
-    const result = await this.taskRepository.save(dto)
+    const result = await this.taskRepository.create(dto)
     const task = await this.info(result.id)
     if (result.status === 0)
       await this.stop(task)
@@ -347,7 +324,7 @@ export class TaskService implements OnModuleInit {
     if (!tid)
       return
 
-    const task = await this.taskRepository.findOneBy({ id: tid })
+    const task = await this.taskRepository.findById(tid)
     if (!task || task.status !== TaskStatus.Activited)
       return
 

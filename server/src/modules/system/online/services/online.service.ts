@@ -11,13 +11,13 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 
 import { getIpAddress } from '~/common/utils/index'
 import { genOnlineUserKey } from '~/core/cache/keys'
-import { AccessTokenEntity } from '~/entities/access-token.entity'
+import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
 
-import { OnlineUserInfo } from '~/model/online.model'
 import { AuthService } from '~/modules/auth/services/auth.service'
 import { TokenService } from '~/modules/auth/services/token.service'
-
 import { SseService } from '~/modules/sse/services/sse.service'
+
+import { OnlineUserInfo } from '~/modules/system/online/models/online.model'
 
 import { UserService } from '../../../user/services/user.service'
 

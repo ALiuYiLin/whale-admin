@@ -4,7 +4,7 @@ import { IsOptional, IsString, MinLength } from 'class-validator'
 import { IsUnique } from '~/core/database/constraints/unique.constraint'
 import { PagerDto } from '~/dto/pager.dto'
 
-import { ParamConfigEntity } from '~/entities/param-config.entity'
+import { ParamConfigEntity } from '~/modules/system/param-config/entities/param-config.entity'
 
 export class ParamConfigDto {
   @ApiProperty({ description: '参数名称' })

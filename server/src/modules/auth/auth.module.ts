@@ -8,8 +8,8 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 import { isDev } from '~/config/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 
-import { AccessTokenEntity } from '~/entities/access-token.entity'
-import { RefreshTokenEntity } from '~/entities/refresh-token.entity'
+import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
+import { RefreshTokenEntity } from '~/modules/auth/entities/refresh-token.entity'
 import { LogModule } from '../system/log/log.module'
 import { MenuModule } from '../system/menu/menu.module'
 
@@ -19,6 +19,8 @@ import { AccountController } from './controllers/account.controller'
 import { AuthController } from './controllers/auth.controller'
 import { CaptchaController } from './controllers/captcha.controller'
 import { EmailController } from './controllers/email.controller'
+import { AccessTokenRepository } from './repositories/access-token.repository'
+import { RefreshTokenRepository } from './repositories/refresh-token.repository'
 import { AuthService } from './services/auth.service'
 import { CaptchaService } from './services/captcha.service'
 import { TokenService } from './services/token.service'
@@ -30,6 +32,7 @@ const controllers = [
   CaptchaController,
   EmailController,
 ]
+const repositories = [AccessTokenRepository, RefreshTokenRepository]
 const providers = [AuthService, TokenService, CaptchaService]
 const strategies = [JwtStrategy]
 
@@ -59,7 +62,7 @@ const strategies = [JwtStrategy]
     LogModule,
   ],
   controllers: [...controllers],
-  providers: [...providers, ...strategies],
-  exports: [TypeOrmModule, JwtModule, ...providers],
+  providers: [...repositories, ...providers, ...strategies],
+  exports: [TypeOrmModule, JwtModule, ...repositories, ...providers],
 })
 export class AuthModule {}
