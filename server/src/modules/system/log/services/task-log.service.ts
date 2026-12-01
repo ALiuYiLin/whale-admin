@@ -6,7 +6,7 @@ import { LessThan, Repository } from 'typeorm'
 import { TaskLogQueryDto } from '~/dto/log.dto'
 
 import { TaskLogEntity } from '~/entities/task-log.entity'
-import { paginate } from '~/helper/paginate/index'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class TaskLogService {

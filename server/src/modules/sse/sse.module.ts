@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common'
 
 import { OnlineModule } from '../system/online/online.module'
 
-import { SseController } from './sse.controller'
-import { SseService } from './sse.service'
+import { SseController } from './controllers/sse.controller'
+import { SseService } from './services/sse.service'
 
 @Module({
   imports: [OnlineModule],

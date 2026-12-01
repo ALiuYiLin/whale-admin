@@ -6,7 +6,7 @@ import { CommonEntity } from '~/entities/base.entity'
 import { ResOp, TreeResult } from '~/model/response.model'
 import { API_SECURITY_AUTH } from './common/decorators/swagger.decorator'
 import { ConfigKeyPaths, IAppConfig, ISwaggerConfig } from './config/index'
-import { Pagination } from './helper/paginate/pagination'
+import { Pagination } from './shared/pagination/pagination'
 
 export function setupSwagger(
   app: INestApplication,

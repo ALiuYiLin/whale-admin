@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger'
 
 import { IsDefined } from 'class-validator'
 
-import { IsFile } from '~/modules/tools/upload/file.constraint'
+import { IsFile } from '~/modules/file/upload/file.constraint'
 
 export class FileUploadDto {
   @ApiProperty({ type: 'string', format: 'binary', description: '文件' })

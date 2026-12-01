@@ -9,10 +9,10 @@ import { JwtService } from '@nestjs/jwt'
 import { WebSocketServer } from '@nestjs/websockets'
 import { Namespace } from 'socket.io'
 
-import { EventBusEvents } from '~/constants/event-bus.constant'
+import { EventBusEvents } from '~/common/constants/event-bus.constant'
 
+import { CacheService } from '~/core/cache/cache.service'
 import { TokenService } from '~/modules/auth/services/token.service'
-import { CacheService } from '~/shared/redis/cache.service'
 
 import { BroadcastBaseGateway } from '../base.gateway'
 import { BusinessEvents } from '../business-event.constant'

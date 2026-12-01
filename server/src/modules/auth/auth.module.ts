@@ -5,25 +5,24 @@ import { JwtModule } from '@nestjs/jwt'
 import { PassportModule } from '@nestjs/passport'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { isDev } from '~/config/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
-import { AccessTokenEntity } from '~/entities/access-token.entity'
 
+import { AccessTokenEntity } from '~/entities/access-token.entity'
 import { RefreshTokenEntity } from '~/entities/refresh-token.entity'
-import { isDev } from '~/global/env'
 import { LogModule } from '../system/log/log.module'
 import { MenuModule } from '../system/menu/menu.module'
 
 import { RoleModule } from '../system/role/role.module'
 import { UserModule } from '../user/user.module'
-import { AuthController } from './auth.controller'
-import { AuthService } from './auth.service'
 import { AccountController } from './controllers/account.controller'
+import { AuthController } from './controllers/auth.controller'
 import { CaptchaController } from './controllers/captcha.controller'
 import { EmailController } from './controllers/email.controller'
+import { AuthService } from './services/auth.service'
 import { CaptchaService } from './services/captcha.service'
 import { TokenService } from './services/token.service'
 import { JwtStrategy } from './strategies/jwt.strategy'
-import { LocalStrategy } from './strategies/local.strategy'
 
 const controllers = [
   AuthController,
@@ -32,7 +31,7 @@ const controllers = [
   EmailController,
 ]
 const providers = [AuthService, TokenService, CaptchaService]
-const strategies = [LocalStrategy, JwtStrategy]
+const strategies = [JwtStrategy]
 
 @Module({
   imports: [

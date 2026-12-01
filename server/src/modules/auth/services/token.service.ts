@@ -5,14 +5,14 @@ import Redis from 'ioredis'
 
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 
+import { generateUUID } from '~/common/utils/index'
 import { ISecurityConfig, SecurityConfig } from '~/config/index'
+import { genOnlineUserKey } from '~/core/cache/keys'
 import { AccessTokenEntity } from '~/entities/access-token.entity'
 import { RefreshTokenEntity } from '~/entities/refresh-token.entity'
-import { UserEntity } from '~/entities/user.entity'
-import { genOnlineUserKey } from '~/helper/genRedisKey'
 
-import { RoleService } from '~/modules/system/role/role.service'
-import { generateUUID } from '~/utils/index'
+import { UserEntity } from '~/entities/user.entity'
+import { RoleService } from '~/modules/system/role/services/role.service'
 
 /**
  * 令牌服务

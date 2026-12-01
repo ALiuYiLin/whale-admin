@@ -9,8 +9,8 @@ import {
 
 import { Server } from 'socket.io'
 
+import { CacheService } from '~/core/cache/cache.service'
 import { TokenService } from '~/modules/auth/services/token.service'
-import { CacheService } from '~/shared/redis/cache.service'
 
 import { createAuthGateway } from '../shared/auth.gateway'
 

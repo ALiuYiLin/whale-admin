@@ -9,10 +9,10 @@ import {
 import { FastifyReply, FastifyRequest } from 'fastify'
 import { QueryFailedError } from 'typeorm'
 
+import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { ErrorEnum } from '~/constants/error-code.constant'
 
-import { isDev } from '~/global/env'
+import { isDev } from '~/config/env'
 
 interface myError {
   readonly status: number
@@ -34,7 +34,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const request = ctx.getRequest<FastifyRequest>()
     const response = ctx.getResponse<FastifyReply>()
 
-    const url = request.raw.url!
+    const url = request?.raw?.url ?? (request as any)?.url ?? ''
 
     const status = this.getStatus(exception)
     let message = this.getErrorMessage(exception)

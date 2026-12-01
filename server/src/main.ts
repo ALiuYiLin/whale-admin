@@ -19,9 +19,9 @@ import { AppModule } from './app.module'
 import { fastifyApp } from './common/adapters/fastify.adapter'
 import { RedisIoAdapter } from './common/adapters/socket.adapter'
 import { LoggingInterceptor } from './common/interceptors/logging.interceptor'
-import { isDev, isMainProcess } from './global/env'
+import { isDev, isMainProcess } from './config/env'
+import { LoggerService } from './core/logger/logger.service'
 import { setupSwagger } from './setup-swagger'
-import { LoggerService } from './shared/logger/logger.service'
 
 declare const module: any
 

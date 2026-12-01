@@ -5,7 +5,7 @@ import { Job } from 'bull'
 import { TaskLogService } from '../log/services/task-log.service'
 
 import { SYS_TASK_QUEUE_NAME } from './constant'
-import { TaskService } from './task.service'
+import { TaskService } from './services/task.service'
 
 import { SYS_TASK_JOB_NAME } from './task.util'
 

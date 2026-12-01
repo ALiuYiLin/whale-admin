@@ -7,8 +7,8 @@ import { MenuModule } from '../system/menu/menu.module'
 import { ParamConfigModule } from '../system/param-config/param-config.module'
 
 import { RoleModule } from '../system/role/role.module'
-import { UserController } from './user.controller'
-import { UserService } from './user.service'
+import { UserController } from './controllers/user.controller'
+import { UserService } from './services/user.service'
 
 const providers = [UserService]
 

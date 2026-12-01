@@ -11,16 +11,16 @@ import Redis from 'ioredis'
 import { isEmpty, isNil } from 'lodash'
 import { ExtractJwt } from 'passport-jwt'
 
-import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
+import { ErrorEnum } from '~/common/constants/error-code.constant'
 
+import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { AppConfig, IAppConfig, RouterWhiteList } from '~/config/index'
-import { ErrorEnum } from '~/constants/error-code.constant'
-import { genTokenBlacklistKey } from '~/helper/genRedisKey'
+import { genTokenBlacklistKey } from '~/core/cache/keys'
 
-import { AuthService } from '~/modules/auth/auth.service'
+import { AuthService } from '~/modules/auth/services/auth.service'
 
-import { checkIsDemoMode } from '~/utils/index'
+import { checkIsDemoMode } from '~/shared/permission/permission.util'
 
 import { AuthStrategy, PUBLIC_KEY } from '../auth.constant'
 import { TokenService } from '../services/token.service'

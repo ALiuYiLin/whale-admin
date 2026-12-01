@@ -3,8 +3,8 @@ import { PassportStrategy } from '@nestjs/passport'
 import { ExtractJwt, Strategy } from 'passport-jwt'
 
 import { ISecurityConfig, SecurityConfig } from '~/config/index'
-import { RoleService } from '~/modules/system/role/role.service'
-import { UserService } from '~/modules/user/user.service'
+import { RoleService } from '~/modules/system/role/services/role.service'
+import { UserService } from '~/modules/user/services/user.service'
 
 import { AuthStrategy } from '../auth.constant'
 

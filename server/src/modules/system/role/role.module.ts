@@ -3,11 +3,11 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 
 import { RoleEntity } from '~/entities/role.entity'
 
-import { SseService } from '~/modules/sse/sse.service'
+import { SseService } from '~/modules/sse/services/sse.service'
 
 import { MenuModule } from '../menu/menu.module'
-import { RoleController } from './role.controller'
-import { RoleService } from './role.service'
+import { RoleController } from './controllers/role.controller'
+import { RoleService } from './services/role.service'
 
 const providers = [RoleService, SseService]
 

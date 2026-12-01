@@ -5,9 +5,9 @@ import { Throttle, ThrottlerGuard } from '@nestjs/throttler'
 
 import { Ip } from '~/common/decorators/http.decorator'
 
-import { SendEmailCodeDto } from '~/dto/captcha.dto'
+import { MailerService } from '~/core/mailer/mailer.service'
 
-import { MailerService } from '~/shared/mailer/mailer.service'
+import { SendEmailCodeDto } from '~/dto/captcha.dto'
 
 import { Public } from '../decorators/public.decorator'
 

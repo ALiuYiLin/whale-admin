@@ -6,8 +6,8 @@ import { SseModule } from '~/modules/sse/sse.module'
 
 import { UserModule } from '../../user/user.module'
 
-import { OnlineController } from './online.controller'
-import { OnlineService } from './online.service'
+import { OnlineController } from './controllers/online.controller'
+import { OnlineService } from './services/online.service'
 
 const providers = [OnlineService]
 

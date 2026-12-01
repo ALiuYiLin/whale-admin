@@ -1,9 +1,9 @@
 import { ForbiddenException } from '@nestjs/common'
 
 import { BusinessException } from '~/common/exceptions/biz.exception'
+import { md5 } from '~/common/utils/index'
 import { DEMO_ADMIN_ACCOUNT_MESSAGE } from '~/modules/user/demo-admin.util'
-import { UserService } from '~/modules/user/user.service'
-import { md5 } from '~/utils/index'
+import { UserService } from '~/modules/user/services/user.service'
 
 const MESSAGE = '演示环境不允许修改管理员账号或密码'
 

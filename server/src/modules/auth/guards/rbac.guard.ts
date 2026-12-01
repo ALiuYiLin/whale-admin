@@ -6,9 +6,9 @@ import {
 import { Reflector } from '@nestjs/core'
 import { FastifyRequest } from 'fastify'
 
+import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { ErrorEnum } from '~/constants/error-code.constant'
-import { AuthService } from '~/modules/auth/auth.service'
+import { AuthService } from '~/modules/auth/services/auth.service'
 
 import { ALLOW_ANON_KEY, PERMISSION_KEY, PUBLIC_KEY, Roles } from '../auth.constant'
 

@@ -2,11 +2,11 @@ import { Injectable } from '@nestjs/common'
 import Redis from 'ioredis'
 
 import { isEmpty } from 'lodash'
-import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
+import { ErrorEnum } from '~/common/constants/error-code.constant'
 
+import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
-import { ErrorEnum } from '~/constants/error-code.constant'
-import { genCaptchaImgKey } from '~/helper/genRedisKey'
+import { genCaptchaImgKey } from '~/core/cache/keys'
 import { CaptchaLogService } from '~/modules/system/log/services/captcha-log.service'
 
 @Injectable()

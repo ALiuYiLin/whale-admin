@@ -1,11 +1,11 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger'
 import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
 
+import { IsUnique } from '~/core/database/constraints/unique.constraint'
+
 import { PagerDto } from '~/dto/pager.dto'
 
 import { DictTypeEntity } from '~/entities/dict-type.entity'
-
-import { IsUnique } from '~/shared/database/constraints/unique.constraint'
 
 export class DictTypeDto extends PartialType(DictTypeEntity) {
   @ApiProperty({ description: '字典类型名称' })

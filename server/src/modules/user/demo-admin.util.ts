@@ -1,7 +1,7 @@
 import { ForbiddenException } from '@nestjs/common'
 
-import { ROOT_USER_ID } from '~/constants/system.constant'
-import { envBoolean } from '~/global/env'
+import { ROOT_USER_ID } from '~/common/constants/system.constant'
+import { envBoolean } from '~/config/env'
 
 import { UserStatus } from './constant'
 

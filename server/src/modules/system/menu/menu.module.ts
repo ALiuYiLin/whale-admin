@@ -3,11 +3,11 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 
 import { MenuEntity } from '~/entities/menu.entity'
 
-import { SseService } from '~/modules/sse/sse.service'
+import { SseService } from '~/modules/sse/services/sse.service'
 
 import { RoleModule } from '../role/role.module'
-import { MenuController } from './menu.controller'
-import { MenuService } from './menu.service'
+import { MenuController } from './controllers/menu.controller'
+import { MenuService } from './services/menu.service'
 
 const providers = [MenuService, SseService]
 

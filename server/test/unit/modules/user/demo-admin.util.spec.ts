@@ -1,6 +1,6 @@
 import { ForbiddenException } from '@nestjs/common'
 
-import { ROOT_USER_ID } from '~/constants/system.constant'
+import { ROOT_USER_ID } from '~/common/constants/system.constant'
 
 import { UserStatus } from '~/modules/user/constant'
 import {

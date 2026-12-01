@@ -1,10 +1,10 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsOptional, IsString, MinLength } from 'class-validator'
 
+import { IsUnique } from '~/core/database/constraints/unique.constraint'
 import { PagerDto } from '~/dto/pager.dto'
-import { ParamConfigEntity } from '~/entities/param-config.entity'
 
-import { IsUnique } from '~/shared/database/constraints/unique.constraint'
+import { ParamConfigEntity } from '~/entities/param-config.entity'
 
 export class ParamConfigDto {
   @ApiProperty({ description: '参数名称' })

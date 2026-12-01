@@ -2,8 +2,8 @@ import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
 import { DictTypeEntity } from '~/entities/dict-type.entity'
-import { DictTypeController } from './dict-type.controller'
-import { DictTypeService } from './dict-type.service'
+import { DictTypeController } from './controllers/dict-type.controller'
+import { DictTypeService } from './services/dict-type.service'
 
 const services = [DictTypeService]
 

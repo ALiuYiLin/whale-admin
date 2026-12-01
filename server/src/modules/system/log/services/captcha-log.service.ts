@@ -6,7 +6,7 @@ import { LessThan, Repository } from 'typeorm'
 import { CaptchaLogQueryDto } from '~/dto/log.dto'
 
 import { CaptchaLogEntity } from '~/entities/captcha-log.entity'
-import { paginate } from '~/helper/paginate/index'
+import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class CaptchaLogService {

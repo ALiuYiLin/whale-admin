@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Put, Req, UseGuards } from '@nestjs/common'
+import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common'
 import { ApiExtraModels, ApiOperation, ApiTags } from '@nestjs/swagger'
 import { FastifyRequest } from 'fastify'
 
@@ -12,14 +12,12 @@ import { AccountInfo } from '~/model/user.model'
 
 import { AllowAnon } from '~/modules/auth/decorators/allow-anon.decorator'
 import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
-import { UserService } from '../../user/user.service'
-import { AuthService } from '../auth.service'
-import { JwtAuthGuard } from '../guards/jwt-auth.guard'
+import { UserService } from '../../user/services/user.service'
+import { AuthService } from '../services/auth.service'
 
 @ApiTags('Account - 账户模块')
 @ApiSecurityAuth()
 @ApiExtraModels(AccountInfo)
-@UseGuards(JwtAuthGuard)
 @Controller('account')
 export class AccountController {
   constructor(
