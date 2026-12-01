@@ -67,6 +67,38 @@ export class IamPermissionRepository {
     })
   }
 
+  async findCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
+    if (!roleIds.length)
+      return []
+
+    const query = this.permissionRepository
+      .createQueryBuilder('permission')
+      .innerJoin(
+        IamRolePermissionEntity,
+        'rolePermission',
+        'rolePermission.permission_id = permission.id',
+      )
+      .select('permission.code', 'code')
+      .where('rolePermission.role_id IN (:...roleIds)', { roleIds })
+
+    if (audience)
+      query.andWhere('permission.audience = :audience', { audience })
+
+    const rows = await query.getRawMany<{ code: string }>()
+    return [...new Set(rows.map(row => row.code))]
+  }
+
+  async findIdsByCodes(codes: string[]): Promise<number[]> {
+    if (!codes.length)
+      return []
+
+    const rows = await this.permissionRepository.find({
+      where: { code: In(codes) },
+      select: ['id'],
+    })
+    return rows.map(row => row.id)
+  }
+
   async findIdsByRoleId(roleId: number, source?: string): Promise<number[]> {
     const query = this.permissionRepository
       .createQueryBuilder('permission')
@@ -91,39 +123,6 @@ export class IamPermissionRepository {
 
     const rows = await this.permissionRepository.find({
       where: { id: In(ids) },
-      select: ['id'],
-    })
-    return rows.map(row => row.id)
-  }
-
-  async findCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
-    if (!roleIds.length)
-      return []
-
-    const query = this.permissionRepository
-      .createQueryBuilder('permission')
-      .innerJoin(
-        IamRolePermissionEntity,
-        'rolePermission',
-        'rolePermission.permission_id = permission.id',
-      )
-      .select('permission.code', 'code')
-      .where('rolePermission.role_id IN (:...roleIds)', { roleIds })
-
-    if (audience)
-      query.andWhere('permission.audience = :audience', { audience })
-
-    const rows = await query.getRawMany<{ code: string }>()
-
-    return [...new Set(rows.map(row => row.code))]
-  }
-
-  async findIdsByCodes(codes: string[]): Promise<number[]> {
-    if (!codes.length)
-      return []
-
-    const rows = await this.permissionRepository.find({
-      where: { code: In(codes) },
       select: ['id'],
     })
     return rows.map(row => row.id)

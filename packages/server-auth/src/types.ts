@@ -40,6 +40,9 @@ export const AUTH_GUARD_RUNTIME = Symbol('WHALE_AUTH_GUARD_RUNTIME')
 export interface AuthErrorFactory {
   invalidLogin: () => Error
   loggedInElsewhere: () => Error
+  userNotFound: () => Error
+  invalidUsernamePassword: () => Error
+  invalidVerificationCode: () => Error
 }
 
 export const AUTH_ERROR_FACTORY = Symbol('WHALE_AUTH_ERROR_FACTORY')

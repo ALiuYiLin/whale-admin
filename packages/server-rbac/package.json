@@ -10,7 +10,8 @@
   "dependencies": {
     "@nestjs/common": "^11.0.13",
     "@nestjs/core": "^11.0.13",
-    "@whale-admin/server-auth": "workspace:*"
+    "@whale-admin/server-auth": "workspace:*",
+    "@whale-admin/server-contracts": "workspace:*"
   },
   "devDependencies": {
     "typescript": "~5.8.3"

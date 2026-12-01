@@ -7,6 +7,8 @@ import {
   AUTH_GUARD_RUNTIME,
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
+  AuthService,
+  TokenService,
 } from '@whale-admin/server-auth'
 import { RBAC_CHECKER, RBAC_ERROR_FACTORY } from '@whale-admin/server-rbac'
 
@@ -19,8 +21,6 @@ import {
   RouterWhiteList,
 } from '~/config/index'
 import { genTokenBlacklistKey } from '~/core/cache/keys'
-import { AuthService } from '~/modules/auth/services/auth.service'
-import { TokenService } from '~/modules/auth/services/token.service'
 import { RoleService } from '~/modules/system/role/services/role.service'
 import { UserService } from '~/modules/user/services/user.service'
 import { checkIsDemoMode } from '~/shared/permission/permission.util'
@@ -79,6 +79,9 @@ export const authRuntimeProviders: Provider[] = [
     useValue: {
       invalidLogin: () => new BusinessException(ErrorEnum.INVALID_LOGIN),
       loggedInElsewhere: () => new BusinessException(ErrorEnum.ACCOUNT_LOGGED_IN_ELSEWHERE),
+      userNotFound: () => new BusinessException(ErrorEnum.USER_NOT_FOUND),
+      invalidUsernamePassword: () => new BusinessException(ErrorEnum.INVALID_USERNAME_PASSWORD),
+      invalidVerificationCode: () => new BusinessException(ErrorEnum.INVALID_VERIFICATION_CODE),
     },
   },
   {

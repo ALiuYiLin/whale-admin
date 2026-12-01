@@ -4,9 +4,9 @@ import type { PagerDto } from '~/common/dto/pager.dto'
 import type { RoleEntity } from '~/modules/system/role/entities/role.entity'
 import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
+import { PermissionService } from '@whale-admin/server-rbac'
 
-import { PermissionService } from '~/modules/system/permission/services/permission.service'
+import { ROOT_ROLE_ID } from '~/common/constants/system.constant'
 import { RoleRepository } from '~/modules/system/role/repositories/role.repository'
 
 @Injectable()

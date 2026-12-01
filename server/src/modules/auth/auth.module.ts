@@ -10,13 +10,17 @@ import {
   AUTH_GUARD_RUNTIME,
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
+  AuthService,
+  CaptchaService,
   JwtStrategy,
+  TokenService,
 } from '@whale-admin/server-auth'
 import { RBAC_CHECKER, RBAC_ERROR_FACTORY } from '@whale-admin/server-rbac'
 
 import { isDev } from '~/config/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 
+import { authPortProviders } from '~/modules/auth/auth-port.providers'
 import { authRuntimeProviders } from '~/modules/auth/auth-runtime.providers'
 import { AccountController } from '~/modules/auth/controllers/account.controller'
 import { AuthController } from '~/modules/auth/controllers/auth.controller'
@@ -27,9 +31,6 @@ import { AccessTokenEntity } from '~/modules/auth/entities/access-token.entity'
 import { RefreshTokenEntity } from '~/modules/auth/entities/refresh-token.entity'
 import { AccessTokenRepository } from '~/modules/auth/repositories/access-token.repository'
 import { RefreshTokenRepository } from '~/modules/auth/repositories/refresh-token.repository'
-import { AuthService } from '~/modules/auth/services/auth.service'
-import { CaptchaService } from '~/modules/auth/services/captcha.service'
-import { TokenService } from '~/modules/auth/services/token.service'
 import { LogModule } from '~/modules/system/log/log.module'
 import { MenuModule } from '~/modules/system/menu/menu.module'
 import { RoleModule } from '~/modules/system/role/role.module'
@@ -42,7 +43,7 @@ const controllers = [
   EmailController,
 ]
 const repositories = [AccessTokenRepository, RefreshTokenRepository]
-const providers = [...repositories, AuthService, TokenService, CaptchaService, JwtStrategy, ...authRuntimeProviders]
+const providers = [...repositories, AuthService, TokenService, CaptchaService, JwtStrategy, ...authRuntimeProviders, ...authPortProviders]
 
 @Module({
   imports: [

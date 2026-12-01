@@ -1,20 +1,20 @@
 import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '../dto/menu.dto'
 import { Injectable } from '@nestjs/common'
+import { PermissionService } from '@whale-admin/server-rbac'
+
 import Redis from 'ioredis'
 
 import { isEmpty } from 'lodash'
-
 import { RedisKeys } from '~/common/constants/cache.constant'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
 import { BusinessException } from '~/common/exceptions/biz.exception'
 import { deleteEmptyChildren } from '~/common/utils/index'
+
 import { genAuthPermKey, genAuthTokenKey } from '~/core/cache/keys'
-
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
-import { MenuRepository } from '~/modules/system/menu/repositories/menu.repository'
 
-import { PermissionService } from '~/modules/system/permission/services/permission.service'
+import { MenuRepository } from '~/modules/system/menu/repositories/menu.repository'
 import { RoleService } from '~/modules/system/role/services/role.service'
 import { generatorMenu, generatorRouters } from '~/shared/permission/permission.util'
 

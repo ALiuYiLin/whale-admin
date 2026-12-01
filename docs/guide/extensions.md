@@ -8,8 +8,8 @@
 packages/
 ├── server-contracts/       # 扩展协议、权限定义、Principal
 ├── server-core/            # WhaleApplication / createWhaleApp
-├── server-auth/            # 认证契约、装饰器、JwtStrategy/JwtAuthGuard
-├── server-rbac/            # RequirePermissions、RbacGuard、RbacChecker
+├── server-auth/            # 认证契约、AuthService/TokenService/CaptchaService、JwtStrategy/Guard
+├── server-rbac/            # RequirePermissions、RbacGuard、PermissionService、IAM 同步
 ├── server-db-core/         # BaseRepository、迁移定义
 ├── server-db-mysql/        # MySQL DatabaseModule 骨架
 ├── server-db-postgres/     # PostgreSQL DatabaseModule 骨架
@@ -186,16 +186,16 @@ AUTH_AUDIENCE = admin
 
 已完成：
 
-- `server-auth`：装饰器 + JwtStrategy + JwtAuthGuard；
-- `server-rbac`：RequirePermissions + RbacGuard；
-- JWT audience 校验与权限 audience 过滤；
-- `iam_permission` / `iam_role_permission` 与启动同步；
-- 扩展权限参与 RbacGuard 判断。
+- `server-auth`：装饰器、JwtStrategy、JwtAuthGuard、AuthService、TokenService、CaptchaService；
+- `server-rbac`：RequirePermissions、RbacGuard、PermissionService、IAM 实体与启动同步；
+- auth 服务通过 `AuthUserPort` / `AuthRolePort` / `AuthMenuPort` / `AuthLoginLogPort` / `AuthCachePort` / `AuthTokenStorePort` 与 server 领域解耦；
+- rbac 服务通过 `RbacMenuPort` / `RbacRolePort` 与 server 菜单、角色解耦；
+- JWT audience 校验与权限 audience 过滤。
 
 仍未完成：
 
-- `AuthService`、`TokenService`、`CaptchaService` 与登录控制器仍在 `server/`，依赖用户/菜单/日志领域服务；
-- `PermissionService`、IAM 实体与同步服务仍在 `server/`；
+- auth 的 Controller、DTO、登录 model，以及 token entity/repository 仍在 `server/`（通过 `AuthTokenStorePort` 适配）；
+- `PermissionController` 与 `AuthModule`/`PermissionModule` 的 DI 组装仍在 `server/`；
 - 尚未创建独立的 `apps/client-api`，客户端 audience 目前是配置与 token 层准备；
 - 菜单权限仍通过 `menuIds` 选择，扩展权限通过独立的 `extraPermissionIds` 授予；
 - `server-db-mysql` / `server-db-postgres` 只有连接模块骨架，现有 server 仍使用原有 TypeORM 连接；

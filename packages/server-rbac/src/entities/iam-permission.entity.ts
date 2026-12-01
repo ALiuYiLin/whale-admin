@@ -1,9 +1,10 @@
-import { Column, Entity } from 'typeorm'
-
-import { CommonEntity } from '~/core/database/entities/base.entity'
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
 @Entity('iam_permission')
-export class IamPermissionEntity extends CommonEntity {
+export class IamPermissionEntity {
+  @PrimaryGeneratedColumn()
+  id: number
+
   @Column({ unique: true, length: 128 })
   code: string
 
@@ -18,4 +19,10 @@ export class IamPermissionEntity extends CommonEntity {
 
   @Column({ length: 32, default: 'system' })
   source: string
+
+  @CreateDateColumn({ name: 'created_at' })
+  createdAt: Date
+
+  @UpdateDateColumn({ name: 'updated_at' })
+  updatedAt: Date
 }

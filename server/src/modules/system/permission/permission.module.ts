@@ -1,15 +1,19 @@
 import { Global, Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import {
+  IamPermissionEntity,
+  IamPermissionRepository,
+  IamRolePermissionEntity,
+  PermissionService,
+  PermissionSyncService,
+} from '@whale-admin/server-rbac'
+
 import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
 import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
 import { PermissionController } from './controllers/permission.controller'
-import { IamPermissionEntity } from './entities/iam-permission.entity'
-import { IamRolePermissionEntity } from './entities/iam-role-permission.entity'
-import { IamPermissionRepository } from './repositories/iam-permission.repository'
-import { PermissionSyncService } from './services/permission-sync.service'
-import { PermissionService } from './services/permission.service'
+import { permissionPortProviders } from './permission-port.providers'
 
 @Global()
 @Module({
@@ -26,6 +30,7 @@ import { PermissionService } from './services/permission.service'
     IamPermissionRepository,
     PermissionService,
     PermissionSyncService,
+    ...permissionPortProviders,
   ],
   exports: [PermissionService],
 })

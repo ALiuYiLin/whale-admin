@@ -1,14 +1,13 @@
 import { Body, Controller, Headers, Post } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { AuthService, CaptchaService } from '@whale-admin/server-auth'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
+
 import { Ip } from '~/common/decorators/http.decorator'
 
 import { Public } from '~/modules/auth/decorators/public.decorator'
-
 import { LoginToken } from '~/modules/auth/models/auth.model'
-import { AuthService } from '~/modules/auth/services/auth.service'
-import { CaptchaService } from '~/modules/auth/services/captcha.service'
 import { UserService } from '~/modules/user/services/user.service'
 import { LoginDto, RegisterDto } from '../dto/auth.dto'
 

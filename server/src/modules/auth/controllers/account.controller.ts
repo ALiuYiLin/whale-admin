@@ -1,14 +1,14 @@
 import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common'
 import { ApiExtraModels, ApiOperation, ApiTags } from '@nestjs/swagger'
+import { AuthService } from '@whale-admin/server-auth'
+
 import { FastifyRequest } from 'fastify'
 
 import { ApiResult } from '~/common/decorators/api-result.decorator'
-
 import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
 import { AllowAnon } from '~/modules/auth/decorators/allow-anon.decorator'
-import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 
-import { AuthService } from '~/modules/auth/services/auth.service'
+import { AuthUser } from '~/modules/auth/decorators/auth-user.decorator'
 
 import { PasswordUpdateDto } from '~/modules/user/dto/password.dto'
 import { AccountInfo } from '~/modules/user/models/user.model'

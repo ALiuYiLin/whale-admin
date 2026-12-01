@@ -1,8 +1,6 @@
-import type { OnApplicationBootstrap } from '@nestjs/common'
-import type { WhaleExtension } from '@whale-admin/server-core'
+import { Inject, Injectable, Logger, Optional, type OnApplicationBootstrap } from '@nestjs/common'
 
-import { Inject, Injectable, Logger, Optional } from '@nestjs/common'
-import { WHALE_EXTENSIONS } from '@whale-admin/server-core'
+import { WHALE_EXTENSIONS, type WhaleExtension } from '@whale-admin/server-contracts'
 
 import { PermissionService } from './permission.service'
 

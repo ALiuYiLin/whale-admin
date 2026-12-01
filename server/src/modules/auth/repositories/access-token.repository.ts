@@ -23,6 +23,10 @@ export class AccessTokenRepository extends BaseRepository<AccessTokenEntity> {
     return this.repository.save(token)
   }
 
+  findByTokenId(id: string): Promise<AccessTokenEntity | null> {
+    return this.repository.findOneBy({ id })
+  }
+
   findByValue(value: string): Promise<AccessTokenEntity | null> {
     return this.repository.findOne({ where: { value } })
   }

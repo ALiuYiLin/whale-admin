@@ -1,3 +1,10 @@
 export { PERMISSION_KEY, Perm as RequirePermissions } from '@whale-admin/server-auth'
 export * from './types'
 export * from './rbac.guard'
+
+export * from './entities/iam-permission.entity'
+export * from './entities/iam-role-permission.entity'
+export * from './repositories/iam-permission.repository'
+export * from './permission.service'
+export * from './permission-sync.service'
+export * from './rbac.ports'

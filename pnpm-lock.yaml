@@ -227,6 +227,9 @@ importers:
       '@whale-admin/server-auth':
         specifier: workspace:*
         version: link:../server-auth
+      '@whale-admin/server-contracts':
+        specifier: workspace:*
+        version: link:../server-contracts
     devDependencies:
       typescript:
         specifier: ~5.8.3
