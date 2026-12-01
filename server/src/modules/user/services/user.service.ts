@@ -15,7 +15,6 @@ import { BusinessException } from '~/common/exceptions/biz.exception'
 import { md5, randomValue } from '~/common/utils/index'
 
 import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genOnlineUserKey } from '~/core/cache/keys'
-import { QQService } from '~/core/helper/qq.service'
 
 import { ParamConfigService } from '~/modules/system/param-config/services/param-config.service'
 import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from '~/modules/user/demo-admin.util'
@@ -31,7 +30,6 @@ export class UserService {
     private readonly userRepository: UserRepository,
     private readonly accessTokenRepository: AccessTokenRepository,
     private readonly paramConfigService: ParamConfigService,
-    private readonly qqService: QQService,
   ) {}
 
   async findUserById(id: number): Promise<UserEntity | undefined> {
@@ -64,9 +62,6 @@ export class UserService {
       ...(info.qq ? { qq: info.qq } : null),
       ...(info.remark ? { remark: info.remark } : null),
     }
-
-    if (!info.avatar && info.qq && info.qq !== user.qq)
-      data.avatar = await this.qqService.getAvater(info.qq)
 
     await this.userRepository.update(uid, data)
   }

@@ -31,7 +31,6 @@ function createService() {
     userRepository as any,
     accessTokenRepository as any,
     {} as any,
-    {} as any,
   )
 
   return { service, userRepository, accessTokenRepository, redis }
