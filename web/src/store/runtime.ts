@@ -3,7 +3,7 @@ import { ref } from 'vue';
 /** Access token shared by the user store and the HTTP client without importing either side. */
 export const accessToken = ref<string>();
 
-/** Logged-in user id. The SSE client reads it without importing the user store. */
+/** Logged-in user id. */
 export const currentUserId = ref<string | number>();
 
 type PermsRefresher = () => void;
@@ -17,7 +17,7 @@ export function requestPermsRefresh() {
   permsRefresher?.();
 }
 
-/** Backend reachability. The SSE store watches this; the HTTP client only writes it. */
+/** Backend reachability, written by the HTTP client. */
 export const serverConnected = ref(true);
 
 type UnauthorizedHandler = () => void;

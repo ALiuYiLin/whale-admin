@@ -278,11 +278,6 @@ declare namespace API {
     available: number;
   };
 
-  type FileUploadDto = {
-    /** 文件 */
-    file: Record<string, any>;
-  };
-
   type ImageCaptcha = {
     /** base64格式的svg图片 */
     img: string;
@@ -353,20 +348,6 @@ declare namespace API {
     ip?: string;
     /** 登录地点 */
     address?: string;
-    /** 登录时间 */
-    time?: string[];
-    _t?: number;
-  };
-
-  type LogTaskListParams = {
-    page?: number;
-    pageSize?: number;
-    field?: string;
-    order?: 'ASC' | 'DESC';
-    /** 用户名 */
-    username: string;
-    /** 登录IP */
-    ip?: string;
     /** 登录时间 */
     time?: string[];
     _t?: number;
@@ -527,31 +508,6 @@ declare namespace API {
 
   type MenuUpdateParams = {
     id: number;
-  };
-
-  type OnlineUserInfo = {
-    /** 登录ip */
-    ip: string;
-    /** 登录地址 */
-    address: string;
-    /** 系统 */
-    os: string;
-    /** 浏览器 */
-    browser: string;
-    /** 登录用户名 */
-    username: string;
-    /** 登录时间 */
-    time: string;
-    /** tokenId */
-    tokenId: string;
-    /** 部门名称 */
-    deptName: string;
-    /** 用户ID */
-    uid: number;
-    /** 是否为当前登录用户 */
-    isCurrent: boolean;
-    /** 不允许踢当前用户或超级管理员下线 */
-    disable: boolean;
   };
 
   type Pagination = {};
@@ -757,202 +713,7 @@ declare namespace API {
     memory: Memory;
   };
 
-  type SseSseParams = {
-    uid: number;
-  };
-
-  type StorageDeleteDto = {
-    /** 需要删除的文件ID列表 */
-    ids: number[];
-  };
-
-  type StorageInfo = {
-    /** 文件ID */
-    id: number;
-    /** 文件名 */
-    name: string;
-    /** 文件扩展名 */
-    extName: string;
-    /** 文件路径 */
-    path: string;
-    /** 文件类型 */
-    type: string;
-    /** 大小 */
-    size: string;
-    /** 上传时间 */
-    createdAt: string;
-    /** 上传者 */
-    username: string;
-  };
-
-  type StorageListParams = {
-    page?: number;
-    pageSize?: number;
-    field?: string;
-    order?: 'ASC' | 'DESC';
-    /** 文件名 */
-    name: string;
-    /** 文件后缀 */
-    extName: string;
-    /** 文件类型 */
-    type: string;
-    /** 大小 */
-    size: string;
-    /** 上传时间 */
-    time: string[];
-    /** 上传者 */
-    username: string;
-    _t?: number;
-  };
-
   type String = {};
-
-  type TaskDeleteParams = {
-    id: number;
-  };
-
-  type TaskDto = {
-    /** 任务名称 */
-    name: string;
-    /** 调用的服务 */
-    service: string;
-    /** 任务类别：cron | interval */
-    type: 0 | 1;
-    /** 任务状态 */
-    status: 0 | 1;
-    /** 开始时间 */
-    startTime?: string;
-    /** 结束时间 */
-    endTime?: string;
-    /** 限制执行次数，负数则无限制 */
-    limit?: number;
-    /** cron表达式 */
-    cron: string;
-    /** 执行间隔，毫秒单位 */
-    every?: number;
-    /** 执行参数 */
-    data?: string;
-    /** 任务备注 */
-    remark?: string;
-  };
-
-  type TaskEntity = {
-    /** 任务名 */
-    name: string;
-    /** 任务标识 */
-    service: string;
-    /** 任务类型 0cron 1间隔 */
-    type: number;
-    /** 任务状态 0禁用 1启用 */
-    status: number;
-    /** 开始时间 */
-    startTime: string;
-    /** 结束时间 */
-    endTime: string;
-    /** 间隔时间 */
-    limit: number;
-    /** cron表达式 */
-    cron: string;
-    /** 执行次数 */
-    every: number;
-    /** 任务参数 */
-    data: string;
-    /** 任务配置 */
-    jobOpts: string;
-    /** 任务描述 */
-    remark: string;
-    id: number;
-    createdAt: string;
-    updatedAt: string;
-  };
-
-  type TaskInfoParams = {
-    id: number;
-  };
-
-  type TaskListParams = {
-    page?: number;
-    pageSize?: number;
-    field?: string;
-    order?: 'ASC' | 'DESC';
-    /** 任务名称 */
-    name?: string;
-    /** 调用的服务 */
-    service?: string;
-    /** 任务类别：cron | interval */
-    type?: 0 | 1;
-    /** 任务状态 */
-    status?: 0 | 1;
-    /** 开始时间 */
-    startTime?: string;
-    /** 结束时间 */
-    endTime?: string;
-    /** 限制执行次数，负数则无限制 */
-    limit?: number;
-    /** cron表达式 */
-    cron?: string;
-    /** 执行间隔，毫秒单位 */
-    every?: number;
-    /** 执行参数 */
-    data?: string;
-    /** 任务备注 */
-    remark?: string;
-    _t?: number;
-  };
-
-  type TaskLogEntity = {
-    /** 任务状态：0失败，1成功 */
-    status: number;
-    /** 任务日志信息 */
-    detail: string;
-    /** 任务耗时 */
-    consumeTime: number;
-    task: TaskEntity;
-    id: number;
-    createdAt: string;
-    updatedAt: string;
-  };
-
-  type TaskOnceParams = {
-    id: number;
-  };
-
-  type TaskStartParams = {
-    id: number;
-  };
-
-  type TaskStopParams = {
-    id: number;
-  };
-
-  type TaskUpdateDto = {
-    /** 任务名称 */
-    name?: string;
-    /** 调用的服务 */
-    service?: string;
-    /** 任务类别：cron | interval */
-    type?: 0 | 1;
-    /** 任务状态 */
-    status?: 0 | 1;
-    /** 开始时间 */
-    startTime?: string;
-    /** 结束时间 */
-    endTime?: string;
-    /** 限制执行次数，负数则无限制 */
-    limit?: number;
-    /** cron表达式 */
-    cron?: string;
-    /** 执行间隔，毫秒单位 */
-    every?: number;
-    /** 执行参数 */
-    data?: string;
-    /** 任务备注 */
-    remark?: string;
-  };
-
-  type TaskUpdateParams = {
-    id: number;
-  };
 
   type TodoDeleteParams = {
     id: number;

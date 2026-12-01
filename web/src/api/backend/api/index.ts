@@ -14,12 +14,6 @@ import * as systemLog from './systemLog';
 import * as systemDept from './systemDept';
 import * as systemDictType from './systemDictType';
 import * as systemDictItem from './systemDictItem';
-import * as systemTask from './systemTask';
-import * as systemOnline from './systemOnline';
-import * as systemSse from './systemSse';
-import * as systemServe from './systemServe';
-import * as toolsStorage from './toolsStorage';
-import * as toolsUpload from './toolsUpload';
 import * as health from './health';
 import * as businessTodo from './businessTodo';
 export default {
@@ -35,12 +29,6 @@ export default {
   systemDept,
   systemDictType,
   systemDictItem,
-  systemTask,
-  systemOnline,
-  systemSse,
-  systemServe,
-  toolsStorage,
-  toolsUpload,
   health,
   businessTodo,
 };

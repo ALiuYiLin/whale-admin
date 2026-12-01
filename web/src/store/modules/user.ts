@@ -67,8 +67,6 @@ export const useUserStore = defineStore(
         userInfo.value = userInfoData;
         currentUserId.value = userInfo.value.id;
         await fetchPermsAndMenus();
-        const { useSSEStore } = await import('./sse');
-        useSSEStore().initServerMsgListener();
       } catch (error) {
         return Promise.reject(error);
         // return logout();
@@ -86,8 +84,6 @@ export const useUserStore = defineStore(
     /** 登出 */
     const logout = async () => {
       await Api.account.accountLogout();
-      const { useSSEStore } = await import('./sse');
-      useSSEStore().closeEventSource();
       clearLoginStatus();
     };
 

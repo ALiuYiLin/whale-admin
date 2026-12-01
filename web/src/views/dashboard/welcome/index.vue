@@ -11,9 +11,6 @@
       <Descriptions.Item label="网络状态">
         <Badge :status="online ? 'processing' : 'default'" :text="online ? '在线' : '离线'" />
       </Descriptions.Item>
-      <!-- <Descriptions.Item label="WebSocket连接情况">
-        <Badge :status="statusTextColor" :text="statusText" />
-      </Descriptions.Item> -->
     </Descriptions>
   </div>
 </template>
