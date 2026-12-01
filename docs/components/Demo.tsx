@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 const modules = import.meta.glob('../examples/**/*.tsx', { eager: true }) as Record<string, { default: ComponentType }>
 
@@ -11,13 +11,12 @@ const demos = Object.fromEntries(
 
 export function Demo({
   path,
-  source,
   description,
+  children,
 }: {
   path: string
-  source?: string
-  rawSource?: string
   description?: string
+  children?: ReactNode
 }) {
   const Component = demos[path]
 
@@ -31,11 +30,11 @@ export function Demo({
         {Component ? <Component /> : <p>未找到示例组件：{path}</p>}
       </div>
 
-      {source
+      {children
         ? (
             <details className="demo-box__source">
               <summary>查看源码</summary>
-              <div dangerouslySetInnerHTML={{ __html: decodeURIComponent(source) }} />
+              {children}
             </details>
           )
         : null}
