@@ -28,7 +28,7 @@ packages/server-dict/src/
 
 :::mermaid
 flowchart LR
-  Ext["createDictExtension"] --> Dict["DictModule"]
+  Ext["DictExtension"] --> Dict["DictModule"]
   Dict --> Type["DictTypeModule"]
   Dict --> Item["DictItemModule"]
 
@@ -65,16 +65,14 @@ GET /api/dict/items?typeId=1&page=1&pageSize=10
 ## 4. 扩展注册
 
 ```ts
-export function createDictExtension() {
-  return defineExtension({
-    name: 'dict',
-    module: DictModule,
-  })
-}
+export const DictExtension = defineExtension({
+  name: 'dict',
+  module: DictModule,
+})
 ```
 
 ```ts
-whale.use(createDictExtension())
+whale.use(DictExtension)
 ```
 
 ## 5. 数据库设计

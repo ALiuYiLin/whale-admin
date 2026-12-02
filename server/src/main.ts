@@ -9,19 +9,19 @@ import { ConfigService } from '@nestjs/config'
 
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 
-import { isDev } from '@whale-admin/server-common/env'
+import { createAuthExtension, RbacExtension } from '@whale-admin/server-access'
 
+import { isDev } from '@whale-admin/server-common/env'
 import { createWhaleApp } from '@whale-admin/server-core'
-import { createDictExtension } from '@whale-admin/server-dict'
-import { createLogExtension } from '@whale-admin/server-log'
+import { DictExtension } from '@whale-admin/server-dict'
+import { LogExtension } from '@whale-admin/server-log'
 import { TodoExtension } from '@whale-admin/server-todo'
 import { useContainer } from 'class-validator'
 import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
 import { LoggerService } from '~/core/logger/logger.service'
-import { createAuthExtension } from '~/modules/access/auth/auth.module'
-import { createRbacExtension } from '~/modules/access/permission/permission.extension'
+import { authExtensionOptions } from '~/modules/access/auth/auth.extension-options'
 import { setupSwagger } from '~/setup-swagger'
 
 declare const module: any
@@ -36,10 +36,10 @@ async function bootstrap() {
     },
   })
 
-  whale.use(createRbacExtension())
-  whale.use(createLogExtension())
-  whale.use(createDictExtension())
-  whale.use(createAuthExtension())
+  whale.use(RbacExtension)
+  whale.use(LogExtension)
+  whale.use(DictExtension)
+  whale.use(createAuthExtension(authExtensionOptions))
   whale.use(TodoExtension)
 
   const app = await whale.create<NestFastifyApplication>()

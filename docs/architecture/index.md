@@ -136,10 +136,10 @@ const whale = createWhaleApp({
   adapter: fastifyApp,
 })
 
-whale.use(createRbacExtension())
-whale.use(createLogExtension())
-whale.use(createDictExtension())
-whale.use(createAuthExtension())
+whale.use(RbacExtension)
+whale.use(LogExtension)
+whale.use(DictExtension)
+whale.use(createAuthExtension(authExtensionOptions))
 whale.use(TodoExtension)
 
 const app = await whale.create<NestFastifyApplication>()

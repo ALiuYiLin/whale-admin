@@ -40,8 +40,8 @@ server/
 │   ├── core/           # 基础设施：database/cache/logger/http-client
 │   ├── modules/
 │   │   ├── access/
-│   │   │   ├── auth/       # createAuthExtension、JWT/Guard 运行时
-│   │   │   └── permission/ # createRbacExtension、RbacHttpModule、权限端口
+│   │   │   ├── auth/       # authExtensionOptions、JWT/Guard 运行时
+│   │   │   └── permission/ # RbacHttpModule、权限端口
 │   │   └── health/
 │   └── main.ts         # 组合根：whale.use(...)
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
@@ -125,10 +125,10 @@ entities / models / dto / controllers / services / repositories / x.module.ts
 `main.ts` 只负责组合：
 
 ```ts
-whale.use(createRbacExtension())
-whale.use(createLogExtension())
-whale.use(createDictExtension())
-whale.use(createAuthExtension())
+whale.use(RbacExtension)
+whale.use(LogExtension)
+whale.use(DictExtension)
+whale.use(createAuthExtension(authExtensionOptions))
 whale.use(TodoExtension)
 ```
 

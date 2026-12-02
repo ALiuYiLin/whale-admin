@@ -33,7 +33,7 @@ packages/server-log/src/
 
 :::mermaid
 flowchart LR
-  Ext["createLogExtension"] --> Log["LogModule"]
+  Ext["LogExtension"] --> Log["LogModule"]
   Log --> C["LogController"]
   Log --> LS["LoginLogService"]
   Log --> CS["CaptchaLogService"]
@@ -52,16 +52,14 @@ flowchart LR
 ## 4. 扩展注册
 
 ```ts
-export function createLogExtension() {
-  return defineExtension({
-    name: 'log',
-    module: LogModule,
-  })
-}
+export const LogExtension = defineExtension({
+  name: 'log',
+  module: LogModule,
+})
 ```
 
 ```ts
-whale.use(createLogExtension())
+whale.use(LogExtension)
 ```
 
 AuthExtension 内部也 import `LogModule`，用于注入登录日志和验证码日志服务；Nest 会复用同一个静态模块。

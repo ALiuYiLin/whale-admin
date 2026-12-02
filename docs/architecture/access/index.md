@@ -66,10 +66,10 @@ server/src/modules/access/permission/
 `main.ts`：
 
 ```ts
-whale.use(createRbacExtension())
-whale.use(createLogExtension())
-whale.use(createDictExtension())
-whale.use(createAuthExtension())
+whale.use(RbacExtension)
+whale.use(LogExtension)
+whale.use(DictExtension)
+whale.use(createAuthExtension(authExtensionOptions))
 whale.use(TodoExtension)
 ```
 
@@ -84,7 +84,7 @@ providers: [
 ]
 ```
 
-`createRbacExtension()` 注册全局 `PermissionModule`：
+`RbacExtension` 注册全局 `PermissionModule`：
 
 ```ts
 module: PermissionModule.forRoot()

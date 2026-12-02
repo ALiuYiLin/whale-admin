@@ -23,8 +23,8 @@ packages/
 
 ```text
 server/src/modules/access/
-├── auth/                   # createAuthExtension、JWT/Guard 运行时
-└── permission/             # createRbacExtension、RbacHttpModule、权限端口
+├── auth/                   # authExtensionOptions、JWT/Guard 运行时
+└── permission/             # RbacHttpModule、权限端口
 ```
 
 ## 2. 组装应用
@@ -32,12 +32,12 @@ server/src/modules/access/
 ```ts
 // server/src/main.ts
 import { createWhaleApp } from '@whale-admin/server-core'
-import { createDictExtension } from '@whale-admin/server-dict'
-import { createLogExtension } from '@whale-admin/server-log'
+import { createAuthExtension, RbacExtension } from '@whale-admin/server-access'
+import { DictExtension } from '@whale-admin/server-dict'
+import { LogExtension } from '@whale-admin/server-log'
 import { TodoExtension } from '@whale-admin/server-todo'
 
-import { createAuthExtension } from '~/modules/access/auth/auth.module'
-import { createRbacExtension } from '~/modules/access/permission/permission.extension'
+import { authExtensionOptions } from '~/modules/access/auth/auth.extension-options'
 
 const whale = createWhaleApp({
   baseModule: AppModule,
@@ -45,10 +45,10 @@ const whale = createWhaleApp({
   nestOptions: { bufferLogs: true, snapshot: true },
 })
 
-whale.use(createRbacExtension())
-whale.use(createLogExtension())
-whale.use(createDictExtension())
-whale.use(createAuthExtension())
+whale.use(RbacExtension)
+whale.use(LogExtension)
+whale.use(DictExtension)
+whale.use(createAuthExtension(authExtensionOptions))
 whale.use(TodoExtension)
 
 const app = await whale.create<NestFastifyApplication>()
