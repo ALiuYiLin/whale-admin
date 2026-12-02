@@ -172,8 +172,7 @@ providers: [
 
 ```text
 AUTH_STRATEGY_OPTIONS    JWT secret + audience
-AUTH_PRINCIPAL_READER    用户/角色查询
-AUTH_GUARD_RUNTIME       黑名单、密码版本、单端登录、白名单
+AUTH_GUARD_RUNTIME       Principal 缓存、黑名单、单端登录、白名单
 AUTH_ERROR_FACTORY       登录错误
 RBAC_CHECKER             角色/权限查询
 RBAC_ERROR_FACTORY       无权限错误

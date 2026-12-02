@@ -11,11 +11,6 @@ export interface AuthStrategyOptions {
 
 export const AUTH_STRATEGY_OPTIONS = Symbol('WHALE_AUTH_STRATEGY_OPTIONS')
 
-export interface AuthPrincipalReader {
-  findActiveUser(uid: number): Promise<{ id: number } | null>
-  getRoles(uid: number, audience: AuthAudience): Promise<string[]>
-}
-
 export interface AuthPrincipal {
   uid: number
   roles: string[]
@@ -25,18 +20,10 @@ export interface AuthPrincipal {
   policyVersion: number
 }
 
-export const AUTH_PRINCIPAL_READER = Symbol('WHALE_AUTH_PRINCIPAL_READER')
-
 export interface AuthGuardRuntime {
-  audience: AuthAudience
   whiteList: string[]
-  multiDeviceLogin: boolean
   checkDemoMode?: (method: string, url: string) => void
-  isTokenBlacklisted(token: string | null): Promise<boolean>
   checkAccessToken(token: string): Promise<boolean>
-  hasIssuedAccessToken(token: string): Promise<boolean>
-  getPasswordVersion(uid: number): Promise<string>
-  getTokenByUid(uid: number): Promise<string>
   getAuthState(uid: number, token: string | null): Promise<{
     principal: AuthPrincipal
     revoked: boolean
@@ -47,7 +34,6 @@ export const AUTH_GUARD_RUNTIME = Symbol('WHALE_AUTH_GUARD_RUNTIME')
 
 export interface AuthErrorFactory {
   invalidLogin: () => Error
-  loggedInElsewhere: () => Error
   userNotFound: () => Error
   invalidUsernamePassword: () => Error
   invalidVerificationCode: () => Error

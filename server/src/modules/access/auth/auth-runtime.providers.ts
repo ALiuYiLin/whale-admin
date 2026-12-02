@@ -6,7 +6,6 @@ import {
   AUTH_ERROR_FACTORY,
   AUTH_GUARD_RUNTIME,
   AUTH_STRATEGY_OPTIONS,
-  AuthService,
   AuthzSnapshotService,
   checkIsDemoMode,
   RBAC_CHECKER,
@@ -40,29 +39,20 @@ export const authRuntimeProviders: Provider[] = [
   },
   {
     provide: AUTH_GUARD_RUNTIME,
-    inject: [AuthService, TokenService, UserService, RoleService, REDIS_CLIENT, ConfigService],
+    inject: [TokenService, UserService, RoleService, REDIS_CLIENT, ConfigService],
     useFactory: (
-      authService: AuthService,
       tokenService: TokenService,
       userService: UserService,
       roleService: RoleService,
       redis: Redis,
       configService: ConfigService<ConfigKeyPaths>,
     ) => {
-      const security = configService.get<ISecurityConfig>('security', { infer: true })
       const app = configService.get<IAppConfig>('app', { infer: true })
 
       return {
-        audience: security.audience,
         whiteList: RouterWhiteList,
-        multiDeviceLogin: app.multiDeviceLogin,
         checkDemoMode: () => checkIsDemoMode(),
-        isTokenBlacklisted: async (token: string | null) =>
-          token ? Boolean(await redis.get(genTokenBlacklistKey(token))) : false,
         checkAccessToken: (token: string) => tokenService.checkAccessToken(token),
-        hasIssuedAccessToken: (token: string) => tokenService.hasIssuedAccessToken(token),
-        getPasswordVersion: (uid: number) => authService.getPasswordVersionByUid(uid),
-        getTokenByUid: (uid: number) => authService.getTokenByUid(uid),
         getAuthState: async (uid: number, token: string | null) => {
           const principalKey = genAuthPrincipalKey(uid)
           const tokenKey = token ? genTokenBlacklistKey(token) : ''
@@ -110,7 +100,6 @@ export const authRuntimeProviders: Provider[] = [
     provide: AUTH_ERROR_FACTORY,
     useValue: {
       invalidLogin: () => new BusinessException(ErrorEnum.INVALID_LOGIN),
-      loggedInElsewhere: () => new BusinessException(ErrorEnum.ACCOUNT_LOGGED_IN_ELSEWHERE),
       userNotFound: () => new BusinessException(ErrorEnum.USER_NOT_FOUND),
       invalidUsernamePassword: () => new BusinessException(ErrorEnum.INVALID_USERNAME_PASSWORD),
       invalidVerificationCode: () => new BusinessException(ErrorEnum.INVALID_VERIFICATION_CODE),
