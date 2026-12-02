@@ -7,7 +7,6 @@ import { ConfigModule } from '@nestjs/config'
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core'
 import { ThrottlerGuard } from '@nestjs/throttler'
 
-import { JwtAuthGuard, PermissionModule, RbacGuard } from '@whale-admin/server-access'
 import { ClsModule } from 'nestjs-cls'
 import { AllExceptionsFilter } from '~/common/filters/any-exception.filter'
 
@@ -21,11 +20,9 @@ import { validateEnvironment } from '~/config/validation'
 import { CoreModule } from '~/core/core.module'
 import { DatabaseModule } from '~/core/database/database.module'
 
-import { createAuthModule } from '~/modules/auth/auth.module'
 import { HealthModule } from '~/modules/health/health.module'
-import { permissionPortProviders } from '~/modules/system/permission/permission-port.providers'
+
 import { SystemModule } from '~/modules/system/system.module'
-import { TodoModule } from '~/modules/todo/todo.module'
 
 @Module({
   imports: [
@@ -55,16 +52,12 @@ import { TodoModule } from '~/modules/todo/todo.module'
     CoreModule,
     DatabaseModule,
 
-    createAuthModule(),
-    PermissionModule.forRoot({ providers: permissionPortProviders }),
     SystemModule,
     HealthModule,
 
     // biz
 
     // end biz
-
-    TodoModule,
   ],
   providers: [
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
@@ -74,8 +67,6 @@ import { TodoModule } from '~/modules/todo/todo.module'
     { provide: APP_INTERCEPTOR, useFactory: () => new TimeoutInterceptor(15 * 1000) },
     { provide: APP_INTERCEPTOR, useClass: IdempotenceInterceptor },
 
-    { provide: APP_GUARD, useClass: JwtAuthGuard },
-    { provide: APP_GUARD, useClass: RbacGuard },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
 
   ],

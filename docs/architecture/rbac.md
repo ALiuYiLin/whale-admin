@@ -4,7 +4,7 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 权限模块 rbac
 
-`@whale-admin/server-rbac` 是**同级应用模块**，负责“你能做什么”，并管理用户、角色、部门、角色权限。
+`@whale-admin/server-access/rbac` 是**同级应用模块**，负责“你能做什么”，并管理用户、角色、部门、角色权限。
 
 ## 0. 模块定位
 

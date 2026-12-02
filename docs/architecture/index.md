@@ -188,8 +188,8 @@ const whale = createWhaleApp({
   adapter: fastifyApp,
 })
 
-whale.use(AuthModule)
-whale.use(RbacModule)
+whale.use(createRbacExtension())
+whale.use(createAuthExtension())
 whale.use(TodoExtension)
 
 const app = await whale.create()

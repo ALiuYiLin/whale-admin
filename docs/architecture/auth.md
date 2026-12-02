@@ -4,7 +4,7 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 认证模块 auth
 
-`@whale-admin/server-auth` 是**同级应用模块**，不是位于其他模块之上的“应用层”。它负责“你是谁”：登录、Token、验证码、JWT 认证和接口权限守卫。
+`@whale-admin/server-access/auth` 是**同级应用模块**，不是位于其他模块之上的“应用层”。它负责“你是谁”：登录、Token、验证码、JWT 认证和接口权限守卫。
 
 ## 0. 模块定位
 

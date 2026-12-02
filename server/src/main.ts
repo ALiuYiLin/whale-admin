@@ -18,6 +18,8 @@ import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
 import { LoggerService } from '~/core/logger/logger.service'
+import { createAuthExtension } from '~/modules/auth/auth.module'
+import { createRbacExtension } from '~/modules/system/permission/permission.extension'
 import { setupSwagger } from '~/setup-swagger'
 
 declare const module: any
@@ -32,6 +34,8 @@ async function bootstrap() {
     },
   })
 
+  whale.use(createRbacExtension())
+  whale.use(createAuthExtension())
   whale.use(TodoExtension)
 
   const app = await whale.create<NestFastifyApplication>()
