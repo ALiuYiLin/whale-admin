@@ -590,12 +590,8 @@ declare namespace API {
     code: string;
     /** 权限名称 */
     name: string;
-    /** 权限分组 */
-    groupName: string;
-    /** 适用端 */
-    audience: string;
-    /** 来源：menu / extension / system */
-    source: string;
+    /** 权限说明 */
+    description: string;
     id: number;
     createdAt: string;
     updatedAt: string;

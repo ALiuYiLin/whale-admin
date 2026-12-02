@@ -68,8 +68,6 @@ export const TodoExtension = defineExtension({
     {
       code: 'extension:todo:list',
       name: 'Todo 列表',
-      group: 'extension',
-      audience: 'admin',
     },
   ],
   adminMenus: [
@@ -111,16 +109,15 @@ Auth 和 RBAC 的宿主工厂在 server 内，因为需要 JWT 配置、日志�
 两张 IAM 表：
 
 ```text
-iam_permission          # code / name / group_name / audience / source
+iam_permission          # code / name / description / status
 iam_role_permission     # 角色-权限关系
 ```
 
 启动时 `PermissionSyncService` 会执行：
 
-1. 收集所有扩展的 `permissions`，写入 `iam_permission`（`source=extension`）；
-2. 把 `sys_menu.permission` 中的权限码写入 IAM（`source=menu`）；
-3. 根据 `sys_role_menus` 重建 `iam_role_permission`；
-4. 角色或菜单变更后重新同步。
+1. 收集所有扩展的 `permissions`，写入 `iam_permission`；
+2. 角色-权限关系由角色授权接口直接维护；
+3. 角色/权限/数据规则变化后重载 `AuthzSnapshotService`。
 
 权限查询：
 
@@ -128,7 +125,7 @@ iam_role_permission     # 角色-权限关系
 用户 -> 角色 -> iam_role_permission -> iam_permission.code
 ```
 
-不再通过 `sys_menu` 反查权限。`sys_menu` 只负责导航和权限选择 UI。
+`sys_menu` 只负责导航，不再产生权限。
 
 ## 6. 角色扩展权限
 
@@ -191,7 +188,7 @@ AUTH_AUDIENCE = admin
 - JWT 包含 `aud`；
 - `JwtStrategy` 校验 `payload.aud === AUTH_AUDIENCE`；
 - 非当前端 token 返回 `1101`；
-- 权限查询带 `iam_permission.audience` 过滤；
+- `iam_permission` 不再保存 audience，权限码本身由后端模块定义；
 - 同一个 auth 模块可以通过配置服务 admin 或 client。
 
 ## 9. 新增后端扩展

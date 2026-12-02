@@ -9,7 +9,7 @@ export function RequirePermissions(permissions: string | string[]) {
 }
 
 export interface RbacChecker {
-  getPermissions(roles: string[], audience?: string): string[] | Promise<string[]>
+  getPermissions(roles: string[]): string[] | Promise<string[]>
 }
 
 export interface RbacErrorFactory {

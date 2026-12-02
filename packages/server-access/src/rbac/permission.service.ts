@@ -16,12 +16,12 @@ export class PermissionService {
     await this.permissionRepository.upsertDefinitions(definitions)
   }
 
-  async getCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
-    return this.permissionRepository.findCodesByRoleIds(roleIds, audience)
+  async getCodesByRoleIds(roleIds: number[]): Promise<string[]> {
+    return this.permissionRepository.findCodesByRoleIds(roleIds)
   }
 
-  async getAllCodes(audience?: string): Promise<string[]> {
-    return this.permissionRepository.findAllCodes(audience)
+  async getAllCodes(): Promise<string[]> {
+    return this.permissionRepository.findAllCodes()
   }
 
   async listPermissions(): Promise<IamPermissionEntity[]> {

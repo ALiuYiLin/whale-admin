@@ -8,9 +8,7 @@ import { IamRolePermissionEntity } from '../entities/iam-role-permission.entity'
 export interface PermissionDefinitionInput {
   code: string
   name?: string
-  group?: string
-  audience?: string
-  source?: string
+  description?: string
   status?: string
 }
 
@@ -34,9 +32,7 @@ export class IamPermissionRepository {
 
       const values = {
         name: definition.name || definition.code,
-        groupName: definition.group || 'system',
-        audience: definition.audience || 'admin',
-        source: definition.source || 'system',
+        description: definition.description || '',
         status: definition.status || 'active',
       }
 
@@ -54,9 +50,9 @@ export class IamPermissionRepository {
     }
   }
 
-  async findAllCodes(audience?: string): Promise<string[]> {
+  async findAllCodes(): Promise<string[]> {
     const rows = await this.permissionRepository.find({
-      where: audience ? { audience } : {},
+      where: { status: 'active' },
       select: ['code'],
     })
     return rows.map(row => row.code)
@@ -64,11 +60,11 @@ export class IamPermissionRepository {
 
   async findAll(): Promise<IamPermissionEntity[]> {
     return this.permissionRepository.find({
-      order: { groupName: 'ASC', code: 'ASC' },
+      order: { code: 'ASC' },
     })
   }
 
-  async findCodesByRoleIds(roleIds: number[], audience?: string): Promise<string[]> {
+  async findCodesByRoleIds(roleIds: number[]): Promise<string[]> {
     if (!roleIds.length)
       return []
 
@@ -82,9 +78,6 @@ export class IamPermissionRepository {
       .select('permission.code', 'code')
       .where('rolePermission.role_id IN (:...roleIds)', { roleIds })
       .andWhere('permission.status = :status', { status: 'active' })
-
-    if (audience)
-      query.andWhere('permission.audience = :audience', { audience })
 
     const rows = await query.getRawMany<{ code: string }>()
     return [...new Set(rows.map(row => row.code))]
@@ -100,35 +93,6 @@ export class IamPermissionRepository {
 
     const rows = await this.permissionRepository.find({
       where: { code: In(codes), status: 'active' },
-      select: ['id'],
-    })
-    return rows.map(row => row.id)
-  }
-
-  async findIdsByRoleId(roleId: number, source?: string): Promise<number[]> {
-    const query = this.permissionRepository
-      .createQueryBuilder('permission')
-      .innerJoin(
-        IamRolePermissionEntity,
-        'rolePermission',
-        'rolePermission.permission_id = permission.id',
-      )
-      .select('permission.id', 'id')
-      .where('rolePermission.role_id = :roleId', { roleId })
-
-    if (source)
-      query.andWhere('permission.source = :source', { source })
-
-    const rows = await query.getRawMany<{ id: number }>()
-    return rows.map(row => row.id)
-  }
-
-  async findExistingIds(ids: number[]): Promise<number[]> {
-    if (!ids.length)
-      return []
-
-    const rows = await this.permissionRepository.find({
-      where: { id: In(ids) },
       select: ['id'],
     })
     return rows.map(row => row.id)

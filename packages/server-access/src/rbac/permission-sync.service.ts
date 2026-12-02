@@ -22,9 +22,8 @@ export class PermissionSyncService implements OnApplicationBootstrap {
       (extension.permissions ?? []).map(permission => ({
         code: permission.code,
         name: permission.name,
-        group: permission.group,
-        audience: permission.audience,
-        source: 'extension',
+        description: permission.name,
+        status: 'active',
       })),
     )
 

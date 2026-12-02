@@ -11,26 +11,18 @@ export const TodoExtension = defineExtension({
     {
       code: TODO_PERMISSIONS.LIST,
       name: 'Todo 扩展示例列表',
-      group: 'extension',
-      audience: 'admin',
     },
     {
       code: TODO_PERMISSIONS.CREATE,
       name: '新增 Todo',
-      group: 'extension',
-      audience: 'admin',
     },
     {
       code: TODO_PERMISSIONS.UPDATE,
       name: '更新 Todo',
-      group: 'extension',
-      audience: 'admin',
     },
     {
       code: TODO_PERMISSIONS.DELETE,
       name: '删除 Todo',
-      group: 'extension',
-      audience: 'admin',
     },
   ],
   adminMenus: [

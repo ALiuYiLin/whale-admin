@@ -119,10 +119,8 @@ sys_user_roles
 iam_permission
   id
   code               # system:user:list，支持任意层级
-  name
-  group_name
-  audience           # admin / client
-  source             # system / extension
+  name               # 中文名称
+  description        # 权限说明
   status
 
 iam_role_permission
@@ -222,7 +220,6 @@ interface AuthzSnapshot {
   grants: Array<{
     role: string
     code: string
-    audience: string
   }>
   dataRules: Array<{
     role: string
@@ -562,8 +559,7 @@ MySQL 关系表
 - `eval(cond)` 必须白名单或预编译；
 - MySQL SQL 使用 `?` / `IN (?)`，不要照搬 PostgreSQL `$1`；
 - 列表查询与单行校验共用同一套谓词；
-- 角色继承防环、限制深度；
-- audience 必须进入 domain。
+- 角色继承防环、限制深度。
 
 ## 10. API 与菜单
 
@@ -621,8 +617,8 @@ PUT /api/rbac/menus/:id
 - 新增 `iam_role_data_rule`；
 - 新增 `iam_policy_version`；
 - `sys_role` 增加 `parent_id`；
-- `iam_permission` 增加 `status` / `source`；
-- 确认 audience 进入 domain。
+- `iam_permission` 使用 `code + 中文 name + description + status`；
+- 权限表不保存 group/audience/source。
 
 ### P1：菜单解耦
 

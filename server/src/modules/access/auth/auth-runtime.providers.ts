@@ -120,7 +120,7 @@ export const authRuntimeProviders: Provider[] = [
     provide: RBAC_CHECKER,
     inject: [AuthzSnapshotService],
     useFactory: (snapshot: AuthzSnapshotService) => ({
-      getPermissions: (roles: string[], audience?: string) => snapshot.getPermissions(roles, audience),
+      getPermissions: (roles: string[]) => snapshot.getPermissions(roles),
     }),
   },
   {

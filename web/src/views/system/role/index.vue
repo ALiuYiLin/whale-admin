@@ -34,7 +34,7 @@
   const buildPermissionTree = (permissions: API.PermissionEntity[]) => {
     const groups = new Map<string, API.PermissionEntity[]>();
     for (const permission of permissions) {
-      const group = permission.groupName || 'system';
+      const group = permission.code.split(':')[0] || 'system';
       const list = groups.get(group) ?? [];
       list.push(permission);
       groups.set(group, list);

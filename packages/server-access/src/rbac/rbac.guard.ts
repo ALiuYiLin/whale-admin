@@ -66,7 +66,7 @@ export class RbacGuard implements CanActivate {
     if (roles.includes(Roles.ADMIN))
       return true
 
-    const permissions = await this.checker.getPermissions(roles, user.aud)
+    const permissions = await this.checker.getPermissions(roles)
     const canNext = Array.isArray(payloadPermission)
       ? hasPermissions(permissions, payloadPermission)
       : hasPermission(permissions, payloadPermission)

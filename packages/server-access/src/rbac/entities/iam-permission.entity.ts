@@ -11,17 +11,11 @@ export class IamPermissionEntity {
   @Column({ length: 100 })
   name: string
 
-  @Column({ name: 'group_name', length: 64, default: '' })
-  groupName: string
-
-  @Column({ length: 16, default: 'admin' })
-  audience: string
+  @Column({ length: 255, default: '' })
+  description: string
 
   @Column({ length: 16, default: 'active' })
   status: string
-
-  @Column({ length: 32, default: 'system' })
-  source: string
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date

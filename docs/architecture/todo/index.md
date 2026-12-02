@@ -56,10 +56,10 @@ export const TodoExtension = defineExtension({
   module: ExtensionTodoModule,
   prefix: 'extensions/todo',
   permissions: [
-    { code: 'extension:todo:list', name: 'Todo 列表', group: 'extension', audience: 'admin' },
-    { code: 'extension:todo:create', name: '新增 Todo', group: 'extension', audience: 'admin' },
-    { code: 'extension:todo:update', name: '更新 Todo', group: 'extension', audience: 'admin' },
-    { code: 'extension:todo:delete', name: '删除 Todo', group: 'extension', audience: 'admin' },
+    { code: 'extension:todo:list', name: 'Todo 列表' },
+    { code: 'extension:todo:create', name: '新增 Todo' },
+    { code: 'extension:todo:update', name: '更新 Todo' },
+    { code: 'extension:todo:delete', name: '删除 Todo' },
   ],
 })
 ```

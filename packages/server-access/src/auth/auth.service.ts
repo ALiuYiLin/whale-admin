@@ -126,7 +126,7 @@ export class AuthService {
 
   async getPermissions(uid: number): Promise<string[]> {
     const roles = await this.roleService.getRoleValuesByUser(uid)
-    return this.snapshot.getEffectivePermissions(roles, this.options.audience)
+    return this.snapshot.getEffectivePermissions(roles)
   }
 
   async getPermissionsCache(uid: number): Promise<string[]> {

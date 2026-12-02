@@ -148,7 +148,7 @@ sequenceDiagram
   J->>R: MGET principal + revocation
   R-->>J: principal
   J->>G: request.user.roles
-  G->>S: getPermissions(roles, audience)
+  G->>S: getPermissions(roles)
   S-->>G: codes
   G-->>C: allow / 1102
 :::

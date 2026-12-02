@@ -68,9 +68,9 @@ erDiagram
   IAM_PERMISSION {
     int id PK
     varchar code UK
-    varchar audience
+    varchar name
+    varchar description
     varchar status
-    varchar source
   }
   IAM_ROLE_PERMISSION {
     int role_id PK,FK
@@ -185,13 +185,19 @@ role_id + menu_id 联合主键
 | --- | --- |
 | `id` | 主键 |
 | `code` | 权限码，唯一，如 `system:user:list`；支持任意层级 |
-| `name` | 权限名称 |
-| `group_name` | 分组，用于权限树 |
-| `audience` | `admin` / `client` |
+| `name` | 中文权限名称 |
+| `description` | 权限说明 |
 | `status` | `active` / `inactive` |
-| `source` | `system` / `extension` |
 
-`code` 是唯一授权标识，不再拆 `resource` / `action`。
+`code` 是唯一授权标识，不再拆 `resource` / `action`，也不保存 `group_name`、`audience`、`source`。
+
+权限分组直接取 `code` 的段前缀：
+
+```text
+system:user:list        -> system
+extension:todo:list     -> extension
+app:health:network      -> app
+```
 
 通配符：
 

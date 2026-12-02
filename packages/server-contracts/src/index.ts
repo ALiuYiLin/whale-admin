@@ -10,8 +10,7 @@ export interface Principal {
 export interface PermissionDef {
   code: string
   name: string
-  group: string
-  audience: Audience
+  description?: string
 }
 
 export interface AdminMenuDef {

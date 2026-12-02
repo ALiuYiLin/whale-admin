@@ -174,6 +174,9 @@ mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202
 
 # 5. 权限码改为唯一标识（删除 resource/action）
 mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_permission_code.sql
+
+# 6. 权限名称/说明，移除 group_name/audience/source
+mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_permission_cleanup.sql
 ```
 
 - SQL 内含 `DROP TABLE IF EXISTS`，**导入已有库会清空数据**；
