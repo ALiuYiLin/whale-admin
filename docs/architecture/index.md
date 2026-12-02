@@ -60,24 +60,24 @@ packages/
 ├── server-common/          # 常量、DTO、异常、工具、分页、env
 ├── server-contracts/       # 权限元数据、Principal、扩展协议
 ├── server-core/            # createWhaleApp / WhaleApplication
-├── server-access/          # auth + rbac
-│   └── src/
-│       ├── auth/           # 登录、Token、JWT、Guard
-│       └── rbac/           # 用户、角色、部门、菜单、权限
+├── server-user/            # 用户、部门
+├── server-rbac/            # 角色、菜单、权限目录、数据规则
+├── server-auth/            # 登录、Token、JWT、Guard
+├── server-authorization/   # 权限快照、通配匹配
 ├── server-dict/            # 字典类型、字典项
 ├── server-log/             # 登录日志、验证码日志
 ├── server-todo/            # Todo 扩展
 └── server-db-*/
 ```
 
-`auth` 与 `rbac` 在同一个 `server-access` 包内，但仍然是两个独立的 Nest 模块。
+依赖方向：
 
 ```text
-server-access/src/auth
-server-access/src/rbac
+server-user -> server-rbac -> server-authorization
+server-auth -> server-user / server-rbac / server-authorization
 ```
 
-这样可以保持模块边界，同时允许 auth 直接 import rbac 的 Service，避免包级循环。
+`server-auth` 直接 import `UserService`、`RoleService`、`AuthzSnapshotService`，不再经过端口薄壳。
 
 ## 3. API 归属
 
@@ -86,30 +86,37 @@ server-access/src/rbac
 | 模块 | 新路径 | 兼容路径 | 职责 |
 | --- | --- | --- | --- |
 | `auth` | `/api/auth/*`、`/api/account/*` | 无 | 登录、Token、验证码、JWT 认证 |
-| `rbac` | `/api/rbac/users`、`/roles`、`/depts`、`/menus`、`/permissions` | `/api/system/users` 等 | 用户、角色、部门、菜单、权限 |
+| `user` | `/api/rbac/users`、`/depts` | `/api/system/users` 等 | 用户、部门、账户资料 |
+| `rbac` | `/api/rbac/roles`、`/menus`、`/permissions` | `/api/system/roles` 等 | 角色、菜单、权限目录、数据规则 |
 | `dict` | `/api/dict/types`、`/api/dict/items` | `/api/system/dict-type`、`/api/system/dict-item` | 字典类型、字典项 |
 | `log` | `/api/log/login/list`、`/api/log/captcha/list` | `/api/system/log/*` | 登录日志、验证码日志 |
 | `todo` | `/api/extensions/todo` | 无 | Todo 扩展 API |
 
 路由前缀可以按部署调整，但 Controller 必须归属某个模块，不能出现“应用层 Controller”。
 
-## 4. auth 与 rbac 的关系
+## 4. auth 与 user / rbac 的关系
 
 :::mermaid
 flowchart LR
-  subgraph Access["@whale-admin/server-access"]
-    Auth["auth<br/>登录 / Token / Guard"]
-    Rbac["rbac<br/>用户 / 角色 / 部门 / 权限"]
+  subgraph Access["access 领域"]
+    Auth["server-auth<br/>登录 / Token / Guard"]
+    User["server-user<br/>用户 / 部门"]
+    Rbac["server-rbac<br/>角色 / 菜单 / 权限"]
+    Authz["server-authorization<br/>权限快照"]
   end
 
   Contracts["server-contracts<br/>RequirePermission / Principal"]
   App["AuthExtension<br/>注册全局 Guard"]
 
-  Auth -- "调用 UserService / RoleService / MenuService" --> Rbac
-  Rbac -- "使用装饰器与类型" --> Contracts
-  Auth -- "使用装饰器与类型" --> Contracts
+  Auth -- "UserService" --> User
+  Auth -- "RoleService / MenuService" --> Rbac
+  Auth -- "AuthzSnapshotService" --> Authz
+  User -- "RoleEntity / ParamConfig" --> Rbac
+  Rbac -- "快照读取" --> Authz
+  Rbac -- "装饰器与类型" --> Contracts
+  Auth -- "装饰器与类型" --> Contracts
   App -- "JwtAuthGuard / RbacGuard" --> Auth
-  App -- "权限校验" --> Rbac
+  App -- "权限校验" --> Authz
 :::
 
 边界：

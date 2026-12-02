@@ -101,7 +101,7 @@ importers:
         specifier: ^5.6.0
         version: 5.8.3
 
-  packages/server-access:
+  packages/server-auth:
     dependencies:
       '@nestjs/common':
         specifier: ^11.0.13
@@ -109,6 +109,9 @@ importers:
       '@nestjs/core':
         specifier: ^11.0.13
         version: 11.0.13(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/websockets@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/jwt':
+        specifier: ^11.0.0
+        version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))
       '@nestjs/passport':
         specifier: ^11.0.5
         version: 11.0.5(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(passport@0.7.0)
@@ -121,6 +124,9 @@ importers:
       '@nestjs/typeorm':
         specifier: ^11.0.0
         version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3)))
+      '@whale-admin/server-authorization':
+        specifier: workspace:*
+        version: link:../server-authorization
       '@whale-admin/server-common':
         specifier: workspace:*
         version: link:../server-common
@@ -133,6 +139,12 @@ importers:
       '@whale-admin/server-log':
         specifier: workspace:*
         version: link:../server-log
+      '@whale-admin/server-rbac':
+        specifier: workspace:*
+        version: link:../server-rbac
+      '@whale-admin/server-user':
+        specifier: workspace:*
+        version: link:../server-user
       class-transformer:
         specifier: ^0.5.1
         version: 0.5.1
@@ -158,6 +170,25 @@ importers:
       '@types/passport-jwt':
         specifier: ^4.0.1
         version: 4.0.1
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
+  packages/server-authorization:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.0.13
+        version: 11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core':
+        specifier: ^11.0.13
+        version: 11.0.13(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/websockets@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@whale-admin/server-contracts':
+        specifier: workspace:*
+        version: link:../server-contracts
+      typeorm:
+        specifier: 0.3.22
+        version: 0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3))
+    devDependencies:
       typescript:
         specifier: ~5.8.3
         version: 5.8.3
@@ -375,6 +406,49 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
 
+  packages/server-rbac:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.0.13
+        version: 11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/swagger':
+        specifier: ^11.1.0
+        version: 11.1.1(@fastify/static@8.1.1)(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)
+      '@nestjs/typeorm':
+        specifier: ^11.0.0
+        version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3)))
+      '@whale-admin/server-authorization':
+        specifier: workspace:*
+        version: link:../server-authorization
+      '@whale-admin/server-common':
+        specifier: workspace:*
+        version: link:../server-common
+      '@whale-admin/server-contracts':
+        specifier: workspace:*
+        version: link:../server-contracts
+      '@whale-admin/server-db-core':
+        specifier: workspace:*
+        version: link:../server-db-core
+      class-transformer:
+        specifier: ^0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: ^0.14.1
+        version: 0.14.1
+      ioredis:
+        specifier: ^5.4.1
+        version: 5.6.0
+      lodash:
+        specifier: ^4.17.21
+        version: 4.17.21
+      typeorm:
+        specifier: 0.3.22
+        version: 0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3))
+    devDependencies:
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
   packages/server-todo:
     dependencies:
       '@nestjs/common':
@@ -392,6 +466,49 @@ importers:
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
+      typeorm:
+        specifier: 0.3.22
+        version: 0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3))
+    devDependencies:
+      typescript:
+        specifier: ~5.8.3
+        version: 5.8.3
+
+  packages/server-user:
+    dependencies:
+      '@nestjs/common':
+        specifier: ^11.0.13
+        version: 11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/swagger':
+        specifier: ^11.1.0
+        version: 11.1.1(@fastify/static@8.1.1)(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)
+      '@nestjs/typeorm':
+        specifier: ^11.0.0
+        version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3)))
+      '@whale-admin/server-common':
+        specifier: workspace:*
+        version: link:../server-common
+      '@whale-admin/server-contracts':
+        specifier: workspace:*
+        version: link:../server-contracts
+      '@whale-admin/server-db-core':
+        specifier: workspace:*
+        version: link:../server-db-core
+      '@whale-admin/server-rbac':
+        specifier: workspace:*
+        version: link:../server-rbac
+      class-transformer:
+        specifier: ^0.5.1
+        version: 0.5.1
+      class-validator:
+        specifier: ^0.14.1
+        version: 0.14.1
+      ioredis:
+        specifier: ^5.4.1
+        version: 5.6.0
+      lodash:
+        specifier: ^4.17.21
+        version: 4.17.21
       typeorm:
         specifier: 0.3.22
         version: 0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3))
@@ -441,9 +558,12 @@ importers:
       '@nestjs/typeorm':
         specifier: ^11.0.0
         version: 11.0.0(@nestjs/common@11.0.13(class-transformer@0.5.1)(class-validator@0.14.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.0.13)(reflect-metadata@0.2.2)(rxjs@7.8.2)(typeorm@0.3.22(ioredis@5.6.0)(mysql2@3.14.0)(reflect-metadata@0.2.2)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.8.3)))
-      '@whale-admin/server-access':
+      '@whale-admin/server-auth':
         specifier: workspace:*
-        version: link:../packages/server-access
+        version: link:../packages/server-auth
+      '@whale-admin/server-authorization':
+        specifier: workspace:*
+        version: link:../packages/server-authorization
       '@whale-admin/server-common':
         specifier: workspace:*
         version: link:../packages/server-common
@@ -459,9 +579,15 @@ importers:
       '@whale-admin/server-log':
         specifier: workspace:*
         version: link:../packages/server-log
+      '@whale-admin/server-rbac':
+        specifier: workspace:*
+        version: link:../packages/server-rbac
       '@whale-admin/server-todo':
         specifier: workspace:*
         version: link:../packages/server-todo
+      '@whale-admin/server-user':
+        specifier: workspace:*
+        version: link:../packages/server-user
       axios:
         specifier: ^1.8.4
         version: 1.21.1
@@ -12272,8 +12398,7 @@ snapshots:
 
   '@oxc-project/types@0.155.0': {}
 
-  '@oxc-project/types@0.160.0':
-    optional: true
+  '@oxc-project/types@0.160.0': {}
 
   '@oxfmt/binding-android-arm-eabi@0.74.0':
     optional: true
@@ -13594,7 +13719,6 @@ snapshots:
     optionalDependencies:
       msw: 2.15.0(@types/node@22.20.7)(typescript@5.8.3)
       vite: 8.4.0(@types/node@22.20.7)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(yaml@2.9.1)
-    optional: true
 
   '@vitest/pretty-format@5.0.5':
     dependencies:
@@ -13617,7 +13741,7 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.5(@types/node@22.20.7)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5(vitest@5.0.5))(@voidzero-dev/vite-plus-core@1.4.0(@types/node@22.20.7)(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(typescript@6.0.3)(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1))(happy-dom@20.14.6)(msw@2.15.0(@types/node@22.20.7)(typescript@6.0.3))
+      vitest: 5.0.5(@types/node@22.20.7)(@vitest/browser-preview@5.0.5)(@vitest/ui@5.0.5)(happy-dom@20.14.6)(msw@2.15.0(@types/node@22.20.7)(typescript@5.8.3))(vite@8.4.0(@types/node@22.20.7)(jiti@2.7.0)(less@4.9.1)(terser@5.39.0)(tsx@4.19.3)(yaml@2.9.1))
 
   '@vitest/utils@5.0.5':
     dependencies:
@@ -18846,7 +18970,6 @@ snapshots:
       '@rolldown/binding-wasm32-wasi': 1.3.4
       '@rolldown/binding-win32-arm64-msvc': 1.3.4
       '@rolldown/binding-win32-x64-msvc': 1.3.4
-    optional: true
 
   rollup-plugin-esbuild@6.2.1(esbuild@0.25.2)(rollup@4.69.0):
     dependencies:
@@ -20175,7 +20298,6 @@ snapshots:
       terser: 5.39.0
       tsx: 4.19.3
       yaml: 2.9.1
-    optional: true
 
   vitepress-react@2.0.2(@types/node@22.20.7)(@volar/typescript@2.4.30(typescript@6.0.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(less@4.9.1)(postcss@8.5.34)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(terser@5.39.0)(tsx@4.19.3)(typescript@6.0.3)(vue-tsc@3.3.14(typescript@6.0.3))(yaml@2.9.1):
     dependencies:
@@ -20266,7 +20388,6 @@ snapshots:
       happy-dom: 20.14.6
     transitivePeerDependencies:
       - msw
-    optional: true
 
   vscode-jsonrpc@10.0.2: {}
 

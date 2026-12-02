@@ -1,5 +1,7 @@
 import { ForbiddenException } from '@nestjs/common'
 
+import { ROOT_USER_ID } from '@whale-admin/server-common/constants/system.constant'
+
 import {
   assertDemoAdminAccountProtected,
   assertDemoAdminProfileChange,
@@ -8,9 +10,7 @@ import {
   isBuiltInAdminAccount,
   isDemoAdminProtectionEnabled,
   UserStatus,
-} from '@whale-admin/server-access'
-
-import { ROOT_USER_ID } from '@whale-admin/server-common/constants/system.constant'
+} from '@whale-admin/server-user'
 
 const MESSAGE = '演示环境不允许修改管理员账号或密码'
 

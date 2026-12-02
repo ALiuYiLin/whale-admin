@@ -9,7 +9,10 @@ packages/
 ├── server-common/          # 常量、DTO、异常、工具、分页、env
 ├── server-contracts/       # 扩展协议、权限定义、Principal
 ├── server-core/            # WhaleApplication / createWhaleApp
-├── server-access/          # auth + rbac
+├── server-user/            # 用户 / 部门
+├── server-rbac/            # 角色 / 菜单 / 权限目录 / 数据规则
+├── server-auth/            # 登录 / Token / JWT / Guard
+├── server-authorization/   # 权限快照 / 通配匹配
 ├── server-dict/            # 字典类型 / 字典项
 ├── server-log/             # 登录日志 / 验证码日志
 ├── server-db-core/         # BaseEntity、BaseRepository、约束
@@ -32,7 +35,8 @@ server/src/modules/access/
 ```ts
 // server/src/main.ts
 import { createWhaleApp } from '@whale-admin/server-core'
-import { createAuthExtension, RbacExtension } from '@whale-admin/server-access'
+import { createAuthExtension } from '@whale-admin/server-auth'
+import { RbacExtension } from '@whale-admin/server-rbac'
 import { DictExtension } from '@whale-admin/server-dict'
 import { LogExtension } from '@whale-admin/server-log'
 import { TodoExtension } from '@whale-admin/server-todo'
@@ -96,13 +100,13 @@ export const TodoExtension = defineExtension({
 
 | 扩展 | 位置 | Module | 说明 |
 | --- | --- | --- | --- |
-| `rbac` | `packages/server-access` | `PermissionModule.forRoot()` | IAM 权限、同步、权限 API |
+| `rbac` | `packages/server-rbac` | `PermissionModule.forRoot()` | IAM 权限、同步、权限 API |
 | `log` | `packages/server-log` | `LogModule` | 登录/验证码日志 |
 | `dict` | `packages/server-dict` | `DictModule` | 字典类型/字典项 |
-| `auth` | `packages/server-access` | `AuthModule.forRoot()` | 登录、JWT、全局 Guard |
+| `auth` | `packages/server-auth` | `AuthModule.forRoot()` | 登录、JWT、全局 Guard |
 | `todo` | `packages/server-todo` | `ExtensionTodoModule` | Todo 示例 |
 
-Auth/RBAC 的扩展工厂由 `server-access` 导出；宿主只提供 `authExtensionOptions`（JWT 配置、日志模块、端口 providers）。
+Auth/RBAC 的扩展工厂由对应包导出；宿主只提供 `authExtensionOptions`（JWT 配置、Log 模块、端口 providers）。
 
 ## 5. IAM 权限同步
 
@@ -144,15 +148,20 @@ PUT /api/rbac/roles/:id
 ## 7. 认证 / 授权运行时
 
 ```text
-server-access/auth
-  - JwtStrategy
-  - JwtAuthGuard
-  - AuthService / TokenService / CaptchaService
+server-user
+  - UserService / DeptService
 
-server-access/rbac
-  - RbacGuard
-  - PermissionService
+server-rbac
+  - RoleService / MenuService / PermissionService
   - PermissionSyncService
+
+server-authorization
+  - AuthzSnapshotService
+  - RbacGuard / 通配匹配
+
+server-auth
+  - JwtStrategy / JwtAuthGuard
+  - AuthService / TokenService / CaptchaService
 ```
 
 `AuthExtension` 内注册全局 Guard：
@@ -203,8 +212,8 @@ AUTH_AUDIENCE = admin
 
 已完成：
 
-- `server-access` 包含 auth + rbac，auth 直接依赖 rbac 服务和 `server-log`；
-- 用户/角色/部门/菜单/权限在 `server-access/rbac`；
+- `server-user` 负责用户/部门，`server-rbac` 负责角色/菜单/权限，`server-auth` 负责登录/Token，`server-authorization` 负责快照；
+- 包依赖单向：`server-auth -> user/rbac/authorization`、`server-user -> rbac -> authorization`；
 - dict/log 已拆为独立包；
 - Todo 只依赖 contracts + db-core；
 - `/api/rbac/*`、`/api/dict/*`、`/api/log/*` 已启用，旧路径保留；

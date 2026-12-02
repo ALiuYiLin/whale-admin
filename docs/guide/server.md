@@ -56,7 +56,10 @@ server/
 packages/server-common
 packages/server-contracts
 packages/server-core
-packages/server-access
+packages/server-user
+packages/server-rbac
+packages/server-auth
+packages/server-authorization
 packages/server-dict
 packages/server-log
 packages/server-todo
@@ -87,17 +90,19 @@ server/src/
     └── health/
 ```
 
-`common/constants`、`common/dto`、`common/exceptions`、`common/utils`、`shared/` 已移到 `server-common` / `server-access` / `server-db-core`，server 内不再保留这些副本。
+`common/constants`、`common/dto`、`common/exceptions`、`common/utils`、`shared/` 已移到 `server-common` / `server-user` / `server-rbac` / `server-db-core`，server 内不再保留这些副本。
 
 ### 业务模块
 
 业务模块在 `packages/server-*`：
 
 ```text
-packages/server-access/src/rbac/
+packages/server-user/src/
 ├── user/
+└── dept/
+
+packages/server-rbac/src/rbac/
 ├── role/
-├── dept/
 ├── menu/
 ├── permission/
 ├── param-config/

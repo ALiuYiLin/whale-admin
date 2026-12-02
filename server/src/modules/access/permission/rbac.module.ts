@@ -2,7 +2,8 @@ import { Module } from '@nestjs/common'
 
 import { RouterModule } from '@nestjs/core'
 
-import { DeptModule, MenuModule, ParamConfigModule, RoleModule, UserModule } from '@whale-admin/server-access'
+import { MenuModule, ParamConfigModule, RoleModule } from '@whale-admin/server-rbac'
+import { DeptModule, UserModule } from '@whale-admin/server-user'
 
 const modules = [
   UserModule,

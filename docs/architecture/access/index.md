@@ -4,27 +4,32 @@ import { Mermaid } from '../../.vitepress-react/components/Mermaid.tsx'
 
 # access 模块
 
-`access` 是认证与授权模块，位于：
+`access` 是认证与授权领域，拆分为四个同级包：
 
 ```text
-packages/server-access
+packages/server-user
+packages/server-rbac
+packages/server-auth
+packages/server-authorization
 ```
 
-它由两个同级子模块组成：
+包之间保持单向依赖：
 
 ```text
-packages/server-access/src/auth
-packages/server-access/src/rbac
+server-user          -> server-rbac
+server-rbac          -> server-authorization
+server-auth          -> server-user / server-rbac / server-authorization
+server-authorization -> server-contracts / server-db-core
 ```
 
-`auth` 和 `rbac` 在同一个包内，但保持独立的 Nest Module 边界。
+## 0. 包职责
 
-## 0. 模块定位
-
-| 子模块 | 负责 | API |
+| 包 | 负责 | API |
 | --- | --- | --- |
-| `auth` | 登录、Token、验证码、JWT、当前用户、全局 Guard | `/api/auth/*`、`/api/account/*` |
-| `rbac` | 用户、角色、部门、菜单、资源权限、数据规则 | `/api/rbac/*` |
+| `server-user` | 用户、部门、账户资料 | `/api/rbac/users`、`/api/rbac/depts` |
+| `server-rbac` | 角色、菜单、权限目录、角色权限、数据规则 | `/api/rbac/roles`、`/api/rbac/menus`、`/api/rbac/permissions` |
+| `server-auth` | 登录、登出、Token、验证码、JWT、当前账户、全局 Guard | `/api/auth/*`、`/api/account/*` |
+| `server-authorization` | 权限快照、通配匹配、权限读取、`RbacGuard` | 无独立 API |
 
 认证回答“你是谁”，授权回答“你能做什么”。
 
@@ -32,9 +37,11 @@ packages/server-access/src/rbac
 
 :::mermaid
 flowchart TB
-  subgraph Access["@whale-admin/server-access"]
-    Auth["auth<br/>登录 / Token / Guard"]
-    Rbac["rbac<br/>用户 / 角色 / 部门 / 菜单 / 权限"]
+  subgraph Access["access 领域"]
+    Auth["@whale-admin/server-auth<br/>登录 / Token / Guard"]
+    User["@whale-admin/server-user<br/>用户 / 部门"]
+    Rbac["@whale-admin/server-rbac<br/>角色 / 菜单 / 权限目录"]
+    Authz["@whale-admin/server-authorization<br/>权限快照 / 通配匹配"]
   end
 
   Contracts["server-contracts<br/>RequirePermission / Principal"]
@@ -42,18 +49,17 @@ flowchart TB
   DB["server-db-core"]
   Log["server-log<br/>登录日志 / 验证码日志"]
   Redis["Redis Principal"]
-  Snapshot["内存权限快照"]
 
-  Auth --> Log
-
+  Auth --> User
   Auth --> Rbac
-  Auth --> Contracts
-  Rbac --> Contracts
+  Auth --> Authz
+  Auth --> Log
+  User --> Rbac
+  Rbac --> Authz
+  Authz --> Contracts
   Auth --> Redis
-  Auth --> Snapshot
-  Rbac --> Snapshot
   Auth --> Common
-  Rbac --> Common
+  User --> DB
   Rbac --> DB
 :::
 
@@ -76,18 +82,16 @@ whale.use(createAuthExtension(authExtensionOptions))
 whale.use(TodoExtension)
 ```
 
-`AuthExtension` 注册全局 Guard：
+`createAuthExtension` 由 `@whale-admin/server-auth` 导出，内部注册全局 Guard：
 
 ```ts
 providers: [
-  ...authRuntimeProviders,
-  ...authPortProviders,
   { provide: APP_GUARD, useClass: JwtAuthGuard },
   { provide: APP_GUARD, useClass: RbacGuard },
 ]
 ```
 
-`RbacExtension` 注册全局 `PermissionModule`：
+`RbacExtension` 由 `@whale-admin/server-rbac` 导出，注册全局 `PermissionModule`：
 
 ```ts
 module: PermissionModule.forRoot()
@@ -239,8 +243,10 @@ PUT /api/rbac/roles/:id/data-rules
 
 ## 10. 边界
 
-- `auth` 不负责用户 CRUD、角色、菜单；
-- `rbac` 不 import auth 实现，只使用 contracts 与全局 Guard；
+- `server-auth` 不负责用户 CRUD、角色、菜单；
+- `server-user` 只负责用户/部门，不反向依赖 auth；
+- `server-rbac` 不 import user/auth 实现，用户角色关系通过 `sys_user_roles` 读取；
+- `server-authorization` 只读角色/权限数据，不拥有业务表；
 - 菜单不产生权限；
 - Principal 是缓存，不是账户状态唯一事实源；
 - 认证 Redis 仍用于黑名单、密码版本、单端登录；

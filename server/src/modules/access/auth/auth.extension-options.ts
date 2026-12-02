@@ -1,4 +1,4 @@
-import type { AuthExtensionOptions } from '@whale-admin/server-access'
+import type { AuthExtensionOptions } from '@whale-admin/server-auth'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 
 import { JwtModule } from '@nestjs/jwt'
@@ -6,16 +6,13 @@ import {
   AUTH_ERROR_FACTORY,
   AUTH_GUARD_RUNTIME,
   AUTH_STRATEGY_OPTIONS,
-
-  MenuModule,
-  RBAC_CHECKER,
-  RBAC_ERROR_FACTORY,
-  RoleModule,
-  UserModule,
-} from '@whale-admin/server-access'
-
+} from '@whale-admin/server-auth'
+import { RBAC_ERROR_FACTORY } from '@whale-admin/server-authorization'
 import { isDev } from '@whale-admin/server-common/env'
 import { LogModule } from '@whale-admin/server-log'
+
+import { MenuModule, RoleModule } from '@whale-admin/server-rbac'
+import { UserModule } from '@whale-admin/server-user'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 import { authPortProviders } from './auth-port.providers'
 import { authRuntimeProviders } from './auth-runtime.providers'
@@ -51,7 +48,6 @@ export const authExtensionOptions: AuthExtensionOptions = {
     AUTH_STRATEGY_OPTIONS,
     AUTH_GUARD_RUNTIME,
     AUTH_ERROR_FACTORY,
-    RBAC_CHECKER,
     RBAC_ERROR_FACTORY,
   ],
 }

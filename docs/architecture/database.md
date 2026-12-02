@@ -15,7 +15,10 @@ flowchart TB
   DbCore --> Postgres["server-db-postgres"]
   App --> Redis["server-db-redis"]
 
-  Access["server-access<br/>auth + rbac"] --> DbCore
+  User["server-user"] --> DbCore
+  Rbac["server-rbac"] --> DbCore
+  Auth["server-auth"] --> DbCore
+  Authz["server-authorization"] --> DbCore
   Todo["server-todo"] --> DbCore
   Dict["server-dict"] --> DbCore
   Log["server-log"] --> DbCore

@@ -1,4 +1,4 @@
-import { hasPermission, hasPermissions, matchPermission } from '@whale-admin/server-access'
+import { hasPermission, hasPermissions, matchPermission } from '@whale-admin/server-authorization'
 
 describe('permission matcher', () => {
   it('matches exact codes', () => {

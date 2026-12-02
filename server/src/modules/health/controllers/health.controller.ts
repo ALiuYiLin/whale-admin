@@ -8,7 +8,7 @@ import {
   TypeOrmHealthIndicator,
 } from '@nestjs/terminus'
 
-import { definePermission, Perm } from '@whale-admin/server-access'
+import { definePermission, Perm } from '@whale-admin/server-contracts'
 
 export const PermissionHealth = definePermission('app:health', {
   NETWORK: 'network',

@@ -7,7 +7,7 @@ import {
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   RefreshTokenRepository,
-} from '@whale-admin/server-access'
+} from '@whale-admin/server-auth'
 
 export const authPortProviders: Provider[] = [
   {

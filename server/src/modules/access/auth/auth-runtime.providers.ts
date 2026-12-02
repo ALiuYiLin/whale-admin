@@ -6,19 +6,16 @@ import {
   AUTH_ERROR_FACTORY,
   AUTH_GUARD_RUNTIME,
   AUTH_STRATEGY_OPTIONS,
-  AuthzSnapshotService,
-  checkIsDemoMode,
-  RBAC_CHECKER,
-  RBAC_ERROR_FACTORY,
-  RoleService,
   TokenService,
-  UserService,
-} from '@whale-admin/server-access'
-
+} from '@whale-admin/server-auth'
+import { RBAC_ERROR_FACTORY } from '@whale-admin/server-authorization'
 import { genAuthPrincipalKey, genAuthPVKey, genAuthTokenKey, genTokenBlacklistKey } from '@whale-admin/server-common/cache/keys'
 import { ErrorEnum } from '@whale-admin/server-common/constants/error-code.constant'
+
 import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
+import { checkIsDemoMode, RoleService } from '@whale-admin/server-rbac'
+import { UserService } from '@whale-admin/server-user'
 import Redis from 'ioredis'
 import {
 
@@ -104,13 +101,6 @@ export const authRuntimeProviders: Provider[] = [
       invalidUsernamePassword: () => new BusinessException(ErrorEnum.INVALID_USERNAME_PASSWORD),
       invalidVerificationCode: () => new BusinessException(ErrorEnum.INVALID_VERIFICATION_CODE),
     },
-  },
-  {
-    provide: RBAC_CHECKER,
-    inject: [AuthzSnapshotService],
-    useFactory: (snapshot: AuthzSnapshotService) => ({
-      getPermissions: (roles: string[]) => snapshot.getPermissions(roles),
-    }),
   },
   {
     provide: RBAC_ERROR_FACTORY,

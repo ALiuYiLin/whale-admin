@@ -1,8 +1,8 @@
 import { ForbiddenException } from '@nestjs/common'
 
-import { DEMO_ADMIN_ACCOUNT_MESSAGE, UserService } from '@whale-admin/server-access'
 import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
 import { md5 } from '@whale-admin/server-common/utils/index'
+import { DEMO_ADMIN_ACCOUNT_MESSAGE, UserService } from '@whale-admin/server-user'
 
 const MESSAGE = '演示环境不允许修改管理员账号或密码'
 
@@ -17,9 +17,6 @@ function createService() {
     deleteMany: jest.fn().mockResolvedValue(undefined),
     findRootUserId: jest.fn(),
   }
-  const accessTokenRepository = {
-    findByValue: jest.fn(),
-  }
   const redis = {
     get: jest.fn().mockResolvedValue(''),
     set: jest.fn().mockResolvedValue('OK'),
@@ -28,11 +25,10 @@ function createService() {
   const service = new UserService(
     redis as any,
     userRepository as any,
-    accessTokenRepository as any,
     {} as any,
   )
 
-  return { service, userRepository, accessTokenRepository, redis }
+  return { service, userRepository, redis }
 }
 
 describe('userService demo admin credentials', () => {

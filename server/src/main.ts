@@ -9,12 +9,13 @@ import { ConfigService } from '@nestjs/config'
 
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 
-import { createAuthExtension, RbacExtension } from '@whale-admin/server-access'
-
+import { createAuthExtension } from '@whale-admin/server-auth'
 import { isDev } from '@whale-admin/server-common/env'
+
 import { createWhaleApp } from '@whale-admin/server-core'
 import { DictExtension } from '@whale-admin/server-dict'
 import { LogExtension } from '@whale-admin/server-log'
+import { RbacExtension } from '@whale-admin/server-rbac'
 import { TodoExtension } from '@whale-admin/server-todo'
 import { useContainer } from 'class-validator'
 import { AppModule } from '~/app.module'

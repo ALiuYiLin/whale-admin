@@ -1,0 +1,123 @@
+import { createHash } from 'node:crypto'
+
+import { Inject, Injectable } from '@nestjs/common'
+import Redis from 'ioredis'
+
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
+import { LoginLogService } from '@whale-admin/server-log'
+
+import { AuthzSnapshotService } from '@whale-admin/server-authorization'
+import { MenuService } from '@whale-admin/server-rbac'
+import { RoleService } from '@whale-admin/server-rbac'
+import { UserService } from '@whale-admin/server-user'
+import {
+  AUTH_SECURITY_OPTIONS,
+  authPasswordVersionKey,
+  authTokenBlacklistKey,
+  authTokenKey,
+  type AuthSecurityOptions,
+} from './auth.ports'
+import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from './types'
+import { TokenService } from './token.service'
+
+const md5 = (value: string) => createHash('md5').update(value).digest('hex')
+
+@Injectable()
+export class AuthService {
+  constructor(
+    @InjectRedis()
+    private readonly cache: Redis,
+    private readonly menuService: MenuService,
+    private readonly roleService: RoleService,
+    private readonly userService: UserService,
+    private readonly snapshot: AuthzSnapshotService,
+    private readonly loginLogService: LoginLogService,
+    private readonly tokenService: TokenService,
+    @Inject(AUTH_SECURITY_OPTIONS)
+    private readonly options: AuthSecurityOptions,
+    @Inject(AUTH_ERROR_FACTORY)
+    private readonly errors: AuthErrorFactory,
+  ) {}
+
+  async validateUser(credential: string, password: string): Promise<any> {
+    const user = await this.userService.findUserByUserName(credential)
+
+    if (!user)
+      throw this.errors.userNotFound()
+
+    const comparePassword = md5(`${password}${user.psalt}`)
+    if (user.password !== comparePassword)
+      throw this.errors.invalidUsernamePassword()
+
+    const { password: _password, ...result } = user
+    return result
+  }
+
+  async login(
+    username: string,
+    password: string,
+    ip: string,
+    ua: string,
+  ): Promise<string> {
+    const user = await this.userService.findUserByUserName(username)
+    if (!user)
+      throw this.errors.invalidUsernamePassword()
+
+    const comparePassword = md5(`${password}${user.psalt}`)
+    if (user.password !== comparePassword)
+      throw this.errors.invalidUsernamePassword()
+
+    const roleIds = await this.roleService.getRoleIdsByUser(user.id)
+    const roles = await this.roleService.getRoleValues(roleIds)
+
+    const token = await this.tokenService.generateAccessToken(user.id, roles)
+
+    await this.cache.set(authTokenKey(user.id), token.accessToken, 'EX', this.options.jwtExpire)
+    await this.cache.set(authPasswordVersionKey(user.id), '1')
+
+    await this.loginLogService.create(user.id, ip, ua)
+
+    return token.accessToken
+  }
+
+  async checkPassword(username: string, password: string): Promise<void> {
+    const user = await this.userService.findUserByUserName(username)
+    if (!user)
+      throw this.errors.userNotFound()
+
+    const comparePassword = md5(`${password}${user.psalt}`)
+    if (user.password !== comparePassword)
+      throw this.errors.invalidUsernamePassword()
+  }
+
+  async resetPassword(username: string, password: string): Promise<void> {
+    const user = await this.userService.findUserByUserName(username)
+    if (!user)
+      throw this.errors.userNotFound()
+
+    await this.userService.forceUpdatePassword(user.id, password)
+  }
+
+  async clearLoginStatus(user: AuthUserInfo, accessToken: string): Promise<void> {
+    const exp = user.exp
+      ? (user.exp - Date.now() / 1000).toFixed(0)
+      : this.options.jwtExpire
+
+    await this.cache.set(authTokenBlacklistKey(accessToken), accessToken, 'EX', Number(exp))
+
+    if (this.options.multiDeviceLogin)
+      await this.tokenService.removeAccessToken(accessToken)
+    else
+      await this.userService.forbidden(user.uid)
+  }
+
+  async getMenus(uid: number): Promise<any> {
+    return this.menuService.getMenus(uid)
+  }
+
+  async getPermissions(uid: number): Promise<string[]> {
+    const roles = await this.roleService.getRoleValuesByUser(uid)
+    return this.snapshot.getEffectivePermissions(roles)
+  }
+}
