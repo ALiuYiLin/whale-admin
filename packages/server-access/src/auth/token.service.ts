@@ -101,19 +101,6 @@ export class TokenService {
     }
   }
 
-  async hasIssuedAccessToken(value: string): Promise<boolean> {
-    if (!value)
-      return false
-
-    try {
-      await this.verifyAccessToken(value)
-      return this.store.existsAccessToken(value)
-    }
-    catch {
-      return false
-    }
-  }
-
   async removeAccessToken(value: string): Promise<void> {
     const accessToken = await this.store.findAccessToken(value)
     if (accessToken) {

@@ -11,7 +11,6 @@ import {
   AUTH_LOGIN_LOG_PORT,
   AUTH_SECURITY_OPTIONS,
   authPasswordVersionKey,
-  authPermissionKey,
   authTokenBlacklistKey,
   authTokenKey,
   type AuthCachePort,
@@ -77,9 +76,6 @@ export class AuthService {
     await this.cache.set(authTokenKey(user.id), token.accessToken, this.options.jwtExpire)
     await this.cache.set(authPasswordVersionKey(user.id), '1')
 
-    const permissions = await this.getPermissions(user.id)
-    await this.setPermissionsCache(user.id, permissions)
-
     await this.loginLogPort.create(user.id, ip, ua)
 
     return token.accessToken
@@ -127,26 +123,5 @@ export class AuthService {
   async getPermissions(uid: number): Promise<string[]> {
     const roles = await this.roleService.getRoleValuesByUser(uid)
     return this.snapshot.getEffectivePermissions(roles)
-  }
-
-  async getPermissionsCache(uid: number): Promise<string[]> {
-    const permissionString = await this.cache.get(authPermissionKey(uid))
-    return permissionString ? JSON.parse(permissionString) : []
-  }
-
-  async setPermissionsCache(uid: number, permissions: string[]): Promise<void> {
-    await this.cache.set(authPermissionKey(uid), JSON.stringify(permissions))
-  }
-
-  async getPasswordVersionByUid(uid: number): Promise<string> {
-    return this.cache.get(authPasswordVersionKey(uid)) as Promise<string>
-  }
-
-  async getRoleValuesByUid(uid: number): Promise<string[]> {
-    return this.roleService.getRoleValuesByUser(uid)
-  }
-
-  async getTokenByUid(uid: number): Promise<string> {
-    return this.cache.get(authTokenKey(uid)) as Promise<string>
   }
 }
