@@ -1,0 +1,23 @@
+{
+  "name": "@whale-admin/server-dict",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.13",
+    "@nestjs/swagger": "^11.1.0",
+    "@nestjs/typeorm": "^11.0.0",
+    "@whale-admin/server-common": "workspace:*",
+    "@whale-admin/server-contracts": "workspace:*",
+    "@whale-admin/server-db-core": "workspace:*",
+    "class-validator": "^0.14.1",
+    "typeorm": "0.3.22"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

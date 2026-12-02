@@ -47,6 +47,8 @@
     "@whale-admin/server-common": "workspace:*",
     "@whale-admin/server-core": "workspace:*",
     "@whale-admin/server-db-core": "workspace:*",
+    "@whale-admin/server-dict": "workspace:*",
+    "@whale-admin/server-log": "workspace:*",
     "@whale-admin/server-todo": "workspace:*",
     "axios": "^1.8.4",
     "cache-manager": "^6.4.2",

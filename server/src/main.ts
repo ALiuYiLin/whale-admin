@@ -12,6 +12,8 @@ import { NestFastifyApplication } from '@nestjs/platform-fastify'
 import { isDev } from '@whale-admin/server-common/env'
 
 import { createWhaleApp } from '@whale-admin/server-core'
+import { createDictExtension } from '@whale-admin/server-dict'
+import { createLogExtension } from '@whale-admin/server-log'
 import { TodoExtension } from '@whale-admin/server-todo'
 import { useContainer } from 'class-validator'
 import { AppModule } from '~/app.module'
@@ -35,6 +37,8 @@ async function bootstrap() {
   })
 
   whale.use(createRbacExtension())
+  whale.use(createLogExtension())
+  whale.use(createDictExtension())
   whale.use(createAuthExtension())
   whale.use(TodoExtension)
 

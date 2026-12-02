@@ -19,10 +19,10 @@ import {
 
 import { isDev } from '@whale-admin/server-common/env'
 import { defineExtension } from '@whale-admin/server-contracts'
+import { LogModule } from '@whale-admin/server-log'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 import { authPortProviders } from '~/modules/auth/auth-port.providers'
 import { authRuntimeProviders } from '~/modules/auth/auth-runtime.providers'
-import { LogModule } from '~/modules/system/log/log.module'
 
 export function createAuthModule() {
   return PackageAuthModule.forRoot({

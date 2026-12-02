@@ -6,15 +6,17 @@
 
 ```text
 packages/
+├── server-common/          # 常量、DTO、异常、工具、分页
 ├── server-contracts/       # 扩展协议、权限定义、Principal
 ├── server-core/            # WhaleApplication / createWhaleApp
-├── server-auth/            # 认证契约、AuthService/TokenService/CaptchaService、JwtStrategy/Guard
-├── server-rbac/            # RequirePermissions、RbacGuard、PermissionService、IAM 同步
-├── server-db-core/         # BaseRepository、迁移定义
+├── server-access/          # auth + rbac
+├── server-dict/            # 字典类型 / 字典项
+├── server-log/             # 登录日志 / 验证码日志
+├── server-db-core/         # BaseRepository、BaseEntity、约束
 ├── server-db-mysql/        # MySQL DatabaseModule 骨架
 ├── server-db-postgres/     # PostgreSQL DatabaseModule 骨架
 ├── server-db-redis/        # Redis 连接模块
-└── server-todo/            # Todo 扩展示例
+└── server-todo/            # Todo 扩展
 ```
 
 后端包统一使用 `@whale-admin/server-*` 前缀，和前端包区分。
@@ -32,6 +34,10 @@ const whale = createWhaleApp({
   nestOptions: { bufferLogs: true, snapshot: true },
 })
 
+whale.use(createRbacExtension())
+whale.use(createLogExtension())
+whale.use(createDictExtension())
+whale.use(createAuthExtension())
 whale.use(TodoExtension)
 
 const app = await whale.create<NestFastifyApplication>()

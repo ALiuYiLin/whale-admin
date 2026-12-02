@@ -19,6 +19,8 @@ flowchart TB
   subgraph Modules["同级应用模块"]
     Auth["auth<br/>/api/auth/*<br/>登录 + JWT + 权限守卫"]
     Rbac["rbac<br/>/api/rbac/*<br/>用户 / 角色 / 部门 / 角色权限"]
+    Dict["dict<br/>/api/dict/*<br/>字典类型 / 字典项"]
+    Log["log<br/>/api/log/*<br/>登录日志 / 验证码日志"]
     Todo["todo<br/>/api/todo/*<br/>list / create / update / delete"]
     Blog["blog ...<br/>其他业务模块"]
   end
@@ -31,12 +33,16 @@ flowchart TB
 
   Bootstrap --> Auth
   Bootstrap --> Rbac
+  Bootstrap --> Dict
+  Bootstrap --> Log
   Bootstrap --> Todo
   Bootstrap --> Blog
 
   Auth --> Rbac
   Rbac --> Auth
   Todo --> Auth
+  Dict --> Shared
+  Log --> Shared
 
   Auth --> Shared
   Rbac --> Shared
@@ -59,6 +65,8 @@ flowchart TB
 | --- | --- | --- |
 | `auth` | `/api/auth/login`、`/api/auth/logout`、`/api/auth/captcha` | 登录、Token、认证 Guard、`@RequirePermission` 执行 |
 | `rbac` | `/api/rbac/users`、`/api/rbac/roles`、`/api/rbac/depts`、`/api/rbac/permissions` | 用户、角色、部门、角色权限管理 |
+| `dict` | `/api/dict/types`、`/api/dict/items` | 字典类型、字典项管理 |
+| `log` | `/api/log/login/list`、`/api/log/captcha/list` | 登录日志、验证码日志查询 |
 | `todo` | `/api/todo`、`/api/todo/:id` | Todo 业务 API 与权限声明 |
 | `blog` | `/api/blog/posts` | 博客业务 API 与权限声明 |
 
@@ -189,6 +197,8 @@ const whale = createWhaleApp({
 })
 
 whale.use(createRbacExtension())
+whale.use(createLogExtension())
+whale.use(createDictExtension())
 whale.use(createAuthExtension())
 whale.use(TodoExtension)
 

@@ -14,10 +14,9 @@ import {
 } from '@whale-admin/server-access'
 
 import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+import { CaptchaLogService, LoginLogService } from '@whale-admin/server-log'
 import Redis from 'ioredis'
 import { MailerService } from '~/core/mailer/mailer.service'
-import { CaptchaLogService } from '~/modules/system/log/services/captcha-log.service'
-import { LoginLogService } from '~/modules/system/log/services/login-log.service'
 
 export const authPortProviders: Provider[] = [
   {
