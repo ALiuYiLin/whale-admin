@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Post, Put, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
-import { AuthUser, definePermission, Perm } from '@whale-admin/server-auth'
+import { AuthUser, definePermission, Perm } from '@whale-admin/server-access'
 import { ErrorEnum } from '~/common/constants/error-code.constant'
 import { ApiResult } from '~/common/decorators/api-result.decorator'
 import { IdParam } from '~/common/decorators/id-param.decorator'

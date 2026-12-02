@@ -8,7 +8,7 @@ import {
   Patch,
   Post,
 } from '@nestjs/common'
-import { RequirePermissions } from '@whale-admin/server-rbac'
+import { RequirePermissions } from '@whale-admin/server-contracts'
 
 import { TODO_PERMISSIONS } from './permissions'
 import { ExtensionTodoService } from './service'

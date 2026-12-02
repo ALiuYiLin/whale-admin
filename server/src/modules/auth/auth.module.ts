@@ -7,8 +7,9 @@ import {
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
   AuthModule as PackageAuthModule,
-} from '@whale-admin/server-auth'
-import { RBAC_CHECKER, RBAC_ERROR_FACTORY } from '@whale-admin/server-rbac'
+  RBAC_CHECKER,
+  RBAC_ERROR_FACTORY,
+} from '@whale-admin/server-access'
 
 import { isDev } from '~/config/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'

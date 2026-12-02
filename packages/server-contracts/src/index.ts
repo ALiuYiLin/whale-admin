@@ -46,3 +46,4 @@ export function defineExtension<T extends WhaleExtension>(extension: T): T {
 }
 
 export const WHALE_EXTENSIONS = Symbol('WHALE_EXTENSIONS')
+export * from './access'

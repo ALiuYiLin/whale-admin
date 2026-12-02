@@ -1,6 +1,6 @@
 import type { MenuDto, MenuQueryDto, MenuUpdateDto } from '../dto/menu.dto'
 import { Injectable } from '@nestjs/common'
-import { PermissionService } from '@whale-admin/server-rbac'
+import { PermissionService } from '@whale-admin/server-access'
 
 import Redis from 'ioredis'
 

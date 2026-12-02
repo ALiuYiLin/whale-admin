@@ -1,13 +1,8 @@
-export type AuthAudience = 'admin' | 'client'
+import type { AccessAudience } from '@whale-admin/server-contracts'
 
-export interface AuthUserInfo {
-  uid: number
-  pv?: number
-  roles?: string[]
-  aud?: AuthAudience
-  exp?: number
-  iat?: number
-}
+export type AuthAudience = AccessAudience
+
+export type { AuthUserInfo } from '@whale-admin/server-contracts'
 
 export interface AuthStrategyOptions {
   secret: string

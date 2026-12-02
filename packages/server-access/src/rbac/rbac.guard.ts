@@ -11,7 +11,7 @@ import {
   PERMISSION_KEY,
   PUBLIC_KEY,
   Roles,
-} from '@whale-admin/server-auth'
+} from '@whale-admin/server-contracts'
 
 import {
   RBAC_CHECKER,

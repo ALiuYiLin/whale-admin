@@ -9,7 +9,7 @@ import {
   Query,
 } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
-import { definePermission, Perm } from '@whale-admin/server-auth'
+import { definePermission, Perm } from '@whale-admin/server-access'
 
 import { flattenDeep } from 'lodash'
 import { ApiResult } from '~/common/decorators/api-result.decorator'

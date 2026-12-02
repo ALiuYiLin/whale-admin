@@ -1,9 +1,9 @@
-import type { AccountUpdateDto, PasswordUpdateDto, RegisterDto } from '@whale-admin/server-auth'
+import type { AccountUpdateDto, PasswordUpdateDto, RegisterDto } from '@whale-admin/server-access'
 import type { UserDto, UserQueryDto, UserUpdateDto } from '../dto/user.dto'
 
 import type { Pagination } from '~/shared/pagination/pagination'
 import { BadRequestException, Injectable } from '@nestjs/common'
-import { AccessTokenRepository } from '@whale-admin/server-auth'
+import { AccessTokenRepository } from '@whale-admin/server-access'
 import Redis from 'ioredis'
 
 import { isEmpty, isNil } from 'lodash'

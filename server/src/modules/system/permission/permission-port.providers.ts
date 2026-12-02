@@ -1,5 +1,5 @@
 import type { Provider } from '@nestjs/common'
-import { RBAC_MENU_PORT, RBAC_ROLE_PORT } from '@whale-admin/server-rbac'
+import { RBAC_MENU_PORT, RBAC_ROLE_PORT } from '@whale-admin/server-access'
 
 import { DataSource, In } from 'typeorm'
 

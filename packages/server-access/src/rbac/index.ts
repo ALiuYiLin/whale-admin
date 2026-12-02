@@ -1,4 +1,4 @@
-export { PERMISSION_KEY, Perm as RequirePermissions } from '@whale-admin/server-auth'
+export { RequirePermissions } from '@whale-admin/server-contracts'
 export * from './types'
 export * from './rbac.guard'
 

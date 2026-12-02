@@ -1,6 +1,6 @@
 import { applyDecorators, SetMetadata } from '@nestjs/common'
 
-import { RESOURCE_KEY } from '@whale-admin/server-auth'
+import { RESOURCE_KEY } from '@whale-admin/server-access'
 
 import { ObjectLiteral, ObjectType, Repository } from 'typeorm'
 

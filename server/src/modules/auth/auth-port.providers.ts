@@ -15,7 +15,7 @@ import {
   AUTH_TOKEN_STORE_PORT,
   AUTH_USER_PORT,
   RefreshTokenRepository,
-} from '@whale-admin/server-auth'
+} from '@whale-admin/server-access'
 
 import Redis from 'ioredis'
 import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'

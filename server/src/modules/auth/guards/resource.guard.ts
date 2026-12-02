@@ -1,6 +1,6 @@
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
-import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '@whale-admin/server-auth'
+import { PUBLIC_KEY, RESOURCE_KEY, Roles } from '@whale-admin/server-access'
 
 import { FastifyRequest } from 'fastify'
 

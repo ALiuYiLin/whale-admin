@@ -7,9 +7,7 @@ import { ConfigModule } from '@nestjs/config'
 import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core'
 import { ThrottlerGuard } from '@nestjs/throttler'
 
-import { JwtAuthGuard } from '@whale-admin/server-auth'
-
-import { PermissionModule, RbacGuard } from '@whale-admin/server-rbac'
+import { JwtAuthGuard, PermissionModule, RbacGuard } from '@whale-admin/server-access'
 import { ClsModule } from 'nestjs-cls'
 import { AllExceptionsFilter } from '~/common/filters/any-exception.filter'
 

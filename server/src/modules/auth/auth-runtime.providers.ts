@@ -8,9 +8,10 @@ import {
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
   AuthService,
+  RBAC_CHECKER,
+  RBAC_ERROR_FACTORY,
   TokenService,
-} from '@whale-admin/server-auth'
-import { RBAC_CHECKER, RBAC_ERROR_FACTORY } from '@whale-admin/server-rbac'
+} from '@whale-admin/server-access'
 
 import Redis from 'ioredis'
 import { ErrorEnum } from '~/common/constants/error-code.constant'

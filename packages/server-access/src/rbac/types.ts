@@ -1,4 +1,4 @@
-import { PERMISSION_KEY, Perm as PermissionDecorator } from '@whale-admin/server-auth'
+import { PERMISSION_KEY, Perm as PermissionDecorator } from '@whale-admin/server-contracts'
 
 /** 权限元数据 key（与 server-auth 的 Perm 共用） */
 export { PERMISSION_KEY }
