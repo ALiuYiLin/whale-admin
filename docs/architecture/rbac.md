@@ -4,22 +4,65 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 权限模块 rbac
 
-`@whale-admin/server-access/rbac` 是**同级应用模块**，负责“你能做什么”，并管理用户、角色、部门、角色权限。
+`rbac` 位于：
+
+```text
+packages/server-access/src/rbac
+```
+
+它是 `server-access` 包内的一个应用模块，负责“你能做什么”，管理用户、角色、部门、菜单和角色权限。
 
 ## 0. 模块定位
 
-- 拥有 `/api/rbac/users`、`/api/rbac/roles`、`/api/rbac/depts`、`/api/rbac/permissions` 等 API；
-- 负责用户管理、角色管理、部门管理、角色权限管理；
-- 受保护接口使用 auth 的 `JwtAuthGuard`、`@RequirePermission`；
-- 为 auth 提供角色/权限查询；
-- 与 auth 同级、可以相互依赖。
+- 拥有 `/api/rbac/users`、`/api/rbac/roles`、`/api/rbac/depts`、`/api/rbac/menus`、`/api/rbac/permissions`；
+- 负责用户管理、角色管理、部门管理、菜单导航、角色权限关系；
+- 为 auth 提供 `UserService`、`RoleService`、`MenuService`；
+- 受保护接口使用 `@RequirePermission`；
+- 全局 Guard 由 AuthExtension 注册，rbac 不 import auth 的 Guard 实现。
+
+## 1. 目录结构
 
 ```text
-rbac 负责：用户 / 角色 / 部门 / 角色权限
-auth 负责：登录 / 当前用户 / Guard
+packages/server-access/src/rbac/
+├── user/
+├── role/
+├── dept/
+├── menu/
+├── param-config/
+├── controllers/permission.controller.ts
+├── entities/
+│   ├── iam-permission.entity.ts
+│   └── iam-role-permission.entity.ts
+├── permission.service.ts
+├── permission-sync.service.ts
+├── permission.module.ts
+├── rbac.guard.ts
+├── rbac.ports.ts
+└── shared/permission/
 ```
 
-## 1. 数据模型
+宿主侧：
+
+```text
+server/src/modules/access/permission/
+├── rbac.module.ts              # RbacHttpModule
+├── permission.extension.ts     # createRbacExtension
+└── permission-port.providers.ts
+```
+
+## 2. API
+
+| 方法 | 新路径 | 兼容路径 |
+| --- | --- | --- |
+| GET | `/api/rbac/users` | `/api/system/users` |
+| GET | `/api/rbac/roles` | `/api/system/roles` |
+| GET | `/api/rbac/depts` | `/api/system/depts` |
+| GET | `/api/rbac/menus` | `/api/system/menus` |
+| GET | `/api/rbac/permissions` | `/api/system/permissions` |
+
+`RbacHttpModule` 负责把用户/角色/部门/菜单/参数配置模块接起来；`PermissionModule` 由 `createRbacExtension()` 注册为全局模块。
+
+## 3. 数据模型
 
 :::mermaid
 erDiagram
@@ -31,13 +74,14 @@ erDiagram
   SYS_MENU ||--o{ SYS_ROLE_MENUS : visible
 :::
 
-关键变化：
+关键点：
 
 - `sys_menu` 只负责后台导航和权限选择 UI；
-- 授权事实落到 `iam_role_permission`；
-- 接口权限判断不再从菜单反查。
+- 授权事实落在 `iam_role_permission`；
+- 接口权限判断不再从菜单反查；
+- `iam_permission` 是权限码定义表，包含 `audience` 和 `source`。
 
-## 2. 权限解析
+## 4. 权限解析
 
 :::mermaid
 flowchart LR
@@ -50,16 +94,15 @@ flowchart LR
 
 管理员角色直接拥有全部权限；普通角色只拥有 `iam_role_permission` 中绑定的权限。
 
-## 3. 模块组成
+## 5. 模块组成
 
 :::mermaid
 flowchart LR
-  Controller["User / Role / Dept / Permission Controllers"] --> Service["PermissionService"]
-  Service --> Repo["IamPermissionRepository"]
-  Repo --> IamPerm["iam_permission"]
-  Repo --> IamRolePerm["iam_role_permission"]
+  Controller["User / Role / Dept / Menu / Permission Controllers"] --> Service["各领域 Service"]
+  Service --> Repo["Repository"]
+  Repo --> DB["sys_* / iam_*"]
 
-  Sync["PermissionSyncService"] --> Service
+  Sync["PermissionSyncService"] --> PermissionService["PermissionService"]
   Sync --> Extensions["WHALE_EXTENSIONS"]
   Sync --> MenuPort["RBAC_MENU_PORT"]
   Sync --> RolePort["RBAC_ROLE_PORT"]
@@ -68,7 +111,15 @@ flowchart LR
   Guard --> Errors["RBAC_ERROR_FACTORY"]
 :::
 
-## 4. 启动同步
+`PermissionModule` 内部注册：
+
+- `PermissionController`；
+- `PermissionService`；
+- `PermissionSyncService`；
+- IAM Entity / Repository；
+- `permissionPortProviders` 提供 `RBAC_MENU_PORT`、`RBAC_ROLE_PORT`。
+
+## 6. 启动同步
 
 :::mermaid
 sequenceDiagram
@@ -94,7 +145,7 @@ sequenceDiagram
 - 角色创建 / 更新；
 - 菜单创建 / 更新 / 删除。
 
-## 5. 授权流程
+## 7. 授权流程
 
 :::mermaid
 flowchart TD
@@ -107,7 +158,7 @@ flowchart TD
   User -- 是 --> Roles["读取数据库角色"]
   Roles --> AllowAnon{"AllowAnon?"}
   AllowAnon -- 是 --> Allow
-  AllowAnon -- 否 --> Meta{"@RequirePermissions?"}
+  AllowAnon -- 否 --> Meta{"@RequirePermission?"}
   Meta -- 否 --> Allow
   Meta -- 是 --> Admin{"admin 角色?"}
   Admin -- 是 --> Allow
@@ -117,69 +168,55 @@ flowchart TD
   Check -- 否 --> Forbidden["1102 无权限"]
 :::
 
-## 6. 模块注册
+## 8. 注册方式
+
+`RbacHttpModule` 在 AppModule 中注册业务路由：
 
 ```ts
-PermissionModule.forRoot({
-  providers: permissionPortProviders,
+@Module({
+  imports: [UserModule, RoleModule, MenuModule, DeptModule, ParamConfigModule],
 })
+export class RbacHttpModule {}
 ```
 
-包内注册：
-
-- `PermissionController`；
-- `PermissionService`；
-- `PermissionSyncService`；
-- IAM Entity / Repository；
-- `RbacGuard` 所需的 `RBAC_CHECKER`、`RBAC_ERROR_FACTORY` 由宿主 providers 提供。
-
-## 7. 扩展权限示例
-
-Todo 扩展声明：
+`PermissionModule` 通过扩展注册：
 
 ```ts
-permissions: [
-  {
-    code: 'extension:todo:list',
-    name: 'Todo 扩展示例列表',
-    group: 'extension',
-    audience: 'admin',
-  },
-]
-```
-
-接口使用：
-
-```ts
-@Get()
-@RequirePermissions(TODO_PERMISSIONS.LIST)
-list() {
-  return this.service.list()
+export function createRbacExtension() {
+  return defineExtension({
+    name: 'rbac',
+    module: PermissionModule.forRoot({
+      providers: permissionPortProviders,
+    }),
+  })
 }
 ```
 
-角色授权后：
+`main.ts`：
 
-```text
-iam_role_permission
-  role_id = 2
-  permission_id = extension:todo:list 对应 ID
+```ts
+whale.use(createRbacExtension())
 ```
 
-## 8. 与 auth 的关系
+## 9. 与 auth 的关系
 
 :::mermaid
 flowchart LR
-  Rbac["rbac<br/>用户 / 角色 / 部门 / 角色权限"]
-  Auth["auth<br/>登录 / Guard / RequirePermission"]
+  Auth["auth<br/>登录 / Token / Guard"]
+  Rbac["rbac<br/>用户 / 角色 / 部门 / 权限"]
+  Contracts["server-contracts<br/>RequirePermission / Principal"]
 
-  Rbac -- "受保护接口需要当前用户" --> Auth
-  Auth -- "权限判断需要角色/权限" --> Rbac
+  Auth -- "UserService / RoleService / MenuService" --> Rbac
+  Rbac -- "权限装饰器 / 类型" --> Contracts
+  Auth -- "注册全局 Guard" --> Rbac
 :::
 
-两者可以互相依赖，因为它们属于同一个认证授权域，而不是上下层。
+- auth 依赖 rbac 的查询服务；
+- rbac 使用 contracts 的权限装饰器；
+- rbac 不需要 import auth 实现；
+- 两者在同一个 `server-access` 包内，避免包级循环。
 
-## 9. 角色菜单与扩展权限
+## 10. 角色菜单与扩展权限
 
 角色权限由两部分合并：
 
@@ -201,9 +238,10 @@ PermissionService.syncRolePermissions(
 
 菜单变更不会清空扩展授权；显式传 `extraPermissionIds: []` 才会清空。
 
-## 10. 设计边界
+## 11. 设计边界
 
-- rbac 包不直接依赖 `MenuEntity` / `RoleEntity`；
-- 通过 `RBAC_MENU_PORT` / `RBAC_ROLE_PORT` 查询宿主数据；
+- rbac 拥有用户、角色、部门、菜单、权限；
+- `param-config` 暂时随 rbac 放在同一包内，后续可拆为独立系统模块；
 - 后台角色表单仍用 `menuIds` 管理导航；
-- 扩展权限使用独立的 `extraPermissionIds` 授权。
+- 扩展权限使用独立的 `extraPermissionIds` 授权；
+- 兼容路径 `/api/system/*` 在过渡期保留。

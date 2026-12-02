@@ -4,231 +4,195 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 认证模块 auth
 
-`@whale-admin/server-access/auth` 是**同级应用模块**，不是位于其他模块之上的“应用层”。它负责“你是谁”：登录、Token、验证码、JWT 认证和接口权限守卫。
+`auth` 位于：
+
+```text
+packages/server-access/src/auth
+```
+
+它是 `server-access` 包内的一个应用模块，负责“你是谁”：登录、Token、验证码、JWT 认证和接口权限守卫。
 
 ## 0. 模块定位
 
-- 拥有 `/api/auth/*`、`/api/account/*` 等认证相关 API；
-- 拥有 `JwtAuthGuard`、`@Public`、`@AllowAnon`、`@RequirePermission`；
-- 权限判断依赖 RBAC 模块；
-- 用户、角色、部门、角色权限的 CRUD 属于 RBAC 模块，不属于 auth；
-- RBAC 的受保护接口又依赖 auth 的当前用户和 Guard。
+- 拥有 `/api/auth/*`、`/api/account/*`；
+- 拥有 `JwtAuthGuard`、`RbacGuard`、`@Public`、`@AllowAnon`、`@RequirePermission` 的运行时执行；
+- 直接依赖 `rbac` 的 `UserService`、`RoleService`、`MenuService`；
+- 不负责用户 CRUD、角色、菜单，这些在 `rbac`；
+- 不再保留用户/账户/角色/菜单领域端口。
 
-也就是：
+## 1. 目录结构
 
 ```text
-auth 负责：登录 + 当前用户 + Guard
-rbac 负责：用户 / 角色 / 部门 / 角色权限
+packages/server-access/src/auth/
+├── auth.module.ts
+├── auth.service.ts
+├── auth.ports.ts
+├── captcha.service.ts
+├── token.service.ts
+├── jwt-auth.guard.ts
+├── jwt.strategy.ts
+├── controllers/
+│   ├── auth.controller.ts
+│   ├── account.controller.ts
+│   └── captcha.controller.ts
+├── dto/
+├── entities/
+│   ├── access-token.entity.ts
+│   └── refresh-token.entity.ts
+├── repositories/
+│   ├── access-token.repository.ts
+│   └── refresh-token.repository.ts
+└── decorators/
 ```
 
-两者互相依赖，但同属认证授权域。
+宿主编排：
 
-## 1. 模块组成
+```text
+server/src/modules/access/auth/
+├── auth.module.ts              # createAuthExtension
+├── auth-port.providers.ts      # 基础设施端口适配
+└── auth-runtime.providers.ts   # JWT / Guard 运行时
+```
 
-:::mermaid
-flowchart LR
-  subgraph API["认证 API"]
-    AuthC["AuthController"]
-    AccountC["AccountController"]
-    CaptchaC["CaptchaController"]
-    EmailC["EmailController"]
-  end
+## 2. API
 
-  subgraph Service["认证服务"]
-    AuthS["AuthService"]
-    TokenS["TokenService"]
-    CaptchaS["CaptchaService"]
-  end
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| POST | `/api/auth/login` | 账号密码登录 |
+| POST | `/api/auth/register` | 注册 |
+| GET | `/api/auth/captcha/img` | 图片验证码 |
+| GET | `/api/account/profile` | 当前用户资料 |
+| GET | `/api/account/menus` | 当前用户菜单 |
+| GET | `/api/account/permissions` | 当前用户权限码 |
+| PUT | `/api/account/update` | 更新账户资料 |
+| POST | `/api/account/password` | 修改密码 |
+| GET | `/api/account/logout` | 登出 |
 
-  subgraph Runtime["运行时"]
-    Strategy["JwtStrategy"]
-    Guard["JwtAuthGuard"]
-  end
+邮件验证码相关接口与 `MailerModule` 已移除。
 
-  subgraph Ports["领域端口"]
-    UserPort["AUTH_USER_PORT"]
-    RolePort["AUTH_ROLE_PORT"]
-    MenuPort["AUTH_MENU_PORT"]
-    LogPort["AUTH_LOGIN_LOG_PORT"]
-    CachePort["AUTH_CACHE_PORT"]
-    TokenStore["AUTH_TOKEN_STORE_PORT"]
-    AccountPort["AUTH_ACCOUNT_PORT"]
-  end
+## 3. 直接依赖 RBAC
 
-  AuthC --> AuthS
-  AuthC --> CaptchaS
-  AccountC --> AuthS
-  AccountC --> AccountPort
-  CaptchaC --> CachePort
-  EmailC --> MailPort
-
-  AuthS --> TokenS
-  AuthS --> UserPort
-  AuthS --> RolePort
-  AuthS --> MenuPort
-  AuthS --> LogPort
-  AuthS --> CachePort
-  TokenS --> TokenStore
-  Strategy --> UserPort
-  Strategy --> RolePort
-  Guard --> CachePort
-:::
-
-## 2. 模块注册
+`AuthService` 直接注入：
 
 ```ts
-AuthModule.forRoot({
-  imports: [
-    JwtModule.registerAsync(...),
-    UserModule,
-    RoleModule,
-    MenuModule,
-    LogModule,
-  ],
-  providers: [
-    ...authRuntimeProviders,
-    ...authPortProviders,
-  ],
-  exports: [
-    AUTH_STRATEGY_OPTIONS,
-    AUTH_GUARD_RUNTIME,
-    RBAC_CHECKER,
-  ],
-})
+constructor(
+  private readonly userService: UserService,
+  private readonly roleService: RoleService,
+  private readonly menuService: MenuService,
+  private readonly tokenService: TokenService,
+  ...
+) {}
 ```
 
-`AuthModule` 内部会注册：
+登录时：
 
-- 4 个 Controller；
-- `AuthService` / `TokenService` / `CaptchaService`；
-- `JwtStrategy`；
-- access/refresh token Entity 与 Repository。
+```text
+UserService.findUserByUserName
+  -> RoleService.getRoleIdsByUser
+  -> RoleService.getRoleValues
+  -> TokenService.generateAccessToken
+  -> MenuService.getPermissions
+  -> 写入权限缓存
+  -> LoginLogService.create
+```
 
-## 3. 登录流程
+`TokenService` 也需要 `RoleService` 来刷新角色。
 
-:::mermaid
-sequenceDiagram
-  participant U as 用户
-  participant API as AuthController
-  participant Captcha as CaptchaService
-  participant Auth as AuthService
-  participant User as AuthUserPort
-  participant Role as AuthRolePort
-  participant Token as TokenService
-  participant Cache as Redis
+## 4. 端口边界
 
-  U->>API: username / password / captcha
-  API->>Captcha: checkImgCaptcha()
-  Captcha->>Cache: 读取并删除验证码
-  API->>Auth: login()
-  Auth->>User: findByUsername()
-  Auth->>Auth: md5(password + psalt)
-  Auth->>Role: 角色 ID / 角色值
-  Auth->>Token: generateAccessToken()
-  Token-->>Auth: accessToken + refreshToken
-  Auth->>Cache: token / pv / permissions
-  Auth-->>API: accessToken
-  API-->>U: { token }
-:::
+领域端口已经删除。auth 只保留基础设施端口：
 
-## 4. Token 与 Audience
+| 端口 | 用途 | 适配器 |
+| --- | --- | --- |
+| `AUTH_LOGIN_LOG_PORT` | 登录日志 | `LoginLogService` |
+| `AUTH_CAPTCHA_LOG_PORT` | 验证码日志 | `CaptchaLogService` |
+| `AUTH_CACHE_PORT` | Redis 缓存 | ioredis |
+| `AUTH_TOKEN_STORE_PORT` | access/refresh token 存储 | Token Repository |
 
-JWT payload：
+另有运行时 token：
 
-```json
-{
-  "uid": 1,
-  "pv": 1,
-  "roles": ["admin"],
-  "aud": "admin",
-  "iat": 1760000000,
-  "exp": 1760086400
+```text
+AUTH_STRATEGY_OPTIONS
+AUTH_PRINCIPAL_READER
+AUTH_GUARD_RUNTIME
+AUTH_ERROR_FACTORY
+AUTH_SECURITY_OPTIONS
+```
+
+这些不是领域端口，而是 auth 模块的运行时配置/策略。
+
+## 5. AuthExtension
+
+宿主编排文件：
+
+```ts
+// server/src/modules/access/auth/auth.module.ts
+export function createAuthExtension() {
+  return defineExtension({
+    name: 'auth',
+    module: createAuthModule(),
+  })
 }
 ```
 
+`createAuthModule()` 内注册：
+
+```ts
+providers: [
+  ...authRuntimeProviders,
+  ...authPortProviders,
+  { provide: APP_GUARD, useClass: JwtAuthGuard },
+  { provide: APP_GUARD, useClass: RbacGuard },
+]
+```
+
+全局 Guard 由 AuthExtension 自己携带，所以 `AppModule` 不再注册 `JwtAuthGuard` / `RbacGuard`。
+
+## 6. 登录流程
+
 :::mermaid
-flowchart TD
-  Token["JWT access token"] --> Strategy["JwtStrategy.validate"]
-  Strategy --> CheckAud{"aud === AUTH_AUDIENCE?"}
-  CheckAud -- 否 --> Reject["1101 登录无效"]
-  CheckAud -- 是 --> User["AuthPrincipalReader<br/>用户存在且启用"]
-  User --> Roles["按 audience 查询角色"]
-  Roles --> Guard["JwtAuthGuard<br/>黑名单 / pv / 单端登录"]
+sequenceDiagram
+  participant C as Client
+  participant AC as AuthController
+  participant AS as AuthService
+  participant US as UserService
+  participant RS as RoleService
+  participant MS as MenuService
+  participant TS as TokenService
+  participant R as Redis
+  participant L as LoginLogService
+
+  C->>AC: POST /api/auth/login
+  AC->>AS: login(username, password, ip, ua)
+  AS->>US: findUserByUserName
+  US-->>AS: user
+  AS->>RS: getRoleIdsByUser / getRoleValues
+  AS->>TS: generateAccessToken(uid, roles)
+  AS->>R: 缓存 token / 密码版本
+  AS->>MS: getPermissions(uid, audience)
+  AS->>R: 缓存权限
+  AS->>L: create(uid, ip, ua)
+  AS-->>AC: accessToken
+  AC-->>C: 200
 :::
 
-`AUTH_AUDIENCE`：
+## 7. JWT 与 audience
+
+配置：
 
 ```ini
 AUTH_AUDIENCE = admin
 ```
 
-未来客户端应用设置 `AUTH_AUDIENCE=client`，同一套 auth 包即可服务客户端。
+- 登录签发的 JWT 包含 `aud`；
+- `JwtStrategy` 校验 `payload.aud === AUTH_AUDIENCE`；
+- 非当前端 token 返回 `1101`；
+- 权限查询使用 `iam_permission.audience` 过滤；
+- 同一个 auth 模块可以服务 `admin` 或 `client`，通过配置切换。
 
-## 5. 认证端口
+## 8. 边界
 
-| 端口 | 作用 | server 适配 |
-| --- | --- | --- |
-| `AUTH_USER_PORT` | 用户查询、改密、禁用 | `UserService` |
-| `AUTH_ROLE_PORT` | 用户角色 | `RoleService` |
-| `AUTH_MENU_PORT` | 菜单、权限查询 | `MenuService` |
-| `AUTH_LOGIN_LOG_PORT` | 登录日志 | `LoginLogService` |
-| `AUTH_CAPTCHA_LOG_PORT` | 验证码日志 | `CaptchaLogService` |
-| `AUTH_CACHE_PORT` | Redis 缓存 | ioredis |
-| `AUTH_TOKEN_STORE_PORT` | access/refresh token 存储 | Token Repository |
-| `AUTH_ACCOUNT_PORT` | 账户资料、注册、改密 | `UserService` |
-
-适配器示例：
-
-```ts
-{
-  provide: AUTH_USER_PORT,
-  inject: [UserService],
-  useFactory: (userService: UserService) => ({
-    findByUsername: username => userService.findUserByUserName(username),
-    findById: uid => userService.findUserById(uid),
-    forceUpdatePassword: (uid, password) =>
-      userService.forceUpdatePassword(uid, password),
-    forbidden: (uid, token) => userService.forbidden(uid, token),
-  }),
-}
-```
-
-## 6. 运行时 Token 存储
-
-`TokenService` 不直接依赖 TypeORM，而是依赖：
-
-```ts
-AUTH_TOKEN_STORE_PORT
-```
-
-server 适配到：
-
-```text
-AccessTokenRepository
-RefreshTokenRepository
-```
-
-因此包内可以独立维护 token 过期、刷新、撤销逻辑，而持久化仍由宿主决定。
-
-## 7. 与 rbac 的关系
-
-:::mermaid
-flowchart LR
-  Auth["auth<br/>登录 / Guard / RequirePermission"]
-  Rbac["rbac<br/>用户 / 角色 / 部门 / 角色权限"]
-
-  Auth -- "调用权限判断" --> Rbac
-  Rbac -- "使用当前用户 / Guard" --> Auth
-:::
-
-- auth 不负责用户 CRUD；
-- rbac 不负责登录和 Token；
-- 两者通过模块组合形成完整的认证授权能力；
-- 在物理包层面如果有循环，使用 `contracts` 或运行时组合解决，不额外造一层“应用层”。
-
-## 8. 设计边界
-
-- `server-auth` 不负责用户 CRUD、角色、菜单；
-- 用户、角色、菜单通过 Port 注入；
-- 认证 API 在包内，server 只提供适配器和模块组装；
-- `ResourceGuard` 属于具体业务数据权限，仍在 server。
+- auth 不负责用户 CRUD、角色、菜单；
+- auth 不直接依赖 server 的私有领域端口；
+- auth 与 rbac 在同一个 `server-access` 包内，避免包级循环；
+- 其他模块只依赖 `server-contracts` 的权限装饰器和类型，不 import auth 实现。

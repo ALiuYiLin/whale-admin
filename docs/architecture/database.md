@@ -15,15 +15,17 @@ flowchart TB
   DbCore --> Postgres["server-db-postgres"]
   App --> Redis["server-db-redis"]
 
-  Auth["server-auth"] --> DbCore
+  Access["server-access<br/>auth + rbac"] --> DbCore
   Todo["server-todo"] --> DbCore
+  Dict["server-dict"] --> DbCore
+  Log["server-log"] --> DbCore
 :::
 
 ## 2. 包职责
 
 | 包 | 职责 |
 | --- | --- |
-| `server-db-core` | `BaseRepository`、迁移定义、数据库适配接口 |
+| `server-db-core` | `BaseEntity`、`BaseRepository`、唯一性约束、数据库适配接口 |
 | `server-db-mysql` | `MysqlDatabaseModule.forRoot()` |
 | `server-db-postgres` | `PostgresDatabaseModule.forRoot()` |
 | `server-db-redis` | `RedisDatabaseModule.forRoot()`、`REDIS_CLIENT` |

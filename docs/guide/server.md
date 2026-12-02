@@ -35,53 +35,104 @@
 ```text
 server/
 ├── src/
-│   ├── config/         # 配置（app/database/redis/security/swagger/mailer）+ env 校验
-│   ├── common/         # 纯框架能力：adapters/constants/decorators/exceptions/filters/interceptors/middlewares/pipes/utils
-│   ├── core/           # 基础设施：database/cache/logger/mailer/queue/event/http-client/helper
-│   ├── shared/         # 业务共享：pagination/permission
-│   ├── common/dto/     # 通用 DTO（Pager/Operator）
-│   ├── modules/        # auth / system / todo 等业务模块
-│   │   └── <module>/   # entities / models / dto / controllers / services / repositories
-│   └── main.ts
+│   ├── config/         # app/database/redis/security/swagger + env 校验
+│   ├── common/         # 框架适配：adapters/filters/interceptors/middlewares
+│   ├── core/           # 基础设施：database/cache/logger/http-client
+│   ├── modules/
+│   │   ├── access/
+│   │   │   ├── auth/       # createAuthExtension、JWT/Guard 运行时
+│   │   │   └── permission/ # createRbacExtension、RbacHttpModule、权限端口
+│   │   └── health/
+│   └── main.ts         # 组合根：whale.use(...)
 ├── deploy/sql/         # 数据库初始化 SQL（手动导入）
 ├── test/               # 测试（unit/ 镜像 src 结构）
 ├── scripts/            # genEnvTypes
 └── .env*               # 环境变量模板与本地配置
 ```
 
-## 目录约定
-
-### 分层
+大部分业务代码已经下沉到 `packages/`：
 
 ```text
-src/
-├── config/             # 配置 + 启动时 env 校验（config/validation.ts，zod）
-├── common/             # 跨业务、无业务语义的框架能力
-│   └── dto/            # PagerDto / OperatorDto
-├── core/               # 基础设施，供所有模块注入
-│   ├── database/       # TypeORM 模块、约束、BaseRepository、entities/base.entity.ts
-│   ├── cache/          # Redis / CacheService / PubSub
-│   ├── logger/         # stdout（ConsoleLogger）
-│   ├── http-client/    # HttpModule 封装
-│   └── core.module.ts
-├── shared/             # 带业务语义的共享能力（pagination/permission）
-└── modules/<module>/
-    ├── entities/       # 该模块的 @Entity
-    ├── models/         # 该模块的 Swagger / 响应模型
-    ├── dto/            # 该模块的请求/响应 DTO
-    ├── controllers/    # 只收参数、调用 service
-    ├── services/       # 业务逻辑
-    ├── repositories/   # 所有 ORM / SQL 查询
-    └── x.module.ts
+packages/server-common
+packages/server-contracts
+packages/server-core
+packages/server-access
+packages/server-dict
+packages/server-log
+packages/server-todo
+packages/server-db-*
 ```
 
-- 实体、模型、DTO 都跟随业务模块；`base.entity.ts` 在 `core/database/entities/`，通用 Pager/Operator DTO 在 `common/dto/`，通用响应模型在 `common/models/`；
-- TypeORM 的实体加载规则是 `dist/modules/**/*.entity{.ts,.js}`。
+## 目录约定
+
+### 宿主层
+
+```text
+server/src/
+├── config/             # 配置 + 启动时 env 校验（config/validation.ts，zod）
+├── common/             # 只保留框架适配代码
+│   ├── adapters/       # Fastify 适配
+│   ├── filters/        # 全局异常过滤
+│   ├── interceptors/   # 请求/响应拦截
+│   └── middlewares/    # RequestId 等
+├── core/               # 基础设施
+│   ├── cache/          # Redis 连接/CacheService
+│   ├── database/       # TypeORM 连接模块
+│   ├── logger/         # stdout 日志
+│   ├── http-client/    # HttpModule 封装
+│   └── core.module.ts
+└── modules/
+    ├── access/auth/       # 宿主 auth 装配
+    ├── access/permission/ # 宿主 rbac 装配
+    └── health/
+```
+
+`common/constants`、`common/dto`、`common/exceptions`、`common/utils`、`shared/` 已移到 `server-common` / `server-access` / `server-db-core`，server 内不再保留这些副本。
+
+### 业务模块
+
+业务模块在 `packages/server-*`：
+
+```text
+packages/server-access/src/rbac/
+├── user/
+├── role/
+├── dept/
+├── menu/
+├── permission/
+├── param-config/
+└── shared/permission/
+```
+
+每个子模块按需包含：
+
+```text
+entities / models / dto / controllers / services / repositories / x.module.ts
+```
+
+- 实体、模型、DTO 跟随业务模块；
+- `BaseEntity`、`BaseRepository`、唯一性约束在 `server-db-core`；
+- 通用 Pager/Operator DTO、异常、工具在 `server-common`；
+- Controller 使用 `@RequirePermission`，不直接 import auth Guard。
 
 ### 仓库
 
-- `core/database/repository/base.repository.ts` 提供 `BaseRepository`；
+- `@whale-admin/server-db-core` 提供 `BaseRepository`；
 - 每个业务模块有 `repositories/xxx.repository.ts`，所有 ORM 查询、`createQueryBuilder`、raw SQL 都收在 Repository 内，Service 不再直接依赖 TypeORM `Repository`。
+
+### 模块装配
+
+`main.ts` 只负责组合：
+
+```ts
+whale.use(createRbacExtension())
+whale.use(createLogExtension())
+whale.use(createDictExtension())
+whale.use(createAuthExtension())
+whale.use(TodoExtension)
+```
+
+`AppModule` 只保留配置、基础设施、`RbacHttpModule` 和 `HealthModule`，不再注册 auth/rbac Guard 或业务扩展。
 
 ## 环境变量
 

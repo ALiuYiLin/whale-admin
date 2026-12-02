@@ -38,12 +38,12 @@ list() {
 
 :::mermaid
 flowchart LR
-  Ext["TodoExtension"] --> Module["TodoModule"]
+  Ext["TodoExtension"] --> Module["ExtensionTodoModule"]
   Module --> Controller["TodoController"]
   Module --> Service["TodoService"]
   Module --> Repo["TodoRepository"]
   Repo --> Entity["ExtTodoEntity"]
-  Controller --> Perm["@RequirePermissions"]
+  Controller --> Perm["@RequirePermission"]
   Entity --> DB["ext_todo"]
 :::
 
@@ -63,7 +63,7 @@ packages/server-todo/src/
 ```ts
 export const TodoExtension = defineExtension({
   name: 'todo',
-  module: TodoModule,
+  module: ExtensionTodoModule,
   prefix: 'extensions/todo',
   permissions: [
     { code: 'extension:todo:list', name: 'Todo 列表', group: 'extension', audience: 'admin' },
@@ -81,12 +81,12 @@ sequenceDiagram
   participant Main as main.ts
   participant Whale as createWhaleApp
   participant Root as RootModule
-  participant Todo as TodoModule
+  participant Todo as ExtensionTodoModule
   participant Sync as PermissionSyncService
 
   Main->>Whale: use(TodoExtension)
   Main->>Whale: create()
-  Whale->>Root: imports TodoModule
+  Whale->>Root: imports ExtensionTodoModule
   Root->>Todo: 初始化 Controller/Service/Repository
   Root->>Sync: 启动同步
   Sync->>Sync: 写入 extension:todo:* 权限
@@ -111,7 +111,7 @@ const app = await whale.create<NestFastifyApplication>()
   controllers: [TodoController],
   providers: [TodoRepository, TodoService],
 })
-export class TodoModule {}
+export class ExtensionTodoModule {}
 ```
 
 `autoLoadEntities: true` 会自动加载扩展实体，不需要修改宿主实体清单。
@@ -124,13 +124,13 @@ export class TodoController {
   constructor(private readonly service: TodoService) {}
 
   @Get()
-  @RequirePermissions(TODO_PERMISSIONS.LIST)
+  @RequirePermission(TODO_PERMISSIONS.LIST)
   list() {
     return this.service.list()
   }
 
   @Post()
-  @RequirePermissions(TODO_PERMISSIONS.CREATE)
+  @RequirePermission(TODO_PERMISSIONS.CREATE)
   create(@Body() body: { title: string }) {
     return this.service.create(body)
   }
@@ -166,7 +166,7 @@ CREATE TABLE ext_todo (
 flowchart LR
   Req["GET /api/extensions/todo"] --> Jwt["JwtAuthGuard"]
   Jwt --> Rbac["RbacGuard"]
-  Rbac --> Meta["@RequirePermissions<br/>extension:todo:list"]
+  Rbac --> Meta["@RequirePermission<br/>extension:todo:list"]
   Meta --> Ctrl["TodoController"]
   Ctrl --> Svc["TodoService"]
   Svc --> Repo["TodoRepository"]
@@ -199,6 +199,6 @@ GET /api/extensions/todo -> 200
 - [ ] `module` 注册自己的 Controller
 - [ ] 实体通过 `TypeOrmModule.forFeature` 注册
 - [ ] 权限码带 audience
-- [ ] Controller 使用 `@RequirePermissions`
+- [ ] Controller 使用 `@RequirePermission`
 - [ ] 在启动文件中 `app.use()`
 - [ ] 运行 `pnpm build:server-packages`
