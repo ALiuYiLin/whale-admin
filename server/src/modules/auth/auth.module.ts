@@ -6,19 +6,19 @@ import {
   AUTH_GUARD_RUNTIME,
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
+  MenuModule,
   AuthModule as PackageAuthModule,
   RBAC_CHECKER,
   RBAC_ERROR_FACTORY,
+  RoleModule,
+  UserModule,
 } from '@whale-admin/server-access'
 
-import { isDev } from '~/config/env'
+import { isDev } from '@whale-admin/server-common/env'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
 import { authPortProviders } from '~/modules/auth/auth-port.providers'
 import { authRuntimeProviders } from '~/modules/auth/auth-runtime.providers'
 import { LogModule } from '~/modules/system/log/log.module'
-import { MenuModule } from '~/modules/system/menu/menu.module'
-import { RoleModule } from '~/modules/system/role/role.module'
-import { UserModule } from '~/modules/user/user.module'
 
 export function createAuthModule() {
   return PackageAuthModule.forRoot({

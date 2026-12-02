@@ -4,7 +4,7 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 重构方案
 
-> 状态：目标架构设计稿，尚未实施。本文只描述重构路径，不包含代码变更。
+> 状态：P0-P6 已实施（2026-12-02）。\n>\n> 实施时补充了 P0.5：新增 server-common，把 constants/decorators/dto/exceptions/utils/pipes/pagination/env 下沉；否则 RBAC 领域无法脱离 ~ 别名迁入包。最终保留 log/mail/cache/token 四类基础设施端口，其余领域端口已删除。
 
 ## 1. 目标
 

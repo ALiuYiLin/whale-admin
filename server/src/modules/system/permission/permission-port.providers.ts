@@ -1,10 +1,7 @@
 import type { Provider } from '@nestjs/common'
-import { RBAC_MENU_PORT, RBAC_ROLE_PORT } from '@whale-admin/server-access'
+import { MenuEntity, RBAC_MENU_PORT, RBAC_ROLE_PORT, RoleEntity } from '@whale-admin/server-access'
 
 import { DataSource, In } from 'typeorm'
-
-import { MenuEntity } from '~/modules/system/menu/entities/menu.entity'
-import { RoleEntity } from '~/modules/system/role/entities/role.entity'
 
 export const permissionPortProviders: Provider[] = [
   {

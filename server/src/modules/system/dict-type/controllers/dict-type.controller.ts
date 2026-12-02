@@ -2,15 +2,15 @@ import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { definePermission, Perm } from '@whale-admin/server-access'
-import { ApiResult } from '~/common/decorators/api-result.decorator'
-import { IdParam } from '~/common/decorators/id-param.decorator'
-import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { CreatorPipe } from '~/common/pipes/creator.pipe'
-import { UpdaterPipe } from '~/common/pipes/updater.pipe'
+import { ApiResult } from '@whale-admin/server-common/decorators/api-result.decorator'
+import { IdParam } from '@whale-admin/server-common/decorators/id-param.decorator'
+import { ApiSecurityAuth } from '@whale-admin/server-common/decorators/swagger.decorator'
+import { Pagination } from '@whale-admin/server-common/pagination/pagination'
+import { CreatorPipe } from '@whale-admin/server-common/pipes/creator.pipe'
+import { UpdaterPipe } from '@whale-admin/server-common/pipes/updater.pipe'
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
-import { DictTypeService } from '~/modules/system/dict-type/services/dict-type.service'
 
-import { Pagination } from '~/shared/pagination/pagination'
+import { DictTypeService } from '~/modules/system/dict-type/services/dict-type.service'
 import { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
 
 export const permissions = definePermission('system:dict-type', {

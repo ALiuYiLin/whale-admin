@@ -3,14 +3,12 @@ import { Module } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { env } from '@whale-admin/server-common/env'
+
+import { EntityExistConstraint, UniqueConstraint } from '@whale-admin/server-db-core'
+
 import { DataSource, LoggerOptions } from 'typeorm'
-
-import { env } from '~/config/env'
-
 import { ConfigKeyPaths, IDatabaseConfig } from '~/config/index'
-
-import { EntityExistConstraint } from '~/core/database/constraints/entity-exist.constraint'
-import { UniqueConstraint } from '~/core/database/constraints/unique.constraint'
 import { TypeORMLogger } from '~/core/database/typeorm-logger'
 
 const providers = [EntityExistConstraint, UniqueConstraint]

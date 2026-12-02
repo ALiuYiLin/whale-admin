@@ -11,16 +11,16 @@ import {
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { definePermission, Perm } from '@whale-admin/server-access'
-import { ApiResult } from '~/common/decorators/api-result.decorator'
+import { ApiResult } from '@whale-admin/server-common/decorators/api-result.decorator'
 
-import { IdParam } from '~/common/decorators/id-param.decorator'
+import { IdParam } from '@whale-admin/server-common/decorators/id-param.decorator'
+import { Pagination } from '@whale-admin/server-common/pagination/pagination'
 import { Resource } from '~/modules/auth/decorators/resource.decorator'
+
 import { ResourceGuard } from '~/modules/auth/guards/resource.guard'
-
 import { TodoEntity } from '~/modules/todo/entities/todo.entity'
-import { TodoService } from '~/modules/todo/services/todo.service'
 
-import { Pagination } from '~/shared/pagination/pagination'
+import { TodoService } from '~/modules/todo/services/todo.service'
 import { TodoDto, TodoQueryDto, TodoUpdateDto } from '../dto/todo.dto'
 
 export const permissions = definePermission('todo', {

@@ -1,7 +1,7 @@
 import { ApiProperty, IntersectionType, PartialType } from '@nestjs/swagger'
-import { IsString } from 'class-validator'
+import { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
 
-import { PagerDto } from '~/common/dto/pager.dto'
+import { IsString } from 'class-validator'
 
 export class TodoDto {
   @ApiProperty({ description: '名称' })

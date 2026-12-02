@@ -2,14 +2,14 @@ import { Controller, Get, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { definePermission, Perm } from '@whale-admin/server-access'
-import { ApiResult } from '~/common/decorators/api-result.decorator'
-import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { CaptchaLogEntity } from '~/modules/system/log/entities/captcha-log.entity'
+import { ApiResult } from '@whale-admin/server-common/decorators/api-result.decorator'
+import { ApiSecurityAuth } from '@whale-admin/server-common/decorators/swagger.decorator'
+import { Pagination } from '@whale-admin/server-common/pagination/pagination'
 
+import { CaptchaLogEntity } from '~/modules/system/log/entities/captcha-log.entity'
 import { LoginLogInfo } from '~/modules/system/log/models/log.model'
 import { CaptchaLogService } from '~/modules/system/log/services/captcha-log.service'
 import { LoginLogService } from '~/modules/system/log/services/login-log.service'
-import { Pagination } from '~/shared/pagination/pagination'
 import { CaptchaLogQueryDto, LoginLogQueryDto } from '../dto/log.dto'
 
 export const permissions = definePermission('system:log', {

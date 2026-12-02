@@ -1,6 +1,6 @@
-import type { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
+import type { Pagination } from '@whale-admin/server-common/pagination/pagination'
 
-import type { Pagination } from '~/shared/pagination/pagination'
+import type { DictTypeDto, DictTypeQueryDto } from '../dto/dict-type.dto'
 import { Injectable } from '@nestjs/common'
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 

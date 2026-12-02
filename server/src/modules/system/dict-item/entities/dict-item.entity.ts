@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm'
+import { CompleteEntity } from '@whale-admin/server-db-core'
 
-import { CompleteEntity } from '~/core/database/entities/base.entity'
+import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm'
 
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 

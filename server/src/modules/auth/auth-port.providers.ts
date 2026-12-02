@@ -4,39 +4,22 @@ import { ConfigService } from '@nestjs/config'
 
 import {
   AccessTokenRepository,
-  AUTH_ACCOUNT_PORT,
   AUTH_CACHE_PORT,
   AUTH_CAPTCHA_LOG_PORT,
   AUTH_LOGIN_LOG_PORT,
   AUTH_MAIL_PORT,
-  AUTH_MENU_PORT,
-  AUTH_ROLE_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
-  AUTH_USER_PORT,
   RefreshTokenRepository,
 } from '@whale-admin/server-access'
 
+import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import Redis from 'ioredis'
-import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
 import { MailerService } from '~/core/mailer/mailer.service'
 import { CaptchaLogService } from '~/modules/system/log/services/captcha-log.service'
 import { LoginLogService } from '~/modules/system/log/services/login-log.service'
-import { MenuService } from '~/modules/system/menu/services/menu.service'
-import { RoleService } from '~/modules/system/role/services/role.service'
-import { UserService } from '~/modules/user/services/user.service'
 
 export const authPortProviders: Provider[] = [
-  {
-    provide: AUTH_ACCOUNT_PORT,
-    inject: [UserService],
-    useFactory: (userService: UserService) => ({
-      register: (dto: any) => userService.register(dto),
-      getAccountInfo: (uid: number) => userService.getAccountInfo(uid),
-      updateAccountInfo: (uid: number, dto: any) => userService.updateAccountInfo(uid, dto),
-      updatePassword: (uid: number, dto: any) => userService.updatePassword(uid, dto),
-    }),
-  },
   {
     provide: AUTH_MAIL_PORT,
     inject: [MailerService],
@@ -44,32 +27,6 @@ export const authPortProviders: Provider[] = [
       checkLimit: (to: string, ip: string) => mailerService.checkLimit(to, ip),
       sendVerificationCode: (to: string) => mailerService.sendVerificationCode(to),
       log: (to: string, code: string, ip: string) => mailerService.log(to, code, ip),
-    }),
-  },
-  {
-    provide: AUTH_USER_PORT,
-    inject: [UserService],
-    useFactory: (userService: UserService) => ({
-      findByUsername: (username: string) => userService.findUserByUserName(username),
-      findById: (uid: number) => userService.findUserById(uid),
-      forceUpdatePassword: (uid: number, password: string) => userService.forceUpdatePassword(uid, password),
-      forbidden: (uid: number, accessToken?: string) => userService.forbidden(uid, accessToken),
-    }),
-  },
-  {
-    provide: AUTH_ROLE_PORT,
-    inject: [RoleService],
-    useFactory: (roleService: RoleService) => ({
-      getRoleIdsByUser: (uid: number) => roleService.getRoleIdsByUser(uid),
-      getRoleValues: (ids: number[]) => roleService.getRoleValues(ids),
-    }),
-  },
-  {
-    provide: AUTH_MENU_PORT,
-    inject: [MenuService],
-    useFactory: (menuService: MenuService) => ({
-      getMenus: (uid: number) => menuService.getMenus(uid),
-      getPermissions: (uid: number, audience?: string) => menuService.getPermissions(uid, audience),
     }),
   },
   {

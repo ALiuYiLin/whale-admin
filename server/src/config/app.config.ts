@@ -1,6 +1,6 @@
 import { ConfigType, registerAs } from '@nestjs/config'
 
-import { env, envBoolean, envNumber } from '~/config/env'
+import { env, envBoolean, envNumber } from '@whale-admin/server-common/env'
 
 export const appRegToken = 'app'
 

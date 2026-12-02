@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { Column, Entity } from 'typeorm'
+import { CommonEntity } from '@whale-admin/server-db-core'
 
-import { CommonEntity } from '~/core/database/entities/base.entity'
+import { Column, Entity } from 'typeorm'
 
 @Entity({ name: 'sys_captcha_log' })
 export class CaptchaLogEntity extends CommonEntity {

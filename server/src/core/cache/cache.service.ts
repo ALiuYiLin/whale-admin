@@ -1,9 +1,9 @@
 import type { Redis } from 'ioredis'
 import { CACHE_MANAGER } from '@nestjs/cache-manager'
 import { Inject, Injectable } from '@nestjs/common'
-import { Cache } from 'cache-manager'
+import { API_CACHE_PREFIX } from '@whale-admin/server-common/constants/cache.constant'
 
-import { API_CACHE_PREFIX } from '~/common/constants/cache.constant'
+import { Cache } from 'cache-manager'
 import { getRedisKey } from '~/core/cache/redis.util'
 
 // 获取器

@@ -2,11 +2,11 @@ import { INestApplication, Logger } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 
-import { API_SECURITY_AUTH } from '~/common/decorators/swagger.decorator'
-import { ResOp, TreeResult } from '~/common/models/response.model'
+import { API_SECURITY_AUTH } from '@whale-admin/server-common/decorators/swagger.decorator'
+import { ResOp, TreeResult } from '@whale-admin/server-common/models/response.model'
+import { Pagination } from '@whale-admin/server-common/pagination/pagination'
+import { CommonEntity } from '@whale-admin/server-db-core'
 import { ConfigKeyPaths, IAppConfig, ISwaggerConfig } from '~/config/index'
-import { CommonEntity } from '~/core/database/entities/base.entity'
-import { Pagination } from '~/shared/pagination/pagination'
 
 export function setupSwagger(
   app: INestApplication,

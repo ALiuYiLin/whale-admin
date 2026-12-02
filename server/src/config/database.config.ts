@@ -1,10 +1,10 @@
 import { ConfigType, registerAs } from '@nestjs/config'
 
+import { env, envBoolean, envNumber } from '@whale-admin/server-common/env'
+
 import dotenv from 'dotenv'
 
 import { DataSource, DataSourceOptions } from 'typeorm'
-
-import { env, envBoolean, envNumber } from '~/config/env'
 
 dotenv.config({ path: `.env.${process.env.NODE_ENV}` })
 

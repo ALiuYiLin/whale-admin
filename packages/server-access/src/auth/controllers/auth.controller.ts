@@ -1,13 +1,13 @@
-import { Inject, Body, Controller, Headers, Post } from '@nestjs/common'
+import { Body, Controller, Headers, Post } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { UserService } from '../../rbac/user/services/user.service'
 import { AuthService } from '../auth.service'
-import { AUTH_ACCOUNT_PORT, type AuthAccountPort } from '../auth.ports'
+import { CaptchaService } from '../captcha.service'
 import { Public } from '../decorators'
 import { ApiResult, Ip } from '../decorators/http.decorator'
 import { LoginDto, RegisterDto } from '../dto/auth.dto'
 import { LoginToken } from '../models/auth.model'
-import { CaptchaService } from '../captcha.service'
 
 @ApiTags('Auth - 认证模块')
 @Public()
@@ -15,8 +15,7 @@ import { CaptchaService } from '../captcha.service'
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    @Inject(AUTH_ACCOUNT_PORT)
-    private readonly accountPort: AuthAccountPort,
+    private readonly userService: UserService,
     private readonly captchaService: CaptchaService,
   ) {}
 
@@ -32,6 +31,6 @@ export class AuthController {
   @Post('register')
   @ApiOperation({ summary: '注册' })
   async register(@Body() dto: RegisterDto): Promise<void> {
-    await this.accountPort.register(dto)
+    await this.userService.register(dto)
   }
 }

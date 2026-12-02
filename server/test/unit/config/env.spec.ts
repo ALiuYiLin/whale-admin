@@ -1,4 +1,4 @@
-import { envBoolean } from '~/config/env'
+import { envBoolean } from '@whale-admin/server-common/env'
 
 describe('envBoolean', () => {
   const keys = ['IS_DEMO', 'DB_SYNCHRONIZE', 'SWAGGER_ENABLE', 'MULTI_DEVICE_LOGIN']

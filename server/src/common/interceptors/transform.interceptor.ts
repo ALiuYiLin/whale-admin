@@ -7,13 +7,13 @@ import {
   NestInterceptor,
 } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
+import { BYPASS_KEY } from '@whale-admin/server-common/decorators/bypass.decorator'
+import { ResOp } from '@whale-admin/server-common/models/response.model'
 import qs from 'qs'
+
 import { Observable } from 'rxjs'
+
 import { map } from 'rxjs/operators'
-
-import { BYPASS_KEY } from '~/common/decorators/bypass.decorator'
-
-import { ResOp } from '~/common/models/response.model'
 
 /**
  * 统一处理接口请求与响应结果

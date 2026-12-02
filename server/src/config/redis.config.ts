@@ -1,6 +1,6 @@
 import { ConfigType, registerAs } from '@nestjs/config'
 
-import { env, envNumber } from '~/config/env'
+import { env, envNumber } from '@whale-admin/server-common/env'
 
 export const redisRegToken = 'redis'
 

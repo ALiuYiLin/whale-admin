@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
+import { UserModule } from '@whale-admin/server-access'
 import { CaptchaLogEntity } from '~/modules/system/log/entities/captcha-log.entity'
 import { LoginLogEntity } from '~/modules/system/log/entities/login-log.entity'
-import { UserModule } from '../../user/user.module'
 import { LogController } from './controllers/log.controller'
 import { CaptchaLogRepository } from './repositories/captcha-log.repository'
 import { LoginLogRepository } from './repositories/login-log.repository'

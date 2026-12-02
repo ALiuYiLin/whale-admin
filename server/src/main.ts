@@ -9,14 +9,14 @@ import { ConfigService } from '@nestjs/config'
 
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 
-import { createWhaleApp } from '@whale-admin/server-core'
+import { isDev } from '@whale-admin/server-common/env'
 
+import { createWhaleApp } from '@whale-admin/server-core'
 import { TodoExtension } from '@whale-admin/server-todo'
 import { useContainer } from 'class-validator'
 import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
-import { isDev } from '~/config/env'
 import { LoggerService } from '~/core/logger/logger.service'
 import { setupSwagger } from '~/setup-swagger'
 

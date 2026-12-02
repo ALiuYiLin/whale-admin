@@ -8,23 +8,23 @@ import {
   AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
   AuthService,
+  checkIsDemoMode,
   RBAC_CHECKER,
   RBAC_ERROR_FACTORY,
+  RoleService,
   TokenService,
+  UserService,
 } from '@whale-admin/server-access'
 
+import { genTokenBlacklistKey } from '@whale-admin/server-common/cache/keys'
+import { ErrorEnum } from '@whale-admin/server-common/constants/error-code.constant'
+import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
 import Redis from 'ioredis'
-import { ErrorEnum } from '~/common/constants/error-code.constant'
-import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
-import { BusinessException } from '~/common/exceptions/biz.exception'
 import {
 
   RouterWhiteList,
 } from '~/config/index'
-import { genTokenBlacklistKey } from '~/core/cache/keys'
-import { RoleService } from '~/modules/system/role/services/role.service'
-import { UserService } from '~/modules/user/services/user.service'
-import { checkIsDemoMode } from '~/shared/permission/permission.util'
 
 export const authRuntimeProviders: Provider[] = [
   {

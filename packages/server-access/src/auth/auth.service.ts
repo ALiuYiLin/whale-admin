@@ -2,24 +2,20 @@ import { createHash } from 'node:crypto'
 
 import { Inject, Injectable } from '@nestjs/common'
 
+import { MenuService } from '../rbac/menu/services/menu.service'
+import { RoleService } from '../rbac/role/services/role.service'
+import { UserService } from '../rbac/user/services/user.service'
 import {
   AUTH_CACHE_PORT,
   AUTH_LOGIN_LOG_PORT,
-  AUTH_MENU_PORT,
-  AUTH_ROLE_PORT,
   AUTH_SECURITY_OPTIONS,
-  AUTH_USER_PORT,
   authPasswordVersionKey,
   authPermissionKey,
   authTokenBlacklistKey,
   authTokenKey,
   type AuthCachePort,
   type AuthLoginLogPort,
-  type AuthMenuPort,
-  type AuthRolePort,
   type AuthSecurityOptions,
-  type AuthUserPort,
-  type AuthUserRecord,
 } from './auth.ports'
 import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from './types'
 import { TokenService } from './token.service'
@@ -31,12 +27,9 @@ export class AuthService {
   constructor(
     @Inject(AUTH_CACHE_PORT)
     private readonly cache: AuthCachePort,
-    @Inject(AUTH_MENU_PORT)
-    private readonly menuPort: AuthMenuPort,
-    @Inject(AUTH_ROLE_PORT)
-    private readonly rolePort: AuthRolePort,
-    @Inject(AUTH_USER_PORT)
-    private readonly userPort: AuthUserPort,
+    private readonly menuService: MenuService,
+    private readonly roleService: RoleService,
+    private readonly userService: UserService,
     @Inject(AUTH_LOGIN_LOG_PORT)
     private readonly loginLogPort: AuthLoginLogPort,
     private readonly tokenService: TokenService,
@@ -46,8 +39,8 @@ export class AuthService {
     private readonly errors: AuthErrorFactory,
   ) {}
 
-  async validateUser(credential: string, password: string): Promise<Omit<AuthUserRecord, 'password'> | null> {
-    const user = await this.userPort.findByUsername(credential)
+  async validateUser(credential: string, password: string): Promise<any> {
+    const user = await this.userService.findUserByUserName(credential)
 
     if (!user)
       throw this.errors.userNotFound()
@@ -66,7 +59,7 @@ export class AuthService {
     ip: string,
     ua: string,
   ): Promise<string> {
-    const user = await this.userPort.findByUsername(username)
+    const user = await this.userService.findUserByUserName(username)
     if (!user)
       throw this.errors.invalidUsernamePassword()
 
@@ -74,8 +67,8 @@ export class AuthService {
     if (user.password !== comparePassword)
       throw this.errors.invalidUsernamePassword()
 
-    const roleIds = await this.rolePort.getRoleIdsByUser(user.id)
-    const roles = await this.rolePort.getRoleValues(roleIds)
+    const roleIds = await this.roleService.getRoleIdsByUser(user.id)
+    const roles = await this.roleService.getRoleValues(roleIds)
 
     const token = await this.tokenService.generateAccessToken(user.id, roles)
 
@@ -91,7 +84,7 @@ export class AuthService {
   }
 
   async checkPassword(username: string, password: string): Promise<void> {
-    const user = await this.userPort.findByUsername(username)
+    const user = await this.userService.findUserByUserName(username)
     if (!user)
       throw this.errors.userNotFound()
 
@@ -105,11 +98,11 @@ export class AuthService {
   }
 
   async resetPassword(username: string, password: string): Promise<void> {
-    const user = await this.userPort.findByUsername(username)
+    const user = await this.userService.findUserByUserName(username)
     if (!user)
       throw this.errors.userNotFound()
 
-    await this.userPort.forceUpdatePassword(user.id, password)
+    await this.userService.forceUpdatePassword(user.id, password)
   }
 
   async clearLoginStatus(user: AuthUserInfo, accessToken: string): Promise<void> {
@@ -122,15 +115,15 @@ export class AuthService {
     if (this.options.multiDeviceLogin)
       await this.tokenService.removeAccessToken(accessToken)
     else
-      await this.userPort.forbidden(user.uid, accessToken)
+      await this.userService.forbidden(user.uid, accessToken)
   }
 
   async getMenus(uid: number): Promise<any> {
-    return this.menuPort.getMenus(uid)
+    return this.menuService.getMenus(uid)
   }
 
   async getPermissions(uid: number): Promise<string[]> {
-    return this.menuPort.getPermissions(uid, this.options.audience)
+    return this.menuService.getPermissions(uid, this.options.audience)
   }
 
   async getPermissionsCache(uid: number): Promise<string[]> {
@@ -147,7 +140,7 @@ export class AuthService {
   }
 
   async getRoleValuesByUid(uid: number): Promise<string[]> {
-    return this.rolePort.getRoleValues(await this.rolePort.getRoleIdsByUser(uid))
+    return this.roleService.getRoleValuesByUser(uid)
   }
 
   async getTokenByUid(uid: number): Promise<string> {

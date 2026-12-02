@@ -1,12 +1,12 @@
+import type { Pagination } from '@whale-admin/server-common/pagination/pagination'
 import type { DictItemDto, DictItemQueryDto } from '../dto/dict-item.dto'
-import type { Pagination } from '~/shared/pagination/pagination'
 import { Injectable } from '@nestjs/common'
 
 import { InjectRepository } from '@nestjs/typeorm'
+import { paginate } from '@whale-admin/server-common/pagination/index'
 import { Like, Repository } from 'typeorm'
 import { BaseRepository } from '~/core/database/repository/base.repository'
 import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
-import { paginate } from '~/shared/pagination/index'
 
 @Injectable()
 export class DictItemRepository extends BaseRepository<DictItemEntity> {

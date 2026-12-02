@@ -1,4 +1,4 @@
-import type { RedisKeys } from '~/common/constants/cache.constant'
+import type { RedisKeys } from '@whale-admin/server-common/constants/cache.constant'
 
 type Prefix = 'm-shop'
 const prefix = 'm-shop'

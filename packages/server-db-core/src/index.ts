@@ -26,3 +26,7 @@ export interface DatabaseAdapter {
 }
 
 export const DATABASE_ADAPTER = Symbol('WHALE_DATABASE_ADAPTER')
+
+export * from './entities/base.entity'
+export * from './constraints/entity-exist.constraint'
+export * from './constraints/unique.constraint'

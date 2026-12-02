@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { IsArray, IsOptional, IsString } from 'class-validator'
+import { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
 
-import { PagerDto } from '~/common/dto/pager.dto'
+import { IsArray, IsOptional, IsString } from 'class-validator'
 
 export class LoginLogQueryDto extends PagerDto {
   @ApiProperty({ description: '用户名' })

@@ -1,7 +1,7 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger'
-import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
+import { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
 
-import { PagerDto } from '~/common/dto/pager.dto'
+import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
 
 import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
 

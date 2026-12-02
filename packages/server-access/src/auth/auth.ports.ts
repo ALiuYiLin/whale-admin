@@ -1,29 +1,5 @@
 import type { AuthAudience } from './types'
 
-export interface AuthUserRecord {
-  id: number
-  password?: string
-  psalt?: string
-  status?: number
-}
-
-export interface AuthUserPort {
-  findByUsername: (username: string) => Promise<AuthUserRecord | null>
-  findById: (uid: number) => Promise<AuthUserRecord | null>
-  forceUpdatePassword: (uid: number, password: string) => Promise<void>
-  forbidden: (uid: number, accessToken?: string) => Promise<void>
-}
-
-export interface AuthRolePort {
-  getRoleIdsByUser: (uid: number) => Promise<number[]>
-  getRoleValues: (ids: number[]) => Promise<string[]>
-}
-
-export interface AuthMenuPort {
-  getMenus: (uid: number) => Promise<any>
-  getPermissions: (uid: number, audience?: string) => Promise<string[]>
-}
-
 export interface AuthLoginLogPort {
   create: (uid: number, ip: string, ua: string) => Promise<void>
 }
@@ -61,13 +37,6 @@ export interface AuthTokenStorePort {
   removeRefreshToken: (value: string) => Promise<void>
 }
 
-export interface AuthAccountPort {
-  register: (dto: any) => Promise<void>
-  getAccountInfo: (uid: number) => Promise<any>
-  updateAccountInfo: (uid: number, dto: any) => Promise<void>
-  updatePassword: (uid: number, dto: any) => Promise<void>
-}
-
 export interface AuthMailPort {
   checkLimit: (to: string, ip: string) => Promise<void>
   sendVerificationCode: (to: string) => Promise<{ code: string }>
@@ -82,15 +51,10 @@ export interface AuthSecurityOptions {
   multiDeviceLogin: boolean
 }
 
-export const AUTH_USER_PORT = Symbol('WHALE_AUTH_USER_PORT')
-export const AUTH_ROLE_PORT = Symbol('WHALE_AUTH_ROLE_PORT')
-export const AUTH_MENU_PORT = Symbol('WHALE_AUTH_MENU_PORT')
 export const AUTH_LOGIN_LOG_PORT = Symbol('WHALE_AUTH_LOGIN_LOG_PORT')
 export const AUTH_CAPTCHA_LOG_PORT = Symbol('WHALE_AUTH_CAPTCHA_LOG_PORT')
 export const AUTH_CACHE_PORT = Symbol('WHALE_AUTH_CACHE_PORT')
 export const AUTH_TOKEN_STORE_PORT = Symbol('WHALE_AUTH_TOKEN_STORE_PORT')
-
-export const AUTH_ACCOUNT_PORT = Symbol('WHALE_AUTH_ACCOUNT_PORT')
 
 export const AUTH_MAIL_PORT = Symbol('WHALE_AUTH_MAIL_PORT')
 export const AUTH_SECURITY_OPTIONS = Symbol('WHALE_AUTH_SECURITY_OPTIONS')

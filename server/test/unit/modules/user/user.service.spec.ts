@@ -1,9 +1,8 @@
 import { ForbiddenException } from '@nestjs/common'
 
-import { BusinessException } from '~/common/exceptions/biz.exception'
-import { md5 } from '~/common/utils/index'
-import { DEMO_ADMIN_ACCOUNT_MESSAGE } from '~/modules/user/demo-admin.util'
-import { UserService } from '~/modules/user/services/user.service'
+import { DEMO_ADMIN_ACCOUNT_MESSAGE, UserService } from '@whale-admin/server-access'
+import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
+import { md5 } from '@whale-admin/server-common/utils/index'
 
 const MESSAGE = '演示环境不允许修改管理员账号或密码'
 

@@ -2,14 +2,14 @@ import { Body, Controller, Delete, Get, Post, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { AuthUser, definePermission, Perm } from '@whale-admin/server-access'
-import { ApiResult } from '~/common/decorators/api-result.decorator'
-import { IdParam } from '~/common/decorators/id-param.decorator'
-import { ApiSecurityAuth } from '~/common/decorators/swagger.decorator'
-import { UpdaterPipe } from '~/common/pipes/updater.pipe'
+import { ApiResult } from '@whale-admin/server-common/decorators/api-result.decorator'
+import { IdParam } from '@whale-admin/server-common/decorators/id-param.decorator'
+import { ApiSecurityAuth } from '@whale-admin/server-common/decorators/swagger.decorator'
+import { Pagination } from '@whale-admin/server-common/pagination/pagination'
+import { UpdaterPipe } from '@whale-admin/server-common/pipes/updater.pipe'
 import { DictItemEntity } from '~/modules/system/dict-item/entities/dict-item.entity'
-import { DictItemService } from '~/modules/system/dict-item/services/dict-item.service'
 
-import { Pagination } from '~/shared/pagination/pagination'
+import { DictItemService } from '~/modules/system/dict-item/services/dict-item.service'
 import { DictItemDto, DictItemQueryDto } from '../dto/dict-item.dto'
 
 export const permissions = definePermission('system:dict-item', {

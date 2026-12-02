@@ -4,9 +4,9 @@ import type { LoginLogInfo } from '~/modules/system/log/models/log.model'
 
 import { Injectable } from '@nestjs/common'
 
-import { UAParser } from 'ua-parser-js'
+import { getIpAddress } from '@whale-admin/server-common/utils/ip.util'
 
-import { getIpAddress } from '~/common/utils/ip.util'
+import { UAParser } from 'ua-parser-js'
 
 import { LoginLogRepository } from '~/modules/system/log/repositories/login-log.repository'
 

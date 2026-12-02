@@ -6,24 +6,22 @@ import dayjs from 'dayjs'
 
 import {
   AUTH_CACHE_PORT,
-  AUTH_ROLE_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   onlineUserKey,
   type AuthAccessTokenRecord,
   type AuthCachePort,
-  type AuthRolePort,
   type AuthSecurityOptions,
   type AuthTokenStorePort,
 } from './auth.ports'
+import { RoleService } from '../rbac/role/services/role.service'
 import type { AuthUserInfo } from './types'
 
 @Injectable()
 export class TokenService {
   constructor(
     private readonly jwtService: JwtService,
-    @Inject(AUTH_ROLE_PORT)
-    private readonly rolePort: AuthRolePort,
+    private readonly roleService: RoleService,
     @Inject(AUTH_TOKEN_STORE_PORT)
     private readonly store: AuthTokenStorePort,
     @Inject(AUTH_CACHE_PORT)
@@ -42,8 +40,8 @@ export class TokenService {
     if (dayjs().isAfter(refreshToken.expiredAt))
       return null
 
-    const roleIds = await this.rolePort.getRoleIdsByUser(accessToken.userId)
-    const roleValues = await this.rolePort.getRoleValues(roleIds)
+    const roleIds = await this.roleService.getRoleIdsByUser(accessToken.userId)
+    const roleValues = await this.roleService.getRoleValues(roleIds)
     const token = await this.generateAccessToken(accessToken.userId, roleValues)
 
     await this.store.removeAccessToken(value)

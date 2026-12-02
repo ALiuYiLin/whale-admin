@@ -1,14 +1,14 @@
 import { MailerService as NestMailerService } from '@nestjs-modules/mailer'
 
 import { Inject, Injectable } from '@nestjs/common'
+import { ErrorEnum } from '@whale-admin/server-common/constants/error-code.constant'
+
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
+import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
+import { randomValue } from '@whale-admin/server-common/utils/index'
 import dayjs from 'dayjs'
-
 import Redis from 'ioredis'
-
-import { ErrorEnum } from '~/common/constants/error-code.constant'
-import { InjectRedis } from '~/common/decorators/inject-redis.decorator'
-import { BusinessException } from '~/common/exceptions/biz.exception'
-import { randomValue } from '~/common/utils/index'
 import { AppConfig, IAppConfig } from '~/config/index'
 
 @Injectable()

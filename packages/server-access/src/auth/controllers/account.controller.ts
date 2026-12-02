@@ -1,8 +1,8 @@
-import { Inject, Body, Controller, Get, Post, Put, Req } from '@nestjs/common'
+import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common'
 import { ApiExtraModels, ApiOperation, ApiTags } from '@nestjs/swagger'
 
+import { UserService } from '../../rbac/user/services/user.service'
 import { AuthService } from '../auth.service'
-import { AUTH_ACCOUNT_PORT, type AuthAccountPort } from '../auth.ports'
 import { AllowAnon, AuthUser } from '../decorators'
 import { ApiResult, ApiSecurityAuth } from '../decorators/http.decorator'
 import { AccountInfo, AccountMenus, AccountUpdateDto, PasswordUpdateDto } from '../dto/account.dto'
@@ -15,8 +15,7 @@ import type { AuthUserInfo } from '../types'
 export class AccountController {
   constructor(
     private readonly authService: AuthService,
-    @Inject(AUTH_ACCOUNT_PORT)
-    private readonly accountPort: AuthAccountPort,
+    private readonly userService: UserService,
   ) {}
 
   @Get('profile')
@@ -24,7 +23,7 @@ export class AccountController {
   @ApiResult({ type: AccountInfo })
   @AllowAnon()
   async profile(@AuthUser() user: AuthUserInfo): Promise<AccountInfo> {
-    return this.accountPort.getAccountInfo(user.uid)
+    return this.userService.getAccountInfo(user.uid)
   }
 
   @Get('logout')
@@ -57,7 +56,7 @@ export class AccountController {
     @AuthUser() user: AuthUserInfo,
     @Body() dto: AccountUpdateDto,
   ): Promise<void> {
-    await this.accountPort.updateAccountInfo(user.uid, dto)
+    await this.userService.updateAccountInfo(user.uid, dto)
   }
 
   @Post('password')
@@ -67,6 +66,6 @@ export class AccountController {
     @AuthUser() user: AuthUserInfo,
     @Body() dto: PasswordUpdateDto,
   ): Promise<void> {
-    await this.accountPort.updatePassword(user.uid, dto)
+    await this.userService.updatePassword(user.uid, dto)
   }
 }

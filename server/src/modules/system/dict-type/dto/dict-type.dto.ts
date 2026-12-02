@@ -1,9 +1,9 @@
 import { ApiProperty, PartialType } from '@nestjs/swagger'
+import { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
+
+import { IsUnique } from '@whale-admin/server-db-core'
+
 import { IsInt, IsOptional, IsString, MinLength } from 'class-validator'
-
-import { PagerDto } from '~/common/dto/pager.dto'
-
-import { IsUnique } from '~/core/database/constraints/unique.constraint'
 
 import { DictTypeEntity } from '~/modules/system/dict-type/entities/dict-type.entity'
 

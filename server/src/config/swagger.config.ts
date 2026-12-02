@@ -1,6 +1,6 @@
 import { ConfigType, registerAs } from '@nestjs/config'
 
-import { env, envBoolean } from '~/config/env'
+import { env, envBoolean } from '@whale-admin/server-common/env'
 
 export const swaggerRegToken = 'swagger'
 

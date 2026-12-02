@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { Column, Entity } from 'typeorm'
+import { CompleteEntity } from '@whale-admin/server-db-core'
 
-import { CompleteEntity } from '~/core/database/entities/base.entity'
+import { Column, Entity } from 'typeorm'
 
 @Entity({ name: 'sys_dict_type' })
 export class DictTypeEntity extends CompleteEntity {

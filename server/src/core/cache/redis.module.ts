@@ -3,10 +3,10 @@ import { CacheModule } from '@nestjs/cache-manager'
 import { Global, Module, Provider } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 
+import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { redisStore } from 'cache-manager-ioredis-yet'
-import { RedisOptions } from 'ioredis'
 
-import { REDIS_CLIENT } from '~/common/decorators/inject-redis.decorator'
+import { RedisOptions } from 'ioredis'
 
 import { ConfigKeyPaths, IRedisConfig } from '~/config/index'
 import { CacheService } from '~/core/cache/cache.service'

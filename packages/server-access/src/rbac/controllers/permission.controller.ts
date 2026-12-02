@@ -8,7 +8,7 @@ import { PermissionService } from '../permission.service'
 
 @ApiTags('System - 权限模块')
 @ApiSecurity('auth')
-@Controller('system/permissions')
+@Controller(['system/permissions', 'rbac/permissions'])
 export class PermissionController {
   constructor(private readonly permissionService: PermissionService) {}
 

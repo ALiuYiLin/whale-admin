@@ -1,8 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger'
-import { Column, Entity, JoinColumn, ManyToOne, Relation } from 'typeorm'
+import { UserEntity } from '@whale-admin/server-access'
 
-import { CommonEntity } from '~/core/database/entities/base.entity'
-import { UserEntity } from '~/modules/user/entities/user.entity'
+import { CommonEntity } from '@whale-admin/server-db-core'
+import { Column, Entity, JoinColumn, ManyToOne, Relation } from 'typeorm'
 
 @Entity('todo')
 export class TodoEntity extends CommonEntity {
