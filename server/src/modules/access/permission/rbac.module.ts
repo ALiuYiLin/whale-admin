@@ -18,11 +18,11 @@ const modules = [
     RouterModule.register([
       {
         path: 'system',
-        module: SystemModule,
+        module: RbacHttpModule,
         children: [ParamConfigModule],
       },
     ]),
   ],
   exports: [...modules],
 })
-export class SystemModule {}
+export class RbacHttpModule {}

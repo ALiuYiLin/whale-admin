@@ -20,9 +20,9 @@ import { validateEnvironment } from '~/config/validation'
 import { CoreModule } from '~/core/core.module'
 import { DatabaseModule } from '~/core/database/database.module'
 
-import { HealthModule } from '~/modules/health/health.module'
+import { RbacHttpModule } from '~/modules/access/permission/rbac.module'
 
-import { SystemModule } from '~/modules/system/system.module'
+import { HealthModule } from '~/modules/health/health.module'
 
 @Module({
   imports: [
@@ -52,7 +52,7 @@ import { SystemModule } from '~/modules/system/system.module'
     CoreModule,
     DatabaseModule,
 
-    SystemModule,
+    RbacHttpModule,
     HealthModule,
 
     // biz

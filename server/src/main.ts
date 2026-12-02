@@ -20,8 +20,8 @@ import { AppModule } from '~/app.module'
 import { fastifyApp } from '~/common/adapters/fastify.adapter'
 import { LoggingInterceptor } from '~/common/interceptors/logging.interceptor'
 import { LoggerService } from '~/core/logger/logger.service'
-import { createAuthExtension } from '~/modules/auth/auth.module'
-import { createRbacExtension } from '~/modules/system/permission/permission.extension'
+import { createAuthExtension } from '~/modules/access/auth/auth.module'
+import { createRbacExtension } from '~/modules/access/permission/permission.extension'
 import { setupSwagger } from '~/setup-swagger'
 
 declare const module: any
