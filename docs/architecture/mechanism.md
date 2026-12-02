@@ -169,7 +169,7 @@ server-auth
 ```ts
 providers: [
   ...authRuntimeProviders,
-  ...authPortProviders,
+  ...authSecurityProviders,
   { provide: APP_GUARD, useClass: JwtAuthGuard },
   { provide: APP_GUARD, useClass: RbacGuard },
 ]

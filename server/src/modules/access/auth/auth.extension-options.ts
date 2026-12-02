@@ -14,8 +14,8 @@ import { LogModule } from '@whale-admin/server-log'
 import { MenuModule, RoleModule } from '@whale-admin/server-rbac'
 import { UserModule } from '@whale-admin/server-user'
 import { ConfigKeyPaths, ISecurityConfig } from '~/config/index'
-import { authPortProviders } from './auth-port.providers'
 import { authRuntimeProviders } from './auth-runtime.providers'
+import { authSecurityProviders } from './auth-security.providers'
 
 export const authExtensionOptions: AuthExtensionOptions = {
   imports: [
@@ -42,7 +42,7 @@ export const authExtensionOptions: AuthExtensionOptions = {
   ],
   providers: [
     ...authRuntimeProviders,
-    ...authPortProviders,
+    ...authSecurityProviders,
   ],
   exports: [
     AUTH_STRATEGY_OPTIONS,

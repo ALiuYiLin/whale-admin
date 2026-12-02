@@ -1,21 +1,18 @@
 import { randomUUID } from 'node:crypto'
 
 import { Inject, Injectable } from '@nestjs/common'
-import Redis from 'ioredis'
-
-import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { JwtService } from '@nestjs/jwt'
+import Redis from 'ioredis'
 import dayjs from 'dayjs'
 
-import {
-  AUTH_SECURITY_OPTIONS,
-  AUTH_TOKEN_STORE_PORT,
-  onlineUserKey,
-  type AuthAccessTokenRecord,
-  type AuthSecurityOptions,
-  type AuthTokenStorePort,
-} from './auth.ports'
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
 import { RoleService } from '@whale-admin/server-rbac'
+
+import { AUTH_SECURITY_OPTIONS, onlineUserKey, type AuthSecurityOptions } from './auth.ports'
+import { type AccessTokenEntity } from './entities/access-token.entity'
+import { AccessTokenRepository } from './repositories/access-token.repository'
+import { RefreshTokenRepository } from './repositories/refresh-token.repository'
 import type { AuthUserInfo } from './types'
 
 @Injectable()
@@ -23,8 +20,8 @@ export class TokenService {
   constructor(
     private readonly jwtService: JwtService,
     private readonly roleService: RoleService,
-    @Inject(AUTH_TOKEN_STORE_PORT)
-    private readonly store: AuthTokenStorePort,
+    private readonly accessTokenRepository: AccessTokenRepository,
+    private readonly refreshTokenRepository: RefreshTokenRepository,
     @InjectRedis()
     private readonly cache: Redis,
     @Inject(AUTH_SECURITY_OPTIONS)
@@ -32,25 +29,21 @@ export class TokenService {
   ) {}
 
   async refreshToken(value: string) {
-    const accessToken = await this.store.findAccessToken(value, true)
+    const accessToken = await this.accessTokenRepository.findByValueWithRelations(value)
     const refreshToken = accessToken?.refreshToken
 
     if (!accessToken || !refreshToken)
       return null
 
-    if (dayjs().isAfter(refreshToken.expiredAt))
+    if (dayjs().isAfter(refreshToken.expired_at))
       return null
 
     const roleIds = await this.roleService.getRoleIdsByUser(accessToken.userId)
     const roleValues = await this.roleService.getRoleValues(roleIds)
     const token = await this.generateAccessToken(accessToken.userId, roleValues)
 
-    await this.store.removeAccessToken(value)
+    await this.removeAccessToken(value)
     return token
-  }
-
-  generateJwtSign(payload: any) {
-    return this.jwtService.sign(payload)
   }
 
   async generateAccessToken(uid: number, roles: string[] = []) {
@@ -62,7 +55,7 @@ export class TokenService {
     }
     const jwtSign = await this.jwtService.signAsync(payload)
 
-    const accessToken = await this.store.createAccessToken(
+    const accessToken = await this.accessTokenRepository.create(
       jwtSign,
       uid,
       dayjs().add(this.options.jwtExpire, 'second').toDate(),
@@ -76,16 +69,16 @@ export class TokenService {
     }
   }
 
-  async generateRefreshToken(accessToken: AuthAccessTokenRecord, now: dayjs.Dayjs): Promise<string> {
+  async generateRefreshToken(accessToken: AccessTokenEntity, now: dayjs.Dayjs): Promise<string> {
     const refreshTokenSign = await this.jwtService.signAsync(
       { uuid: randomUUID() },
       { secret: this.options.refreshSecret },
     )
 
-    await this.store.createRefreshToken(
+    await this.refreshTokenRepository.create(
       refreshTokenSign,
       now.add(this.options.refreshExpire, 'second').toDate(),
-      accessToken.id,
+      accessToken,
     )
 
     return refreshTokenSign
@@ -94,7 +87,7 @@ export class TokenService {
   async checkAccessToken(value: string): Promise<boolean> {
     try {
       await this.verifyAccessToken(value)
-      const token = await this.store.findAccessToken(value)
+      const token = await this.accessTokenRepository.findByValue(value)
       return Boolean(token)
     }
     catch {
@@ -103,19 +96,19 @@ export class TokenService {
   }
 
   async removeAccessToken(value: string): Promise<void> {
-    const accessToken = await this.store.findAccessToken(value)
+    const accessToken = await this.accessTokenRepository.findByValue(value)
     if (accessToken) {
       await this.cache.del(onlineUserKey(accessToken.id))
-      await this.store.removeAccessToken(value)
+      await this.accessTokenRepository.remove(accessToken)
     }
   }
 
   async removeRefreshToken(value: string): Promise<void> {
-    const refreshToken = await this.store.findRefreshToken(value)
-    if (refreshToken) {
+    const refreshToken = await this.refreshTokenRepository.findByValueWithAccess(value)
+    if (refreshToken?.accessToken) {
       await this.cache.del(onlineUserKey(refreshToken.accessToken.id))
-      await this.store.removeAccessToken(refreshToken.accessToken.value)
-      await this.store.removeRefreshToken(value)
+      await this.accessTokenRepository.remove(refreshToken.accessToken)
+      await this.refreshTokenRepository.remove(refreshToken)
     }
   }
 

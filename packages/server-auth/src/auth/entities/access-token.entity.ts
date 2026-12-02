@@ -30,5 +30,5 @@ export class AccessTokenEntity extends BaseEntity {
   @OneToOne(() => RefreshTokenEntity, refreshToken => refreshToken.accessToken, {
     cascade: true,
   })
-  refreshToken!: RefreshTokenEntity
+  refreshToken?: RefreshTokenEntity
 }

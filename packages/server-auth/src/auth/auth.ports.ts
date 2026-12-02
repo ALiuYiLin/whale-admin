@@ -1,28 +1,5 @@
 import type { AuthAudience } from './types'
 
-export interface AuthAccessTokenRecord {
-  id: string
-  value: string
-  expiredAt: Date
-  userId: number
-  refreshToken?: AuthRefreshTokenRecord | null
-}
-
-export interface AuthRefreshTokenRecord {
-  value: string
-  expiredAt: Date
-}
-
-export interface AuthTokenStorePort {
-  createAccessToken: (value: string, uid: number, expiredAt: Date) => Promise<AuthAccessTokenRecord>
-  createRefreshToken: (value: string, expiredAt: Date, accessTokenId: string) => Promise<AuthRefreshTokenRecord>
-  findAccessToken: (value: string, withRefresh?: boolean) => Promise<AuthAccessTokenRecord | null>
-  existsAccessToken: (value: string) => Promise<boolean>
-  removeAccessToken: (value: string) => Promise<void>
-  findRefreshToken: (value: string) => Promise<{ accessToken: AuthAccessTokenRecord } | null>
-  removeRefreshToken: (value: string) => Promise<void>
-}
-
 export interface AuthSecurityOptions {
   refreshSecret: string
   jwtExpire: number
@@ -30,8 +7,6 @@ export interface AuthSecurityOptions {
   audience: AuthAudience
   multiDeviceLogin: boolean
 }
-
-export const AUTH_TOKEN_STORE_PORT = Symbol('WHALE_AUTH_TOKEN_STORE_PORT')
 
 export const AUTH_SECURITY_OPTIONS = Symbol('WHALE_AUTH_SECURITY_OPTIONS')
 
