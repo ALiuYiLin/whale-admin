@@ -2,264 +2,609 @@
 import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 </script>
 
-# 重构记录
+# RBAC 重构方案
 
-> 状态：已完成（2026-12-02）。本文记录从“server 内聚合模块 + 独立 auth/rbac 包”到当前模块化结构的实际实施结果。
+> 状态：目标方案，尚未实施。
+>
+> 目标：菜单只负责导航，角色直接绑定资源权限；功能权限使用 Casbin 内存快照，数据权限使用 PBAC；ESA KV 只做边缘只读投影，不作为授权事实源。
 
-## 1. 目标
+## 1. 当前问题
 
-- 每个可请求 API 归属一个模块；
-- `auth`、`rbac`、`dict`、`log`、`todo` 为同级应用模块；
-- `auth` 直接依赖 `rbac` 的用户/角色/菜单能力；
-- `rbac` 使用 contracts 与全局 Guard，不反向 import auth 实现；
-- `main.ts` 作为组合根，通过 `whale.use()` 选择模块；
-- 共享库不反向依赖业务模块。
+### 1.1 菜单与权限耦合
 
-## 2. 最终结构
+现有链路：
+
+```text
+sys_menu.permission
+  -> iam_permission(source=menu)
+  -> sys_role_menus
+  -> iam_role_permission
+```
+
+角色保存权限时：
+
+```text
+menuIds + extraPermissionIds
+  -> syncRolePermissions
+  -> iam_role_permission
+```
+
+这导致：
+
+- 菜单既是导航，又是权限来源；
+- 修改菜单会触发角色权限重建；
+- 权限树和菜单树绑定；
+- 资源权限无法独立演进；
+- 新增接口权限必须挂到某个菜单下。
+
+### 1.2 请求期仍有 IO
+
+当前 `RbacGuard` 每次请求：
+
+```text
+getRoles(uid)        -> 数据库
+getPermissions(uid)  -> Redis
+permissions.includes -> 判断
+```
+
+权限缓存没有可靠失效机制，角色变更后可能继续使用旧缓存。
+
+### 1.3 缺少的能力
+
+- 角色继承；
+- 行级数据权限；
+- 策略版本与多实例热更新；
+- 可审计的策略快照。
+
+## 2. 目标模型
+
+### 2.1 表结构
+
+```text
+sys_user
+sys_role
+  id
+  code
+  name
+  parent_id          # 角色继承
+  status
+
+sys_user_roles
+  user_id
+  role_id
+
+iam_permission
+  id
+  resource           # system:user
+  action             # list
+  code               # system:user:list
+  name
+  group_name
+  audience           # admin / client
+  source             # system / extension
+  status
+
+iam_role_permission
+  role_id
+  permission_id
+
+iam_role_data_rule
+  role_id
+  resource
+  action
+  scope              # all / dept / dept_subtree / self / custom
+  cond               # 可选，后续接入白名单 DSL
+
+sys_menu
+  id
+  parent_id
+  path
+  component
+  icon
+  order_no
+  # 不再有 permission 字段
+
+sys_role_menu
+  role_id
+  menu_id
+  # 仅用于导航可见性，不产生权限
+```
+
+### 2.2 关系
 
 :::mermaid
-flowchart TB
-  Main["main.ts"] --> RbacExt["createRbacExtension"]
-  Main --> LogExt["createLogExtension"]
-  Main --> DictExt["createDictExtension"]
-  Main --> AuthExt["createAuthExtension"]
-  Main --> Todo["TodoExtension"]
-
-  RbacExt --> Rbac["server-access/rbac"]
-  AuthExt --> Auth["server-access/auth"]
-  Auth --> Rbac
-  LogExt --> Log["server-log"]
-  DictExt --> Dict["server-dict"]
-  Todo --> TodoPkg["server-todo"]
-
-  Auth --> Common["server-common / contracts / db-core"]
-  Rbac --> Common
-  Dict --> Common
-  Log --> Common
-  Todo --> Common
+erDiagram
+  SYS_USER ||--o{ SYS_USER_ROLES : assigned
+  SYS_ROLE ||--o{ SYS_USER_ROLES : has
+  SYS_ROLE ||--o{ IAM_ROLE_PERMISSION : grants
+  IAM_PERMISSION ||--o{ IAM_ROLE_PERMISSION : granted
+  SYS_ROLE ||--o{ IAM_ROLE_DATA_RULE : owns
+  SYS_ROLE ||--o| SYS_ROLE : inherits
+  SYS_ROLE ||--o{ SYS_ROLE_MENU : navigates
+  SYS_MENU ||--o{ SYS_ROLE_MENU : visible
 :::
 
-```text
-packages/
-├── server-common/
-├── server-contracts/
-├── server-core/
-├── server-access/
-│   ├── auth/
-│   └── rbac/
-│       ├── user/
-│       ├── role/
-│       ├── dept/
-│       ├── menu/
-│       ├── permission/
-│       ├── param-config/
-│       └── shared/permission/
-├── server-dict/
-├── server-log/
-├── server-todo/
-└── server-db-*
-```
-
-宿主装配：
+核心原则：
 
 ```text
-server/src/modules/access/auth/
-server/src/modules/access/permission/
+iam_permission + iam_role_permission = 授权事实
+sys_menu + sys_role_menu = 导航事实
+两者不互相推导
 ```
 
-## 3. 阶段
+## 3. Casbin 模型
+
+### 3.1 功能权限
+
+```ini
+[request_definition]
+r = sub, dom, obj, act
+
+[policy_definition]
+p = sub, dom, obj, act
+
+[role_definition]
+g = _, _
+
+[policy_effect]
+e = some(where (p.eft == allow))
+
+[matchers]
+m = r.dom == p.dom && r.obj == p.obj && r.act == p.act && g(r.sub, p.sub)
+```
+
+- `dom`：`admin` / `client`，或未来租户；
+- `sub`：`user:<id>` / `role:<code>`；
+- `obj`：资源，例如 `system:user`；
+- `act`：动作，例如 `list`；
+- `g`：用户→角色、角色→父角色。
+
+### 3.2 数据权限
+
+数据权限单独一个 enforcer：
+
+```ini
+[request_definition]
+r = sub, obj, act
+
+[policy_definition]
+p = role, obj, act, scope, cond
+
+[matchers]
+m = r.obj.type == p.obj
+    && r.act == p.act
+    && hasRole(r.sub, p.role)
+    && scopeAllows(p.scope, p.role, r.sub, r.obj)
+    && eval(p.cond)
+```
+
+`hasRole` 与 `scopeAllows` 只读 `Principal`，不查数据库。
+
+第一版建议：
+
+- `scope` 只支持枚举：`all`、`dept`、`dept_subtree`、`self`、`custom`；
+- `cond` 先限制为白名单字段/操作符，不开放任意 `eval`；
+- 列表查询与单行校验共用同一套谓词。
+
+### 3.3 只读派生适配器
+
+Casbin 不直接写数据库：
+
+```text
+MySQL 关系表
+  -> AuthzSnapshot
+  -> DerivedAdapter
+  -> Casbin Enforcer
+```
+
+写入统一走：
+
+```text
+RoleService / PermissionService
+  -> 更新关系表
+  -> 递增 iam_policy_version
+  -> 发布版本变更
+```
+
+禁止 Casbin `autoSave`，避免绕过审计和版本控制。
+
+## 4. 运行时
+
+### 4.1 请求链路
+
+:::mermaid
+sequenceDiagram
+  participant C as Client
+  participant JWT as JwtAuthGuard
+  participant AZ as AuthzGuard
+  participant E as AuthzEngine
+  participant DB as MySQL
+
+  C->>JWT: Bearer token
+  JWT->>JWT: 校验签名 / audience / 黑名单
+  JWT->>AZ: userId
+  AZ->>E: can(userId, resource, action)
+  E-->>AZ: allow / deny
+  AZ->>DB: 业务查询（仅业务需要时）
+  DB-->>C: 数据
+:::
+
+授权判定不查 Redis、不查角色表。
+
+### 4.2 Guard 职责
+
+```text
+JwtAuthGuard
+  - token 有效性
+  - audience
+  - 黑名单 / 密码版本 / 单端登录
+
+AuthzGuard
+  - @Public / @AllowAnon
+  - @RequirePermission
+  - superadmin bypass
+  - AuthzEngine.can(uid, resource, action)
+```
+
+不再从 `request.user.roles` 做最终判断。  
+JWT 中的 roles 只用于前端/边缘粗判。
+
+### 4.3 权限查询
+
+`GET /api/account/permissions` 直接从快照读取：
+
+```ts
+engine.getPermCodes(userId)
+```
+
+删除：
+
+```text
+auth:permission:*
+MenuService.refreshPerms
+MenuService.refreshOnlineUserPerms
+```
+
+认证相关的 Redis 仍然保留：
+
+```text
+token 黑名单
+密码版本
+在线 token
+```
+
+## 5. 策略快照
+
+### 5.1 快照内容
+
+```ts
+interface AuthzSnapshot {
+  version: number
+  assignments: Array<{ userId: number; role: string }>
+  inheritances: Array<{ child: string; parent: string }>
+  grants: Array<{ role: string; resource: string; action: string; audience: string }>
+  dataRules: Array<{
+    role: string
+    resource: string
+    action: string
+    scope: DataScope
+    cond: string
+  }>
+  roleDepts: Array<{ role: string; deptId: number }>
+}
+```
+
+### 5.2 加载与重载
 
 :::mermaid
 flowchart LR
-  P0["P0<br/>契约下沉"] --> P05["P0.5<br/>common/db 下沉"]
-  P05 --> P1["P1<br/>server-access"]
-  P1 --> P2["P2<br/>RBAC 领域迁入"]
-  P2 --> P3["P3<br/>Auth 直接依赖 RBAC"]
-  P3 --> P4["P4<br/>Todo 独立"]
-  P4 --> P5["P5<br/>路由迁移"]
-  P5 --> P6["P6<br/>清理与验证"]
+  DB["MySQL 关系表"] --> Load["PolicySource.load()"]
+  Load --> Build["构建新 Enforcer"]
+  Build --> Swap["原子替换 runtime"]
+  Swap --> Serve["请求期内存判定"]
+  Write["角色/权限变更"] --> Version["iam_policy_version + 1"]
+  Version --> Notify["Redis Pub/Sub + 轮询"]
+  Notify --> Load
 :::
 
-### P0：访问契约下沉
+规则：
 
-移动到 `server-contracts`：
+- 启动时加载全量快照；
+- 变更事务内递增版本；
+- 先构建新 enforcer，成功后再替换；
+- 加载失败保留旧策略；
+- Redis 广播 + 30 秒轮询兜底；
+- 权限撤销最终一致，不是强一致。
 
-- `Public`
-- `AllowAnon`
-- `RequirePermission` / `RequirePermissions`
-- `AuthUser`
-- `AuthUserInfo` / `AccessAudience`
-- `PUBLIC_KEY` / `PERMISSION_KEY` / `RESOURCE_KEY`
-- `Roles`
+## 6. API 变更
 
-结果：rbac 不再依赖 auth 包。
+### 6.1 角色权限
 
-### P0.5：common / db 下沉
+```http
+GET /api/rbac/roles/:id/permissions
+PUT /api/rbac/roles/:id/permissions
 
-原计划没有包含这一步，但实际执行 P2 时必须先完成：
-
-- `server-common`：constants、decorators、dto、exceptions、models、pipes、utils、pagination、env；
-- `server-db-core`：`BaseEntity`、`BaseRepository`、唯一性约束。
-
-否则 user/role/dept/menu 无法脱离 server 的 `~` 别名。
-
-### P1：创建 server-access
-
-合并：
-
-```text
-packages/server-auth
-packages/server-rbac
+{
+  "codes": [
+    "system:user:list",
+    "system:user:create",
+    "system:role:list"
+  ]
+}
 ```
 
-为：
+不再接收：
 
 ```text
-packages/server-access/src/auth
-packages/server-access/src/rbac
+menuIds
+extraPermissionIds
 ```
 
-auth 与 rbac 保留为两个 Nest 模块，但在同一个包内，允许直接 import。
+### 6.2 数据规则
 
-### P2：RBAC 领域迁入
+```http
+GET /api/rbac/roles/:id/data-rules
+PUT /api/rbac/roles/:id/data-rules
 
-移动到 `server-access/rbac`：
-
-- user
-- role
-- dept
-- menu
-- permission
-- param-config
-- shared/permission
-
-删除 server 本地旧模块。
-
-### P3：Auth 直接依赖 RBAC
-
-`AuthService` 直接注入：
-
-```text
-UserService
-RoleService
-MenuService
-TokenService
+{
+  "rules": [
+    {
+      "resource": "order",
+      "action": "read",
+      "scope": "dept_subtree",
+      "cond": ""
+    }
+  ]
+}
 ```
 
-删除领域端口：
+### 6.3 菜单
 
-```text
-AUTH_USER_PORT
-AUTH_ACCOUNT_PORT
-AUTH_ROLE_PORT
-AUTH_MENU_PORT
+```http
+POST /api/rbac/menus
+PUT /api/rbac/menus/:id
 ```
 
-`AUTH_LOGIN_LOG_PORT` / `AUTH_CAPTCHA_LOG_PORT` 保留为日志基础设施端口，`AUTH_MAIL_PORT` 随邮件模块删除。
+移除 `permission` 字段。  
+菜单只保存路径、组件、图标、排序、显隐。
 
-保留基础设施端口：
+### 6.4 权限目录
 
-```text
-AUTH_LOGIN_LOG_PORT
-AUTH_CAPTCHA_LOG_PORT
-AUTH_CACHE_PORT
-AUTH_TOKEN_STORE_PORT
+```http
+GET /api/rbac/permissions?audience=admin
 ```
 
-### P4：Todo 独立
+返回按 `group_name/resource` 分组的资源权限树，前端角色表单直接使用。
 
-`server-todo` 只依赖：
+## 7. 前端调整
+
+### 7.1 角色授权
+
+从菜单树改为资源权限树：
 
 ```text
-server-contracts
-server-db-core
+system
+├── user
+│   ├── list
+│   ├── create
+│   ├── update
+│   └── delete
+├── role
+│   ├── list
+│   └── ...
+└── menu
 ```
 
-通过 `TodoExtension` 注册。
+提交 `codes`，不再提交 `menuIds`。
 
-### P5：路由迁移
+### 7.2 菜单管理
 
-新增：
+删除：
 
 ```text
-/api/rbac/*
-/api/dict/*
-/api/log/*
+权限标识
+```
+
+菜单只管理导航。
+
+### 7.3 路由与按钮
+
+- 路由 meta 中声明所需权限码；
+- 前端根据 `/api/account/permissions` 返回的 codes 控制显示；
+- 后端仍然做最终校验；
+- 前端隐藏不等于安全。
+
+## 8. ESA KV 设计
+
+### 8.1 定位
+
+ESA KV 不保存授权事实，只保存：
+
+```text
+全局、低频写、可版本化的只读投影
+```
+
+适合：
+
+- 权限目录；
+- 角色-权限矩阵；
+- 路由 manifest；
+- 前端菜单元数据。
+
+不适合：
+
+- 用户级实时权限；
+- 权限撤销状态；
+- 行级数据权限；
+- 需要强一致的授权判断。
+
+### 8.2 版本化键
+
+```text
+authz:admin:current
+  -> { "version": 42, "manifest": "authz:admin:v42" }
+
+authz:admin:v42:catalog
+authz:admin:v42:role-permissions
+authz:admin:v42:routes
+```
+
+写入顺序：
+
+```text
+1. 写完整 v43 快照
+2. 写成功后更新 current
+3. 旧版本延迟清理
+```
+
+读取顺序：
+
+```text
+1. 读 current
+2. 读对应版本快照
+3. 按版本缓存
+```
+
+### 8.3 大对象放 CDN
+
+如果快照较大：
+
+```text
+ESA KV: current -> { version, url }
+CDN/OSS: /authz/v42.json
+```
+
+缓存头：
+
+```http
+# 版本化快照
+Cache-Control: public, max-age=31536000, immutable
+
+# current manifest
+Cache-Control: public, max-age=30
+```
+
+### 8.4 边缘不做最终授权
+
+ESA 边缘函数可以：
+
+- 校验 JWT 签名；
+- 校验 audience；
+- 读取全局权限目录；
+- 做粗粒度路由判断。
+
+但必须由后端再次执行：
+
+```text
+AuthzEngine.can(userId, resource, action)
+```
+
+边缘缓存可能是旧版本，不能作为最终安全边界。
+
+## 9. 迁移步骤
+
+### P0：契约与模型
+
+- 新增 `iam_role_data_rule`；
+- 新增 `iam_policy_version`；
+- `sys_role` 增加 `parent_id`；
+- `iam_permission` 增加 `status`、`source`；
+- 确认 `audience` 进入 Casbin domain。
+
+### P1：权限数据解耦
+
+- 角色权限继续保留在 `iam_role_permission`；
+- 一次性把现有 `menuIds` 对应权限回填到角色权限；
+- 把 `extraPermissionIds` 合并进角色权限；
+- 停止 `syncMenuDefinitions` / `syncAllRoleMenuPermissions`；
+- 删除 `RBAC_MENU_PORT`；
+- 删除 `sys_menu.permission`。
+
+### P2：角色授权 API
+
+- `PUT /roles/:id/permissions` 接收 `codes`；
+- 删除 `menuIds`、`extraPermissionIds`；
+- 菜单管理移除权限字段；
+- 前端角色表单切换为资源权限树。
+
+### P3：Casbin 功能权限
+
+- 实现 `PolicySource`、`DerivedAdapter`、`AuthzRuntime`；
+- 加载 assignments / inheritances / grants；
+- 实现 `can`、`getPermCodes`、`getImplicitRoles`；
+- `AuthzGuard` 改为 `engine.can`；
+- 删除请求期角色查询和 Redis 权限读取。
+
+### P4：数据权限
+
+- 增加 `scope` 枚举与 `Principal`；
+- 实现 `rulePredicate`；
+- 列表查询 SQL 下推；
+- 单行详情/修改前复核；
+- `cond` 先做白名单，不开放任意表达式。
+
+### P5：ESA KV 投影
+
+- 发布版本化快照；
+- KV 只存 manifest/全局目录；
+- 大对象放 CDN/OSS；
+- 边缘只做粗判，后端最终授权。
+
+### P6：清理
+
+删除：
+
+```text
+system/src/modules/.../menu 权限同步逻辑
+RBAC_MENU_PORT
+auth:permission:* 缓存
+role.menuIds 授权字段
+role.extraPermissionIds
+sys_menu.permission
 ```
 
 保留：
 
 ```text
-/api/system/users
-/api/system/roles
-/api/system/depts
-/api/system/menus
-/api/system/permissions
-/api/system/dict-*
-/api/system/log/*
+sys_menu
+sys_role_menu
 ```
 
-### P6：清理
+仅用于导航。
 
-已删除：
+## 10. 兼容与回滚
 
-- `packages/server-auth`
-- `packages/server-rbac`
-- `server/src/modules/user`
-- `server/src/modules/system/role`
-- `server/src/modules/system/dept`
-- `server/src/modules/system/menu`
-- `server/src/modules/system/param-config`
-- `server/src/modules/todo`
-- `server/src/core/mailer`
-- `ResourceGuard` / `@Resource`
-- 邮件配置、模板、SMTP 环境变量、Web `authEmail` API
+- `/api/system/*` 旧路由保留一个版本；
+- 角色接口先双读 `codes` / `menuIds`，再切主路径；
+- 权限快照加载失败时保留旧 runtime；
+- 可回退到旧 RBAC Guard 的环境变量开关；
+- 数据迁移只做增量回填，不物理删除旧列，确认后再清理。
 
-## 4. 关键决策
+## 11. 风险
 
-### auth + rbac 同包
+| 风险 | 处理 |
+| --- | --- |
+| Casbin 模型复杂度 | 功能/数据两个 enforcer，分别测试 |
+| `eval(cond)` 注入 | 白名单字段/操作符，或预编译 AST |
+| MySQL SQL 方言 | `?` / `IN (?)`，不要照搬 PostgreSQL `$1` |
+| 快照内存 | 按租户/应用分片，监控大小 |
+| 角色继承成环 | 写入检测 + 深度限制 |
+| 撤销非实时 | Redis 广播 + 短轮询；高风险操作回源 |
+| audience 丢失 | Casbin 增加 domain |
+| 边缘缓存旧策略 | 边缘只做粗判，后端最终校验 |
+| 菜单解耦后导航 | `sys_role_menu` 仅导航，或前端按路由权限过滤 |
 
-两个模块需要相互协作：
+## 12. 验收标准
 
-```text
-auth -> rbac UserService / RoleService / MenuService
-rbac -> contracts 装饰器
-```
-
-如果拆成两个 npm 包，直接 import 会形成包循环。因此放在 `server-access` 内，保持模块边界而不制造包级循环。
-
-### Guard 归属
-
-AuthExtension 注册：
-
-```ts
-{ provide: APP_GUARD, useClass: JwtAuthGuard }
-{ provide: APP_GUARD, useClass: RbacGuard }
-```
-
-AppModule 不再持有 auth/rbac Guard。
-
-### 兼容路由
-
-所有迁移模块保留旧 `/api/system/*` 路径，前端可以逐步切换。
-
-## 5. 验证
-
-- `pnpm lint` ✅
-- `pnpm --filter nest-admin test` ✅ 77 tests
-- `pnpm build` ✅
-- 登录 ✅
-- `/api/account/permissions` ✅ 43 条
-- `/api/rbac/users`、`/api/system/users` ✅
-- `/api/dict/types`、`/api/system/dict-type` ✅
-- `/api/log/login/list`、`/api/system/log/login/list` ✅
-- `/api/extensions/todo` ✅
-- 未登录访问受保护接口返回 `1101` ✅
-
-## 6. 后续
-
-- `param-config` 从 rbac 拆成独立系统模块；
-- 独立 `apps/client-api`；
-- 完全切换到 `server-db-mysql` / `server-db-postgres` 连接包；
-- 增加 dependency-cruiser 规则，禁止包反向依赖 server；
-- 前端逐步从 `/api/system/*` 切到新路径。
+- [ ] `sys_menu` 不再有 `permission`；
+- [ ] 角色授权只提交 `codes`；
+- [ ] `iam_role_permission` 是唯一授权事实源；
+- [ ] `AuthzGuard` 不查 Redis、不查角色表；
+- [ ] 角色继承可用，且有防环校验；
+- [ ] 数据权限列表与单行校验语义一致；
+- [ ] `GET /api/account/permissions` 从快照读取；
+- [ ] 多实例策略版本可重载；
+- [ ] ESA KV 只存全局只读投影；
+- [ ] 边缘不能替代后端最终授权；
+- [ ] 旧 `/api/system/*` 路径有兼容方案；
+- [ ] 权限变更后无需用户重新登录即可生效。

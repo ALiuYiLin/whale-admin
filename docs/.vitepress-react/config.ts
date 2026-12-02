@@ -44,7 +44,7 @@ export default defineConfig({
             { text: 'Todo 扩展', link: '/architecture/todo' },
             { text: '数据库适配', link: '/architecture/database' },
             { text: '扩展机制实现', link: '/architecture/mechanism' },
-            { text: '重构记录', link: '/architecture/refactor-plan' },
+            { text: 'RBAC 重构方案', link: '/architecture/refactor-plan' },
           ],
         },
       ],
