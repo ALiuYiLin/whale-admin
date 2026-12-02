@@ -37,11 +37,34 @@ export default defineConfig({
           text: '架构',
           items: [
             { text: '总体架构', link: '/architecture/' },
-            { text: '认证模块 auth', link: '/architecture/auth' },
-            { text: '权限模块 rbac', link: '/architecture/rbac' },
-            { text: '字典模块 dict', link: '/architecture/dict' },
-            { text: '日志模块 log', link: '/architecture/log' },
-            { text: 'Todo 扩展', link: '/architecture/todo' },
+            {
+              text: 'access 模块',
+              items: [
+                { text: '总体架构', link: '/architecture/access/' },
+                { text: '数据库设计', link: '/architecture/access/db' },
+              ],
+            },
+            {
+              text: 'dict 模块',
+              items: [
+                { text: '总体架构', link: '/architecture/dict/' },
+                { text: '数据库设计', link: '/architecture/dict/db' },
+              ],
+            },
+            {
+              text: 'log 模块',
+              items: [
+                { text: '总体架构', link: '/architecture/log/' },
+                { text: '数据库设计', link: '/architecture/log/db' },
+              ],
+            },
+            {
+              text: 'todo 模块',
+              items: [
+                { text: '总体架构', link: '/architecture/todo/' },
+                { text: '数据库设计', link: '/architecture/todo/db' },
+              ],
+            },
             { text: '数据库适配', link: '/architecture/database' },
             { text: '扩展机制实现', link: '/architecture/mechanism' },
             { text: 'RBAC 重构方案', link: '/architecture/refactor-plan' },

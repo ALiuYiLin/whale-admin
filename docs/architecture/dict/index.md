@@ -1,8 +1,8 @@
 <script>
-import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
+import { Mermaid } from '../../.vitepress-react/components/Mermaid.tsx'
 </script>
 
-# 字典模块 dict
+# dict 模块
 
 `@whale-admin/server-dict` 是独立的同级应用模块，负责字典类型和字典项。
 
@@ -11,7 +11,7 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 - 拥有 `/api/dict/types`、`/api/dict/items`；
 - 保留 `/api/system/dict-type`、`/api/system/dict-item` 兼容路径；
 - 只依赖 `server-common`、`server-contracts`、`server-db-core`；
-- 不依赖 auth/rbac 的实现，只使用 `@RequirePermission` 元数据；
+- 不依赖 auth/rbac 实现，只使用 `@RequirePermission` 元数据；
 - 权限由全局 `JwtAuthGuard` + `RbacGuard` 执行。
 
 ## 1. 目录结构
@@ -21,19 +21,7 @@ packages/server-dict/src/
 ├── dict.module.ts
 ├── dict.extension.ts
 ├── dict-type/
-│   ├── controllers/
-│   ├── dto/
-│   ├── entities/
-│   ├── repositories/
-│   ├── services/
-│   └── dict-type.module.ts
 └── dict-item/
-    ├── controllers/
-    ├── dto/
-    ├── entities/
-    ├── repositories/
-    ├── services/
-    └── dict-item.module.ts
 ```
 
 ## 2. 模块组成
@@ -85,20 +73,13 @@ export function createDictExtension() {
 }
 ```
 
-`main.ts`：
-
 ```ts
 whale.use(createDictExtension())
 ```
 
-## 5. 数据表
+## 5. 数据库设计
 
-```text
-sys_dict_type
-sys_dict_item
-```
-
-字典项通过 `typeId` 关联字典类型。
+[dict 数据库设计](./db.md)
 
 ## 6. 边界
 
