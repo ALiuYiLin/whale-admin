@@ -366,7 +366,7 @@ declare namespace API {
 
   type MenuDto = {
     /** 菜单类型 */
-    type: 0 | 1 | 2;
+    type: 0 | 1;
     /** 父级菜单 */
     parentId: number;
     /** 菜单或权限名称 */
@@ -424,7 +424,7 @@ declare namespace API {
 
   type MenuListParams = {
     /** 菜单类型 */
-    type?: 0 | 1 | 2;
+    type?: 0 | 1;
     /** 父级菜单 */
     parentId?: number;
     /** 菜单或权限名称 */
@@ -471,7 +471,7 @@ declare namespace API {
 
   type MenuUpdateDto = {
     /** 菜单类型 */
-    type?: 0 | 1 | 2;
+    type?: 0 | 1;
     /** 父级菜单 */
     parentId?: number;
     /** 菜单或权限名称 */

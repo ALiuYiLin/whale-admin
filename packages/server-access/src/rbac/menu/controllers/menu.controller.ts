@@ -45,14 +45,14 @@ export class MenuController {
   }
 
   @Get(':id')
-  @ApiOperation({ summary: '获取菜单或权限信息' })
+  @ApiOperation({ summary: '获取菜单信息' })
   @Perm(permissions.READ)
   async info(@IdParam() id: number) {
     return this.menuService.getMenuItemAndParentInfo(id)
   }
 
   @Post()
-  @ApiOperation({ summary: '新增菜单或权限' })
+  @ApiOperation({ summary: '新增菜单' })
   @Perm(permissions.CREATE)
   async create(@Body(CreatorPipe) dto: MenuDto): Promise<void> {
     // check
@@ -64,7 +64,7 @@ export class MenuController {
   }
 
   @Put(':id')
-  @ApiOperation({ summary: '更新菜单或权限' })
+  @ApiOperation({ summary: '更新菜单' })
   @Perm(permissions.UPDATE)
   async update(@IdParam() id: number, @Body(UpdaterPipe) dto: MenuUpdateDto): Promise<void> {
     // check
@@ -76,7 +76,7 @@ export class MenuController {
   }
 
   @Delete(':id')
-  @ApiOperation({ summary: '删除菜单或权限' })
+  @ApiOperation({ summary: '删除菜单' })
   @Perm(permissions.DELETE)
   async delete(@IdParam() id: number): Promise<void> {
     if (await this.menuService.checkRoleByMenuId(id))

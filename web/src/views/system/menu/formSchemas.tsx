@@ -4,9 +4,8 @@ import { asyncRoutes } from '@/router/asyncModules';
 import Api from '@/api/';
 import { findPath, str2tree } from '@/utils/common';
 
-/** 菜单类型 0: 目录 | 1: 菜单 | 2: 按钮 */
+/** 菜单类型 0: 目录 | 1: 菜单 */
 const isMenu = (type: API.MenuDto['type']) => type === 1;
-const isButton = (type: API.MenuDto['type']) => type === 2;
 
 export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
   {
@@ -25,17 +24,13 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
           label: '菜单',
           value: 1,
         },
-        {
-          label: '权限',
-          value: 2,
-        },
       ],
     },
   },
   {
     field: 'name',
     component: 'Input',
-    label: ({ formModel }) => (isButton(formModel['type']) ? '权限名称' : '节点名称'),
+    label: '节点名称',
     rules: [{ required: true, type: 'string' }],
   },
   {
@@ -63,7 +58,7 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
     field: 'path',
     component: 'Input',
     label: '路由地址',
-    vIf: ({ formModel }) => !isButton(formModel['type']),
+    vIf: () => true,
     rules: [{ required: true, type: 'string' }],
   },
   {
@@ -83,7 +78,7 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
     field: 'icon',
     component: () => IconPicker,
     label: '节点图标',
-    vIf: ({ formModel }) => !isButton(formModel['type']),
+    vIf: () => true,
   },
   {
     field: 'orderNo',
@@ -113,14 +108,14 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
         { label: '否', value: false },
       ],
     },
-    vIf: ({ formModel }) => !isButton(formModel['type']),
+    vIf: () => true,
   },
   {
     field: 'extOpenMode',
     component: 'RadioGroup',
     label: '打开方式',
     defaultValue: 1,
-    vIf: ({ formModel }) => !isButton(formModel['type']) && formModel['isExt'],
+    vIf: ({ formModel }) => formModel['isExt'],
     colProps: {
       span: 12,
     },
@@ -174,7 +169,7 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
         { label: '否', value: 0 },
       ],
     },
-    vIf: ({ formModel }) => !isButton(formModel['type']),
+    vIf: () => true,
   },
   {
     field: 'activeMenu',
@@ -187,7 +182,7 @@ export const useMenuSchemas = (): FormSchema<API.MenuDto>[] => [
     componentProps: {
       placeholder: '需要高亮的菜单项(节点名称)',
     },
-    vIf: ({ formModel }) => !formModel['show'] && !isButton(formModel['type']),
+    vIf: ({ formModel }) => !formModel['show'],
   },
   {
     field: 'status',

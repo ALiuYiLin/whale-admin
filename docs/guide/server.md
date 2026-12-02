@@ -168,6 +168,9 @@ mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/nest_admin.sql
 
 # 3. 应用 RBAC 解耦迁移
 mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_rbac_decouple.sql
+
+# 4. 清理旧表与旧权限菜单
+mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_rbac_cleanup.sql
 ```
 
 - SQL 内含 `DROP TABLE IF EXISTS`，**导入已有库会清空数据**；

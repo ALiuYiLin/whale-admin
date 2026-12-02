@@ -50,9 +50,6 @@ export class MenuService {
   }
 
   async check(dto: Partial<MenuDto>): Promise<void | never> {
-    if (dto.type === 2 && !dto.parentId)
-      throw new BusinessException(ErrorEnum.PERMISSION_REQUIRES_PARENT)
-
     if (dto.type === 1 && dto.parentId) {
       const parent = await this.getMenuItemInfo(dto.parentId)
       if (isEmpty(parent))
@@ -68,10 +65,8 @@ export class MenuService {
     const menus = await this.menuRepository.findByParentId(mid)
 
     for (const menu of menus) {
-      if (menu.type !== 2) {
-        const c = await this.findChildMenus(menu.id)
-        allMenus.push(c)
-      }
+      const c = await this.findChildMenus(menu.id)
+      allMenus.push(c)
       allMenus.push(menu.id)
     }
     return allMenus

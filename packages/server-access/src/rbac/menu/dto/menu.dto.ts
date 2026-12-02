@@ -12,17 +12,10 @@ import {
 
 import { OperatorDto } from '@whale-admin/server-common/dto/operator.dto'
 
-/**
- * 与库表 sys_menu.type、种子数据以及前端选项一致，数值不可对调：
- * 0 目录、1 菜单、2 权限。
- */
+/** 菜单类型：0 目录、1 菜单 */
 enum MenuType {
-  /** 目录 */
   MENU_GROUP = 0,
-  /** 菜单 */
   MENU = 1,
-  /** 权限 */
-  PERMISSION = 2,
 }
 
 export class MenuDto extends OperatorDto {
@@ -31,18 +24,17 @@ export class MenuDto extends OperatorDto {
 菜单类型:
 - 0: 目录
 - 1: 菜单
-- 2: 权限
     `,
     enum: MenuType,
   })
-  @IsIn([0, 1, 2])
+  @IsIn([0, 1])
   type: MenuType
 
   @ApiProperty({ description: '父级菜单' })
   @IsOptional()
   parentId: number
 
-  @ApiProperty({ description: '菜单或权限名称' })
+  @ApiProperty({ description: '菜单名称' })
   @IsString()
   @MinLength(2)
   name: string
@@ -53,12 +45,10 @@ export class MenuDto extends OperatorDto {
   orderNo: number
 
   @ApiProperty({ description: '前端路由地址' })
-  // @Matches(/^[/]$/)
-  @ValidateIf(o => o.type !== MenuType.PERMISSION)
+  @IsString()
   path: string
 
   @ApiProperty({ description: '是否外链', default: false })
-  @ValidateIf(o => o.type !== MenuType.PERMISSION)
   @IsBoolean()
   isExt: boolean
 
@@ -68,12 +58,11 @@ export class MenuDto extends OperatorDto {
   extOpenMode: number
 
   @ApiProperty({ description: '菜单是否显示', default: 1 })
-  @ValidateIf((o: MenuDto) => o.type !== MenuType.PERMISSION)
   @IsIn([0, 1])
   show: number
 
   @ApiProperty({ description: '设置当前路由高亮的菜单项，一般用于详情页' })
-  @ValidateIf((o: MenuDto) => o.type !== MenuType.PERMISSION && o.show === 0)
+  @ValidateIf((o: MenuDto) => o.show === 0)
   @IsString()
   @IsOptional()
   activeMenu?: string
@@ -89,12 +78,10 @@ export class MenuDto extends OperatorDto {
 
   @ApiProperty({ description: '菜单图标' })
   @IsOptional()
-  @ValidateIf((o: MenuDto) => o.type !== MenuType.PERMISSION)
   @IsString()
   icon?: string
 
   @ApiProperty({ description: '菜单路由路径或外链' })
-  @ValidateIf((o: MenuDto) => o.type !== MenuType.PERMISSION)
   @IsString()
   @IsOptional()
   component?: string
