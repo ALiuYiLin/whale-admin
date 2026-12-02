@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 
 import { Inject, Injectable } from '@nestjs/common'
 
+import { AuthzSnapshotService } from '../rbac/authz-snapshot.service'
 import { MenuService } from '../rbac/menu/services/menu.service'
 import { RoleService } from '../rbac/role/services/role.service'
 import { UserService } from '../rbac/user/services/user.service'
@@ -30,6 +31,7 @@ export class AuthService {
     private readonly menuService: MenuService,
     private readonly roleService: RoleService,
     private readonly userService: UserService,
+    private readonly snapshot: AuthzSnapshotService,
     @Inject(AUTH_LOGIN_LOG_PORT)
     private readonly loginLogPort: AuthLoginLogPort,
     private readonly tokenService: TokenService,
@@ -123,7 +125,8 @@ export class AuthService {
   }
 
   async getPermissions(uid: number): Promise<string[]> {
-    return this.menuService.getPermissions(uid, this.options.audience)
+    const roles = await this.roleService.getRoleValuesByUser(uid)
+    return this.snapshot.getPermissions(roles, this.options.audience)
   }
 
   async getPermissionsCache(uid: number): Promise<string[]> {

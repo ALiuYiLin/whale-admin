@@ -8,6 +8,10 @@ import { UserEntity } from '../../user/entities/user.entity'
 
 @Entity({ name: 'sys_role' })
 export class RoleEntity extends CompleteEntity {
+  @Column({ name: 'parent_id', nullable: true })
+  @ApiProperty({ description: '父角色 ID' })
+  parentId: number | null
+
   @Column({ length: 50, unique: true })
   @ApiProperty({ description: '角色名' })
   name: string

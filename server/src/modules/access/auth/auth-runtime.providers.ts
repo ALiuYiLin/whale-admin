@@ -5,9 +5,9 @@ import { ConfigService } from '@nestjs/config'
 import {
   AUTH_ERROR_FACTORY,
   AUTH_GUARD_RUNTIME,
-  AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
   AuthService,
+  AuthzSnapshotService,
   checkIsDemoMode,
   RBAC_CHECKER,
   RBAC_ERROR_FACTORY,
@@ -16,7 +16,7 @@ import {
   UserService,
 } from '@whale-admin/server-access'
 
-import { genTokenBlacklistKey } from '@whale-admin/server-common/cache/keys'
+import { genAuthPrincipalKey, genAuthPVKey, genAuthTokenKey, genTokenBlacklistKey } from '@whale-admin/server-common/cache/keys'
 import { ErrorEnum } from '@whale-admin/server-common/constants/error-code.constant'
 import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exception'
@@ -39,22 +39,13 @@ export const authRuntimeProviders: Provider[] = [
     },
   },
   {
-    provide: AUTH_PRINCIPAL_READER,
-    inject: [UserService, RoleService],
-    useFactory: (userService: UserService, roleService: RoleService) => ({
-      findActiveUser: async (uid: number) => {
-        const user = await userService.findUserById(uid)
-        return user && user.status === 1 ? { id: user.id } : null
-      },
-      getRoles: (uid: number) => roleService.getRoleValuesByUser(uid),
-    }),
-  },
-  {
     provide: AUTH_GUARD_RUNTIME,
-    inject: [AuthService, TokenService, REDIS_CLIENT, ConfigService],
+    inject: [AuthService, TokenService, UserService, RoleService, REDIS_CLIENT, ConfigService],
     useFactory: (
       authService: AuthService,
       tokenService: TokenService,
+      userService: UserService,
+      roleService: RoleService,
       redis: Redis,
       configService: ConfigService<ConfigKeyPaths>,
     ) => {
@@ -72,6 +63,46 @@ export const authRuntimeProviders: Provider[] = [
         hasIssuedAccessToken: (token: string) => tokenService.hasIssuedAccessToken(token),
         getPasswordVersion: (uid: number) => authService.getPasswordVersionByUid(uid),
         getTokenByUid: (uid: number) => authService.getTokenByUid(uid),
+        getAuthState: async (uid: number, token: string | null) => {
+          const principalKey = genAuthPrincipalKey(uid)
+          const tokenKey = token ? genTokenBlacklistKey(token) : ''
+          const keys = [principalKey, tokenKey]
+          if (!app.multiDeviceLogin)
+            keys.push(genAuthTokenKey(uid))
+          const [cached, revoked, currentToken] = await redis.mget(keys)
+
+          if (revoked)
+            return null
+          if (!app.multiDeviceLogin && currentToken !== token)
+            return null
+
+          if (cached) {
+            try {
+              return { principal: JSON.parse(cached), revoked: false }
+            }
+            catch {
+              await redis.del(principalKey)
+            }
+          }
+
+          const user = await userService.findUserById(uid)
+          if (!user)
+            return null
+
+          const roles = await roleService.getRoleValuesByUser(uid)
+          const passwordVersion = (await redis.get(genAuthPVKey(uid))) ?? '1'
+          const principal = {
+            uid,
+            roles,
+            status: user.status === 1 ? 'active' : 'disabled',
+            passwordVersion,
+            tokenVersion: 0,
+            policyVersion: 0,
+          }
+
+          await redis.set(principalKey, JSON.stringify(principal), 'EX', 300)
+          return { principal, revoked: false }
+        },
       }
     },
   },
@@ -87,13 +118,9 @@ export const authRuntimeProviders: Provider[] = [
   },
   {
     provide: RBAC_CHECKER,
-    inject: [AuthService],
-    useFactory: (authService: AuthService) => ({
-      getRoles: (uid: number) => authService.getRoleValuesByUid(uid),
-      getPermissions: async (uid: number) => {
-        const cached = await authService.getPermissionsCache(uid)
-        return cached.length ? cached : authService.getPermissions(uid)
-      },
+    inject: [AuthzSnapshotService],
+    useFactory: (snapshot: AuthzSnapshotService) => ({
+      getPermissions: (roles: string[], audience?: string) => snapshot.getPermissions(roles, audience),
     }),
   },
   {

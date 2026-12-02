@@ -32,44 +32,32 @@ export const roleSchemas: FormSchema<API.RoleDto>[] = [
     },
   },
   {
+    field: 'parentId',
+    label: '父角色 ID',
+    component: 'InputNumber',
+    componentProps: {
+      min: 1,
+      style: { width: '100%' },
+    },
+  },
+  {
     field: 'remark',
     component: 'InputTextArea',
     label: '备注',
   },
   {
-    field: 'menuIds',
+    field: 'codes',
     component: 'Tree',
-    label: '菜单权限',
+    label: '资源权限',
     componentProps: {
       checkable: true,
       vModelKey: 'checkedKeys',
       fieldNames: {
         title: 'name',
-        key: 'id',
+        key: 'code',
       },
       style: {
-        height: '350px',
-        paddingTop: '5px',
-        overflow: 'auto',
-        borderRadius: '6px',
-        border: '1px solid #dcdfe6',
-        resize: 'vertical',
-      },
-    },
-  },
-  {
-    field: 'extraPermissionIds',
-    component: 'Tree',
-    label: '扩展权限',
-    componentProps: {
-      checkable: true,
-      vModelKey: 'checkedKeys',
-      fieldNames: {
-        title: 'name',
-        key: 'id',
-      },
-      style: {
-        height: '180px',
+        height: '420px',
         paddingTop: '5px',
         overflow: 'auto',
         borderRadius: '6px',

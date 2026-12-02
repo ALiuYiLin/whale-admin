@@ -5,12 +5,22 @@ import { In, Repository } from 'typeorm'
 import { IamPermissionEntity } from '../entities/iam-permission.entity'
 import { IamRolePermissionEntity } from '../entities/iam-role-permission.entity'
 
+function splitCode(code: string): [string, string] {
+  const index = code.lastIndexOf(':')
+  if (index < 0)
+    return [code, '']
+  return [code.slice(0, index), code.slice(index + 1)]
+}
+
 export interface PermissionDefinitionInput {
   code: string
-  name: string
-  group: string
-  audience: string
-  source: string
+  name?: string
+  group?: string
+  audience?: string
+  source?: string
+  resource?: string
+  action?: string
+  status?: string
 }
 
 @Injectable()
@@ -31,22 +41,25 @@ export class IamPermissionRepository {
         where: { code: definition.code },
       })
 
+      const [resource, action] = splitCode(definition.code)
+      const values = {
+        name: definition.name || definition.code,
+        groupName: definition.group || 'system',
+        audience: definition.audience || 'admin',
+        source: definition.source || 'system',
+        resource: definition.resource || resource,
+        action: definition.action || action,
+        status: definition.status || 'active',
+      }
+
       if (existing) {
-        await this.permissionRepository.update(existing.id, {
-          name: definition.name,
-          groupName: definition.group,
-          audience: definition.audience,
-          source: definition.source,
-        })
+        await this.permissionRepository.update(existing.id, values)
       }
       else {
         await this.permissionRepository.save(
           this.permissionRepository.create({
             code: definition.code,
-            name: definition.name,
-            groupName: definition.group,
-            audience: definition.audience,
-            source: definition.source,
+            ...values,
           }),
         )
       }
@@ -80,6 +93,7 @@ export class IamPermissionRepository {
       )
       .select('permission.code', 'code')
       .where('rolePermission.role_id IN (:...roleIds)', { roleIds })
+      .andWhere('permission.status = :status', { status: 'active' })
 
     if (audience)
       query.andWhere('permission.audience = :audience', { audience })
@@ -88,12 +102,16 @@ export class IamPermissionRepository {
     return [...new Set(rows.map(row => row.code))]
   }
 
+  async findCodesByRoleId(roleId: number): Promise<string[]> {
+    return this.findCodesByRoleIds([roleId])
+  }
+
   async findIdsByCodes(codes: string[]): Promise<number[]> {
     if (!codes.length)
       return []
 
     const rows = await this.permissionRepository.find({
-      where: { code: In(codes) },
+      where: { code: In(codes), status: 'active' },
       select: ['id'],
     })
     return rows.map(row => row.id)
@@ -126,6 +144,10 @@ export class IamPermissionRepository {
       select: ['id'],
     })
     return rows.map(row => row.id)
+  }
+
+  async bumpPolicyVersion(): Promise<void> {
+    await this.permissionRepository.manager.query('UPDATE iam_policy_version SET version = version + 1 WHERE id = 1')
   }
 
   async replaceRolePermissions(roleId: number, permissionIds: number[]): Promise<void> {

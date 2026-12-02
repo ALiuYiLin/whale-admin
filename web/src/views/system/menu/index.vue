@@ -56,9 +56,6 @@
           if (Array.isArray(values.component)) {
             values.component = values.component.join('/');
           }
-          if (Array.isArray(values.permission)) {
-            values.permission = values.permission.join(':');
-          }
           if (values.parentId === -1) {
             Reflect.deleteProperty(values, 'parentId');
           }

@@ -1,26 +1,22 @@
-import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
 import type { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
 import type { Pagination } from '@whale-admin/server-common/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-
-import { InjectEntityManager, InjectRepository } from '@nestjs/typeorm'
+import { InjectRepository } from '@nestjs/typeorm'
 import { isEmpty, isNil } from 'lodash'
-import { EntityManager, In, Like, Repository } from 'typeorm'
+import { In, Like, Repository } from 'typeorm'
+
 import { ROOT_ROLE_ID } from '@whale-admin/server-common/constants/system.constant'
-import { BaseRepository } from '@whale-admin/server-db-core'
-import { MenuEntity } from '../../menu/entities/menu.entity'
-import { RoleEntity } from '../entities/role.entity'
 import { paginate } from '@whale-admin/server-common/pagination/index'
+import { BaseRepository } from '@whale-admin/server-db-core'
+
+import { RoleEntity } from '../entities/role.entity'
+import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
 
 @Injectable()
 export class RoleRepository extends BaseRepository<RoleEntity> {
   constructor(
     @InjectRepository(RoleEntity)
     repository: Repository<RoleEntity>,
-    @InjectRepository(MenuEntity)
-    private readonly menuRepository: Repository<MenuEntity>,
-    @InjectEntityManager()
-    private readonly entityManager: EntityManager,
   ) {
     super(repository)
   }
@@ -41,17 +37,7 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
   }
 
   async info(id: number) {
-    const info = await this.repository
-      .createQueryBuilder('role')
-      .where({ id })
-      .getOne()
-
-    const menus = await this.menuRepository.find({
-      where: { roles: { id } },
-      select: ['id'],
-    })
-
-    return { ...info, menuIds: menus.map(m => m.id) }
+    return this.repository.createQueryBuilder('role').where({ id }).getOne()
   }
 
   async delete(id: number): Promise<void> {
@@ -60,27 +46,13 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
     await this.repository.delete(id)
   }
 
-  async create({ menuIds, extraPermissionIds: _extraPermissionIds, ...data }: RoleDto): Promise<{ roleId: number }> {
-    const role = await this.repository.save({
-      ...data,
-      menus: menuIds ? await this.menuRepository.findBy({ id: In(menuIds) }) : [],
-    })
+  async create(data: RoleDto): Promise<{ roleId: number }> {
+    const role = await this.repository.save({ ...data })
     return { roleId: role.id }
   }
 
-  async update(id: number, { menuIds, extraPermissionIds: _extraPermissionIds, ...data }: RoleUpdateDto): Promise<void> {
+  async update(id: number, data: RoleUpdateDto): Promise<void> {
     await this.repository.update(id, data)
-
-    if (menuIds === undefined)
-      return
-
-    await this.entityManager.transaction(async (manager) => {
-      const role = await this.repository.findOne({ where: { id } })
-      role.menus = menuIds.length
-        ? await this.menuRepository.findBy({ id: In(menuIds) })
-        : []
-      await manager.save(role)
-    })
   }
 
   async findRoleIdsByUser(id: number): Promise<number[]> {
@@ -88,18 +60,18 @@ export class RoleRepository extends BaseRepository<RoleEntity> {
     return isEmpty(roles) ? [] : roles.map(r => r.id)
   }
 
-  findByMenuIds(menuIds: number[]): Promise<RoleEntity[]> {
-    return this.repository.find({
-      where: {
-        menus: { id: In(menuIds) },
-      },
-    })
-  }
-
   async findValuesByIds(ids: number[]): Promise<string[]> {
     if (isEmpty(ids))
       return []
     return (await this.repository.findBy({ id: In(ids) })).map(r => r.value)
+  }
+
+  async findUserIdsByRoleId(roleId: number): Promise<number[]> {
+    const role = await this.repository.findOne({
+      where: { id: roleId },
+      relations: ['users'],
+    })
+    return role?.users?.map(user => user.id) ?? []
   }
 
   async isAdminByUser(uid: number): Promise<boolean> {

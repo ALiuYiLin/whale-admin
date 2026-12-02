@@ -56,14 +56,6 @@ export const baseColumns: TableColumnItem[] = [
     dataIndex: 'component',
   },
   {
-    title: '权限标识',
-    width: 180,
-    dataIndex: 'permission',
-    hideInSearch: true,
-    customRender: ({ record }) =>
-      record.permission && <Tag color="processing">{record.permission}</Tag>,
-  },
-  {
     title: '排序',
     width: 50,
     dataIndex: 'orderNo',

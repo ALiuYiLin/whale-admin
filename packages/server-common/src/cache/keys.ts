@@ -9,6 +9,11 @@ export function genCaptchaImgKey(val: string | number) {
 export function genAuthTokenKey(val: string | number) {
   return `${RedisKeys.AUTH_TOKEN_PREFIX}${String(val)}` as const
 }
+/** 生成 auth principal redis key */
+export function genAuthPrincipalKey(val: string | number) {
+  return `${RedisKeys.AUTH_PRINCIPAL_PREFIX}${String(val)}` as const
+}
+
 /** 生成 auth permission redis key */
 export function genAuthPermKey(val: string | number) {
   return `${RedisKeys.AUTH_PERM_PREFIX}${String(val)}` as const

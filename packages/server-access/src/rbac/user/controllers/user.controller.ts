@@ -6,8 +6,6 @@ import { ApiResult } from '@whale-admin/server-common/decorators/api-result.deco
 import { IdParam } from '@whale-admin/server-common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '@whale-admin/server-common/decorators/swagger.decorator'
 
-import { MenuService } from '../../menu/services/menu.service'
-
 import { UserEntity } from '../entities/user.entity'
 import { UserService } from '../services/user.service'
 import { UserPasswordDto } from '../dto/password.dto'
@@ -28,10 +26,7 @@ export const permissions = definePermission('system:user', {
 @ApiSecurityAuth()
 @Controller(['system/users', 'rbac/users'])
 export class UserController {
-  constructor(
-    private userService: UserService,
-    private menuService: MenuService,
-  ) {}
+  constructor(private userService: UserService) {}
 
   @Get()
   @ApiOperation({ summary: '获取用户列表' })
@@ -60,7 +55,6 @@ export class UserController {
   @Perm(permissions.UPDATE)
   async update(@IdParam() id: number, @Body() dto: UserUpdateDto): Promise<void> {
     await this.userService.update(id, dto)
-    await this.menuService.refreshPerms(id)
   }
 
   @Delete(':id')

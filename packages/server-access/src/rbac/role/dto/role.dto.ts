@@ -36,15 +36,14 @@ export class RoleDto extends OperatorDto {
   @IsIn([0, 1])
   status: number
 
-  @ApiProperty({ description: '关联菜单、权限编号' })
+  @ApiProperty({ description: '父角色 ID', required: false })
   @IsOptional()
-  @IsArray()
-  menuIds?: number[]
+  parentId?: number | null
 
-  @ApiProperty({ description: '扩展权限编号（非菜单来源）', required: false })
+  @ApiProperty({ description: '资源权限码', required: false })
   @IsOptional()
   @IsArray()
-  extraPermissionIds?: number[]
+  codes?: string[]
 }
 
 export class RoleUpdateDto extends PartialType(RoleDto) {}

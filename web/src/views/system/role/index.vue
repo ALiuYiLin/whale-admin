@@ -31,37 +31,47 @@
 
   const [showModal] = useFormModal();
 
-  const getCheckedKeys = (checkedList: number[], menus: API.MenuItemInfo[], total = []) => {
-    return menus.reduce<number[]>((prev, curr) => {
-      if (curr.children?.length) {
-        getCheckedKeys(checkedList, curr.children, total);
-      } else {
-        if (checkedList.includes(curr.id)) {
-          prev.push(curr.id);
-        }
-      }
-      return prev;
-    }, total);
+  const buildPermissionTree = (permissions: API.PermissionEntity[]) => {
+    const groups = new Map<string, API.PermissionEntity[]>();
+    for (const permission of permissions) {
+      const group = permission.groupName || 'system';
+      const list = groups.get(group) ?? [];
+      list.push(permission);
+      groups.set(group, list);
+    }
+
+    return [...groups.entries()].map(([group, list]) => ({
+      code: `group:${group}`,
+      name: group,
+      children: list.map(permission => ({
+        code: permission.code,
+        name: permission.name || permission.code,
+      })),
+    }));
   };
 
   /**
    * @description 打开新增/编辑弹窗
    */
   const openMenuModal = async (record: Partial<TableListItem>) => {
+    const permissionList = await Api.systemPermission.permissionList();
+    const permissionCodes = new Set(permissionList.map(item => item.code));
+    const permissionTreeData = buildPermissionTree(permissionList);
+
     const [formRef] = await showModal({
       modalProps: {
         title: `${record.id ? '编辑' : '新增'}角色`,
         width: '50%',
         onFinish: async (values) => {
           record.id && (values.roleId = record.id);
-          const menusRef = formRef?.compRefMap.get('menuIds')!;
-          const extraPermissionsRef = formRef?.compRefMap.get('extraPermissionIds')!;
-          const params = {
-            ...values,
-            menuIds: [...menusRef.halfCheckedKeys, ...menusRef.checkedKeys],
-            extraPermissionIds: extraPermissionsRef?.checkedKeys ?? [],
-          };
-          console.log('新增/编辑角色', params);
+          const codesRef = formRef?.compRefMap.get('codes')!;
+          const checked = [
+            ...(codesRef?.halfCheckedKeys ?? []),
+            ...(codesRef?.checkedKeys ?? []),
+          ];
+          const codes = checked.filter(code => permissionCodes.has(code));
+          const params = { ...values, codes };
+
           if (record.id) {
             await Api.systemRole.roleUpdate({ id: record.id }, params);
           } else {
@@ -77,28 +87,19 @@
       },
     });
 
-    const menuTreeData = await Api.systemMenu.menuList({});
-    const permissionList = await Api.systemPermission.permissionList();
-    const extensionPermissions = permissionList.filter(item => item.source === 'extension');
-
     formRef?.updateSchema([
       {
-        field: 'menuIds',
-        componentProps: { treeData: menuTreeData },
-      },
-      {
-        field: 'extraPermissionIds',
-        componentProps: { treeData: extensionPermissions },
+        field: 'codes',
+        componentProps: { treeData: permissionTreeData },
       },
     ]);
-    // 如果是编辑的话，需要获取角色详情
+
     if (record.id) {
       const roleInfo = await Api.systemRole.roleInfo({ id: record.id });
-
       formRef?.setFieldsValue({
         ...record,
-        menuIds: getCheckedKeys(roleInfo.menuIds, menuTreeData),
-        extraPermissionIds: roleInfo.extraPermissionIds,
+        parentId: roleInfo.parentId ?? undefined,
+        codes: roleInfo.permissionCodes ?? [],
       });
     }
   };

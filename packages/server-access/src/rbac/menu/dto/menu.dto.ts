@@ -93,12 +93,6 @@ export class MenuDto extends OperatorDto {
   @IsString()
   icon?: string
 
-  @ApiProperty({ description: '对应权限' })
-  @ValidateIf((o: MenuDto) => o.type === MenuType.PERMISSION)
-  @IsString()
-  @IsOptional()
-  permission: string
-
   @ApiProperty({ description: '菜单路由路径或外链' })
   @ValidateIf((o: MenuDto) => o.type !== MenuType.PERMISSION)
   @IsString()

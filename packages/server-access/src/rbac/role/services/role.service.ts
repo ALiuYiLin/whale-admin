@@ -1,12 +1,16 @@
-import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
-
 import type { PagerDto } from '@whale-admin/server-common/dto/pager.dto'
-import type { RoleEntity } from '../entities/role.entity'
 import type { Pagination } from '@whale-admin/server-common/pagination/pagination'
 import { Injectable } from '@nestjs/common'
-import { PermissionService } from '../../permission.service'
 
+import { genAuthPrincipalKey } from '@whale-admin/server-common/cache/keys'
 import { ROOT_ROLE_ID } from '@whale-admin/server-common/constants/system.constant'
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+import Redis from 'ioredis'
+
+import { AuthzSnapshotService } from '../../authz-snapshot.service'
+import { PermissionService } from '../../permission.service'
+import type { RoleEntity } from '../entities/role.entity'
+import type { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
 import { RoleRepository } from '../repositories/role.repository'
 
 @Injectable()
@@ -14,6 +18,9 @@ export class RoleService {
   constructor(
     private readonly roleRepository: RoleRepository,
     private readonly permissionService: PermissionService,
+    private readonly snapshot: AuthzSnapshotService,
+    @InjectRedis()
+    private readonly redis: Redis,
   ) {}
 
   async findAll(dto: PagerDto): Promise<Pagination<RoleEntity>> {
@@ -26,25 +33,36 @@ export class RoleService {
 
   async info(id: number) {
     const info = await this.roleRepository.info(id)
-    const permissionIds = await this.permissionService.getPermissionIdsByRoleId(id)
-    const extraPermissionIds = await this.permissionService.getExtraPermissionIds(id)
-
-    return { ...info, permissionIds, extraPermissionIds }
+    const permissionCodes = await this.permissionService.getPermissionCodesByRoleId(id)
+    return { ...info, permissionCodes }
   }
 
   async delete(id: number): Promise<void> {
+    const userIds = await this.roleRepository.findUserIdsByRoleId(id)
     await this.roleRepository.delete(id)
+    await this.invalidatePrincipals(userIds)
+    await this.snapshot.reload()
   }
 
   async create(dto: RoleDto): Promise<{ roleId: number }> {
-    const result = await this.roleRepository.create(dto)
-    await this.permissionService.syncRolePermissions(result.roleId, dto.menuIds, dto.extraPermissionIds)
+    const { codes, ...data } = dto
+    const result = await this.roleRepository.create(data)
+    if (codes)
+      await this.permissionService.syncRolePermissions(result.roleId, codes)
+    else
+      await this.snapshot.reload()
     return result
   }
 
   async update(id: number, dto: RoleUpdateDto): Promise<void> {
-    await this.roleRepository.update(id, dto)
-    await this.permissionService.syncRolePermissions(id, dto.menuIds, dto.extraPermissionIds)
+    const { codes, ...data } = dto
+    const userIds = await this.roleRepository.findUserIdsByRoleId(id)
+    await this.roleRepository.update(id, data)
+    if (codes)
+      await this.permissionService.syncRolePermissions(id, codes)
+    else
+      await this.snapshot.reload()
+    await this.invalidatePrincipals(userIds)
   }
 
   async getRoleIdsByUser(id: number): Promise<number[]> {
@@ -70,5 +88,11 @@ export class RoleService {
 
   async checkUserByRoleId(id: number): Promise<boolean> {
     return this.roleRepository.checkUserByRoleId(id)
+  }
+
+  private async invalidatePrincipals(userIds: number[]): Promise<void> {
+    if (!userIds.length)
+      return
+    await this.redis.del(userIds.map(uid => genAuthPrincipalKey(uid)))
   }
 }

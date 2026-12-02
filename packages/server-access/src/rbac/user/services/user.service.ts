@@ -15,7 +15,7 @@ import { BusinessException } from '@whale-admin/server-common/exceptions/biz.exc
 
 import { md5, randomValue } from '@whale-admin/server-common/utils/index'
 
-import { genAuthPermKey, genAuthPVKey, genAuthTokenKey, genOnlineUserKey } from '@whale-admin/server-common/cache/keys'
+import { genAuthPermKey, genAuthPVKey, genAuthPrincipalKey, genAuthTokenKey, genOnlineUserKey } from '@whale-admin/server-common/cache/keys'
 
 import { ParamConfigService } from '../../param-config/services/param-config.service'
 import { assertDemoAdminAccountProtected, assertDemoAdminProfileChange, isDemoAdminProtectionEnabled } from '../demo-admin.util'
@@ -126,6 +126,7 @@ export class UserService {
       await this.forceUpdatePassword(id, password)
 
     await this.userRepository.updateUser(id, { ...data, status }, roleIds, deptId)
+    await this.redis.del(genAuthPrincipalKey(id))
 
     if (status === 0)
       await this.forbidden(id)
@@ -147,6 +148,7 @@ export class UserService {
       throw new BadRequestException('不能删除root用户!')
 
     await this.userRepository.deleteMany(userIds)
+    await this.redis.del(userIds.map(uid => genAuthPrincipalKey(uid)))
   }
 
   private async rejectProtectedDemoAdmin(userIds: number[]): Promise<void> {
@@ -173,6 +175,7 @@ export class UserService {
     await this.redis.del(genAuthPVKey(uid))
     await this.redis.del(genAuthTokenKey(uid))
     await this.redis.del(genAuthPermKey(uid))
+    await this.redis.del(genAuthPrincipalKey(uid))
     if (accessToken) {
       const token = await this.accessTokenRepository.findByValue(accessToken)
       if (token)
@@ -185,14 +188,17 @@ export class UserService {
       const pvs: string[] = []
       const ts: string[] = []
       const ps: string[] = []
+      const principals: string[] = []
       uids.forEach((uid) => {
         pvs.push(genAuthPVKey(uid))
         ts.push(genAuthTokenKey(uid))
         ps.push(genAuthPermKey(uid))
+        principals.push(genAuthPrincipalKey(uid))
       })
       await this.redis.del(pvs)
       await this.redis.del(ts)
       await this.redis.del(ps)
+      await this.redis.del(principals)
     }
   }
 
@@ -200,6 +206,7 @@ export class UserService {
     const v = await this.redis.get(genAuthPVKey(id))
     if (!isEmpty(v))
       await this.redis.set(genAuthPVKey(id), Number.parseInt(v) + 1)
+    await this.redis.del(genAuthPrincipalKey(id))
   }
 
   async exist(username: string) {

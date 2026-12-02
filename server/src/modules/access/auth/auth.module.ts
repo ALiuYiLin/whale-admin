@@ -5,7 +5,6 @@ import { JwtModule } from '@nestjs/jwt'
 import {
   AUTH_ERROR_FACTORY,
   AUTH_GUARD_RUNTIME,
-  AUTH_PRINCIPAL_READER,
   AUTH_STRATEGY_OPTIONS,
   JwtAuthGuard,
   MenuModule,
@@ -56,7 +55,6 @@ export function createAuthModule() {
     ],
     exports: [
       AUTH_STRATEGY_OPTIONS,
-      AUTH_PRINCIPAL_READER,
       AUTH_GUARD_RUNTIME,
       AUTH_ERROR_FACTORY,
       RBAC_CHECKER,

@@ -8,6 +8,12 @@ export class IamPermissionEntity {
   @Column({ unique: true, length: 128 })
   code: string
 
+  @Column({ length: 128, default: '' })
+  resource: string
+
+  @Column({ length: 64, default: '' })
+  action: string
+
   @Column({ length: 100 })
   name: string
 
@@ -16,6 +22,9 @@ export class IamPermissionEntity {
 
   @Column({ length: 16, default: 'admin' })
   audience: string
+
+  @Column({ length: 16, default: 'active' })
+  status: string
 
   @Column({ length: 32, default: 'system' })
   source: string

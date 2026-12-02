@@ -44,10 +44,6 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       this.runtime.checkDemoMode?.(request.method, request.url)
 
     const token = this.jwtFromRequestFn(request)
-
-    if (await this.runtime.isTokenBlacklisted(token))
-      throw this.errors.invalidLogin()
-
     request.accessToken = token
 
     let result: any = false
@@ -64,35 +60,42 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       if (error instanceof UnauthorizedException)
         throw this.errors.invalidLogin()
 
-      const isValid = token
-        ? await this.runtime.checkAccessToken(token)
-        : undefined
-
+      const isValid = token ? await this.runtime.checkAccessToken(token) : undefined
       if (!isValid)
         throw this.errors.invalidLogin()
+      return false
     }
 
-    if (token && !(await this.runtime.hasIssuedAccessToken(token))) {
+    if (!token) {
       if (isPublic)
         return true
-
       throw this.errors.invalidLogin()
     }
 
-    if (!isPublic && !request.user?.uid)
+    const user = request.user
+    if (!user?.uid) {
+      if (isPublic)
+        return true
       throw this.errors.invalidLogin()
+    }
 
-    if (request.user?.aud !== this.runtime.audience)
+    const state = await this.runtime.getAuthState(user.uid, token)
+    if (!state || state.revoked || state.principal.status !== 'active') {
+      if (isPublic)
+        return true
       throw this.errors.invalidLogin()
+    }
 
-    const pv = await this.runtime.getPasswordVersion(request.user.uid)
-    if (pv !== `${request.user.pv}`)
+    if (`${user.pv}` !== state.principal.passwordVersion) {
+      if (isPublic)
+        return true
       throw this.errors.invalidLogin()
+    }
 
-    if (!this.runtime.multiDeviceLogin) {
-      const cacheToken = await this.runtime.getTokenByUid(request.user.uid)
-      if (token !== cacheToken)
-        throw this.errors.loggedInElsewhere()
+    request.user = {
+      ...user,
+      roles: state.principal.roles,
+      pv: Number(state.principal.passwordVersion),
     }
 
     return result

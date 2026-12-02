@@ -4,7 +4,11 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # RBAC 重构方案
 
-> 状态：目标方案，尚未实施。
+> 状态：核心方案已实施（2026-12-02）。
+>
+> 已完成：菜单权限解耦、角色资源权限、Redis Principal、内存角色权限快照、角色继承、数据规则表/API。
+> 未引入 Casbin：初步基准显示扁平权限判断用编译快照更快；保留 `AuthzRuntime` 位置，后续按真实场景评估。
+> 数据规则已支持管理，但尚未接入各业务列表查询。
 >
 > 目标：菜单只负责导航，角色直接绑定资源权限；用户角色/状态放 Redis Principal，角色权限放内存快照；权限判断不查数据库；Casbin 是否引入由基准测试决定。
 

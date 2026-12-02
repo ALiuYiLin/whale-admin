@@ -45,8 +45,7 @@ export class RbacGuard implements CanActivate {
     if (!user)
       throw this.errors.unauthorized()
 
-    const roles = await this.checker.getRoles(user.uid)
-    user.roles = roles
+    const roles = (user.roles ?? []) as string[]
 
     const allowAnon = this.reflector.get<boolean>(
       ALLOW_ANON_KEY,
@@ -66,7 +65,7 @@ export class RbacGuard implements CanActivate {
     if (roles.includes(Roles.ADMIN))
       return true
 
-    const permissions = await this.checker.getPermissions(user.uid)
+    const permissions = await this.checker.getPermissions(roles, user.aud)
     const canNext = Array.isArray(payloadPermission)
       ? payloadPermission.every(permission => permissions.includes(permission))
       : permissions.includes(payloadPermission)

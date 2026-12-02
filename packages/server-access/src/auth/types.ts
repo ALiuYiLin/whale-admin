@@ -16,6 +16,15 @@ export interface AuthPrincipalReader {
   getRoles(uid: number, audience: AuthAudience): Promise<string[]>
 }
 
+export interface AuthPrincipal {
+  uid: number
+  roles: string[]
+  status: 'active' | 'disabled'
+  passwordVersion: string
+  tokenVersion: number
+  policyVersion: number
+}
+
 export const AUTH_PRINCIPAL_READER = Symbol('WHALE_AUTH_PRINCIPAL_READER')
 
 export interface AuthGuardRuntime {
@@ -28,6 +37,10 @@ export interface AuthGuardRuntime {
   hasIssuedAccessToken(token: string): Promise<boolean>
   getPasswordVersion(uid: number): Promise<string>
   getTokenByUid(uid: number): Promise<string>
+  getAuthState(uid: number, token: string | null): Promise<{
+    principal: AuthPrincipal
+    revoked: boolean
+  } | null>
 }
 
 export const AUTH_GUARD_RUNTIME = Symbol('WHALE_AUTH_GUARD_RUNTIME')

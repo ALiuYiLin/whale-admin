@@ -132,10 +132,7 @@ iam_role_permission     # 角色-权限关系
 
 ## 6. 角色扩展权限
 
-- 菜单权限仍通过 `menuIds` 管理导航；
-- 扩展权限通过 `extraPermissionIds` 单独授予，例如 `extension:todo:list`；
-- 后端合并「菜单权限 + 扩展权限」后写入 `iam_role_permission`；
-- 菜单变化不会清空已授予的扩展权限。
+角色授权直接绑定资源权限码；菜单只负责导航，不再产生权限。数据规则通过独立接口管理。
 
 相关接口：
 

@@ -98,7 +98,25 @@ UserService.findUserByUserName
 
 `TokenService` 也需要 `RoleService` 来刷新角色。
 
-## 4. 端口边界
+## 4. Redis Principal 与内存快照
+
+JwtAuthGuard 不再每请求查用户表、角色表、token 表。
+
+`	ext
+auth:principal:{uid}
+` 
+
+包含：
+
+- roles；
+- status；
+- passwordVersion；
+- tokenVersion；
+- policyVersion。
+
+请求时一次 MGET 读取 principal + token 黑名单（单端登录时再带当前 token），随后权限判断走内存角色快照。
+
+## 5. 端口边界
 
 领域端口已经删除。auth 只保留基础设施端口：
 
@@ -121,7 +139,7 @@ AUTH_SECURITY_OPTIONS
 
 这些不是领域端口，而是 auth 模块的运行时配置/策略。
 
-## 5. AuthExtension
+## 6. AuthExtension
 
 宿主编排文件：
 
@@ -148,7 +166,7 @@ providers: [
 
 全局 Guard 由 AuthExtension 自己携带，所以 `AppModule` 不再注册 `JwtAuthGuard` / `RbacGuard`。
 
-## 6. 登录流程
+## 7. 登录流程
 
 :::mermaid
 sequenceDiagram
@@ -176,7 +194,7 @@ sequenceDiagram
   AC-->>C: 200
 :::
 
-## 7. JWT 与 audience
+## 8. JWT 与 audience
 
 配置：
 
@@ -190,7 +208,7 @@ AUTH_AUDIENCE = admin
 - 权限查询使用 `iam_permission.audience` 过滤；
 - 同一个 auth 模块可以服务 `admin` 或 `client`，通过配置切换。
 
-## 8. 边界
+## 9. 边界
 
 - auth 不负责用户 CRUD、角色、菜单；
 - auth 不直接依赖 server 的私有领域端口；

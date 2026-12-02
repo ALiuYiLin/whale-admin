@@ -15,9 +15,6 @@ export class MenuEntity extends CompleteEntity {
   @Column({ nullable: true })
   path: string
 
-  @Column({ nullable: true })
-  permission: string
-
   @Column({ type: 'tinyint', default: 0 })
   type: number
 

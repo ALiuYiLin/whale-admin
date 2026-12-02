@@ -15,13 +15,13 @@ import { ApiResult } from '@whale-admin/server-common/decorators/api-result.deco
 import { IdParam } from '@whale-admin/server-common/decorators/id-param.decorator'
 import { ApiSecurityAuth } from '@whale-admin/server-common/decorators/swagger.decorator'
 import { UpdaterPipe } from '@whale-admin/server-common/pipes/updater.pipe'
-import { MenuService } from '../../menu/services/menu.service'
 
 import { RoleEntity } from '../entities/role.entity'
-
 import { RoleInfo } from '../models/role.model'
 import { RoleService } from '../services/role.service'
 import { RoleDto, RoleQueryDto, RoleUpdateDto } from '../dto/role.dto'
+import { RoleDataRulesDto } from '../dto/role-data-rule.dto'
+import { RoleDataRuleService } from '../../role-data-rule.service'
 
 export const permissions = definePermission('system:role', {
   LIST: 'list',
@@ -37,7 +37,7 @@ export const permissions = definePermission('system:role', {
 export class RoleController {
   constructor(
     private roleService: RoleService,
-    private menuService: MenuService,
+    private roleDataRuleService: RoleDataRuleService,
   ) {}
 
   @Get()
@@ -63,12 +63,25 @@ export class RoleController {
     await this.roleService.create(dto)
   }
 
+  @Get(':id/data-rules')
+  @ApiOperation({ summary: '获取角色数据规则' })
+  @Perm(permissions.READ)
+  async dataRules(@IdParam() id: number) {
+    return this.roleDataRuleService.list(id)
+  }
+
+  @Put(':id/data-rules')
+  @ApiOperation({ summary: '替换角色数据规则' })
+  @Perm(permissions.UPDATE)
+  async updateDataRules(@IdParam() id: number, @Body() dto: RoleDataRulesDto): Promise<void> {
+    await this.roleDataRuleService.replace(id, dto.rules)
+  }
+
   @Put(':id')
   @ApiOperation({ summary: '更新角色' })
   @Perm(permissions.UPDATE)
-  async update(@IdParam() id: number, @Body(UpdaterPipe)dto: RoleUpdateDto): Promise<void> {
+  async update(@IdParam() id: number, @Body(UpdaterPipe) dto: RoleUpdateDto): Promise<void> {
     await this.roleService.update(id, dto)
-    await this.menuService.refreshOnlineUserPerms()
   }
 
   @Delete(':id')
@@ -79,6 +92,5 @@ export class RoleController {
       throw new BadRequestException('该角色存在关联用户，无法删除')
 
     await this.roleService.delete(id)
-    await this.menuService.refreshOnlineUserPerms()
   }
 }

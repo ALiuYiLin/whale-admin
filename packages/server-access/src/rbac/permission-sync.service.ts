@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger, Optional, type OnApplicationBootstrap } fro
 
 import { WHALE_EXTENSIONS, type WhaleExtension } from '@whale-admin/server-contracts'
 
+import { AuthzSnapshotService } from './authz-snapshot.service'
 import { PermissionService } from './permission.service'
 
 @Injectable()
@@ -10,6 +11,7 @@ export class PermissionSyncService implements OnApplicationBootstrap {
 
   constructor(
     private readonly permissionService: PermissionService,
+    private readonly snapshot: AuthzSnapshotService,
     @Optional()
     @Inject(WHALE_EXTENSIONS)
     private readonly extensions: WhaleExtension[] = [],
@@ -27,8 +29,7 @@ export class PermissionSyncService implements OnApplicationBootstrap {
     )
 
     await this.permissionService.syncDefinitions(extensionPermissions)
-    await this.permissionService.syncMenuDefinitions()
-    await this.permissionService.syncAllRoleMenuPermissions()
+    await this.snapshot.reload()
 
     this.logger.log(
       `permission sync done: ${extensionPermissions.length} extension permissions, ${this.extensions?.length ?? 0} extensions`,

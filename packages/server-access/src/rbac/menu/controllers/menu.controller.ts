@@ -61,10 +61,6 @@ export class MenuController {
       dto.parentId = null
 
     await this.menuService.create(dto)
-    if (dto.type === 2) {
-      // 如果是权限发生更改，则刷新所有在线用户的权限
-      await this.menuService.refreshOnlineUserPerms()
-    }
   }
 
   @Put(':id')
@@ -77,10 +73,6 @@ export class MenuController {
       dto.parentId = null
 
     await this.menuService.update(id, dto)
-    if (dto.type === 2) {
-      // 如果是权限发生更改，则刷新所有在线用户的权限
-      await this.menuService.refreshOnlineUserPerms()
-    }
   }
 
   @Delete(':id')
@@ -93,13 +85,5 @@ export class MenuController {
     // 如果有子目录，一并删除
     const childMenus = await this.menuService.findChildMenus(id)
     await this.menuService.deleteMenuItem(flattenDeep([id, childMenus]))
-    // 刷新在线用户权限
-    await this.menuService.refreshOnlineUserPerms()
-  }
-
-  @Get('permissions')
-  @ApiOperation({ summary: '获取后端定义的所有权限集' })
-  async getPermissions(): Promise<string[]> {
-    return this.menuService.getAllPermissions()
   }
 }

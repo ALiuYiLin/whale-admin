@@ -389,8 +389,6 @@ declare namespace API {
     status: 0 | 1;
     /** 菜单图标 */
     icon?: string;
-    /** 对应权限 */
-    permission: string;
     /** 菜单路由路径或外链 */
     component?: string;
   };
@@ -408,7 +406,6 @@ declare namespace API {
     parentId: number;
     name: string;
     path: string;
-    permission: string;
     type: number;
     icon: string;
     orderNo: number;
@@ -450,8 +447,6 @@ declare namespace API {
     status?: 0 | 1;
     /** 菜单图标 */
     icon?: string;
-    /** 对应权限 */
-    permission?: string;
     /** 菜单路由路径或外链 */
     component?: string;
   };
@@ -462,7 +457,6 @@ declare namespace API {
     /** 更新者 */
     updater?: string;
     title: string;
-    permission?: string;
     type?: number;
     icon?: string;
     orderNo?: number;
@@ -500,8 +494,6 @@ declare namespace API {
     status?: 0 | 1;
     /** 菜单图标 */
     icon?: string;
-    /** 对应权限 */
-    permission?: string;
     /** 菜单路由路径或外链 */
     component?: string;
   };
@@ -618,10 +610,10 @@ declare namespace API {
     remark?: string;
     /** 状态 */
     status: 0 | 1;
-    /** 关联菜单、权限编号 */
-    menuIds?: number[];
-    /** 扩展权限编号（非菜单来源） */
-    extraPermissionIds?: number[];
+    /** 父角色 ID */
+    parentId?: number | null;
+    /** 资源权限码 */
+    codes?: string[];
   };
 
   type RoleEntity = {
@@ -639,6 +631,7 @@ declare namespace API {
     status: number;
     /** 是否默认用户 */
     default: boolean;
+    parentId?: number | null;
     id: number;
     createdAt: string;
     updatedAt: string;
@@ -659,9 +652,8 @@ declare namespace API {
     status: number;
     /** 是否默认用户 */
     default: boolean;
-    menuIds: number[];
-    permissionIds: number[];
-    extraPermissionIds: number[];
+    parentId?: number | null;
+    permissionCodes: string[];
     id: number;
     createdAt: string;
     updatedAt: string;
@@ -684,8 +676,8 @@ declare namespace API {
     remark?: string;
     /** 状态 */
     status?: 0 | 1;
-    /** 关联菜单、权限编号 */
-    menuIds?: number[];
+    /** 父角色 ID */
+    parentId?: number | null;
     _t?: number;
   };
 
@@ -698,8 +690,10 @@ declare namespace API {
     remark?: string;
     /** 状态 */
     status?: 0 | 1;
-    /** 关联菜单、权限编号 */
-    menuIds?: number[];
+    /** 父角色 ID */
+    parentId?: number | null;
+    /** 资源权限码 */
+    codes?: string[];
   };
 
   type RoleUpdateParams = {

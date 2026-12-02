@@ -104,10 +104,10 @@ flowchart LR
 
   Sync["PermissionSyncService"] --> PermissionService["PermissionService"]
   Sync --> Extensions["WHALE_EXTENSIONS"]
-  Sync --> MenuPort["RBAC_MENU_PORT"]
-  Sync --> RolePort["RBAC_ROLE_PORT"]
+  Sync --> Snapshot["AuthzSnapshotService"]
 
   Guard["RbacGuard"] --> Checker["RBAC_CHECKER"]
+  Checker --> Snapshot
   Guard --> Errors["RBAC_ERROR_FACTORY"]
 :::
 
@@ -116,8 +116,9 @@ flowchart LR
 - `PermissionController`；
 - `PermissionService`；
 - `PermissionSyncService`；
-- IAM Entity / Repository；
-- `permissionPortProviders` 提供 `RBAC_MENU_PORT`、`RBAC_ROLE_PORT`。
+- `AuthzSnapshotService`；
+- `RoleDataRuleService`；
+- IAM Entity / Repository。
 
 ## 6. 启动同步
 
@@ -126,24 +127,25 @@ sequenceDiagram
   participant Boot as Nest Bootstrap
   participant Sync as PermissionSyncService
   participant Ext as Extension Permissions
-  participant Menu as RBAC_MENU_PORT
-  participant Role as RBAC_ROLE_PORT
   participant DB as IAM Tables
+  participant Snap as AuthzSnapshotService
 
   Boot->>Sync: onApplicationBootstrap()
   Sync->>Ext: 收集扩展 permissions
   Sync->>DB: 写入 iam_permission（source=extension）
-  Sync->>Menu: 读取 sys_menu.permission
-  Sync->>DB: 写入 iam_permission（source=menu）
-  Sync->>Role: 读取角色菜单
-  Sync->>DB: 重建 iam_role_permission
+  Sync->>Snap: reload()
+  Snap->>DB: 读取角色/角色权限/数据规则
 :::
 
 同步时机：
 
 - 应用启动；
-- 角色创建 / 更新；
-- 菜单创建 / 更新 / 删除。
+- 角色创建 / 更新 / 删除；
+- 角色权限变化；
+- 角色继承或状态变化；
+- 数据规则变化。
+
+菜单变化不再触发权限同步。
 
 ## 7. 授权流程
 
@@ -155,7 +157,7 @@ flowchart TD
   Public -- 是 --> Allow["放行"]
   Public -- 否 --> User{"request.user?"}
   User -- 否 --> Unauthorized["1101"]
-  User -- 是 --> Roles["读取数据库角色"]
+  User -- 是 --> Roles["principal.roles"]
   Roles --> AllowAnon{"AllowAnon?"}
   AllowAnon -- 是 --> Allow
   AllowAnon -- 否 --> Meta{"@RequirePermission?"}
@@ -185,9 +187,7 @@ export class RbacHttpModule {}
 export function createRbacExtension() {
   return defineExtension({
     name: 'rbac',
-    module: PermissionModule.forRoot({
-      providers: permissionPortProviders,
-    }),
+    module: PermissionModule.forRoot(),
   })
 }
 ```
@@ -216,32 +216,47 @@ flowchart LR
 - rbac 不需要 import auth 实现；
 - 两者在同一个 `server-access` 包内，避免包级循环。
 
-## 10. 角色菜单与扩展权限
+## 10. 角色授权
 
-角色权限由两部分合并：
+角色直接绑定资源权限码：
+
+```http
+PUT /api/rbac/roles/:id
+{
+  "codes": ["system:user:list", "system:user:create"]
+}
+```
+
+`sys_menu` 不再有 `permission` 字段；角色菜单只用于导航。
+
+数据规则：
+
+```http
+GET /api/rbac/roles/:id/data-rules
+PUT /api/rbac/roles/:id/data-rules
+```
+
+数据规则表已接入管理 API，业务列表的行级过滤尚未启用。
+
+## 11. 内存权限快照
+
+`PermissionModule` 注册 `AuthzSnapshotService`：
 
 ```text
-菜单权限（menuIds 对应 sys_menu.permission）
-  +
-扩展权限（extraPermissionIds）
+sys_role(parent_id)
+  -> 角色继承
+iam_role_permission
+  -> role -> code
+iam_role_data_rule
+  -> role -> data rule
 ```
 
-对应方法：
+请求期由 `RbacGuard` 使用 principal.roles + snapshot 计算权限，不查 Redis 权限缓存，也不重复查角色表。
 
-```ts
-PermissionService.syncRolePermissions(
-  roleId,
-  menuIds,
-  extraPermissionIds,
-)
-```
-
-菜单变更不会清空扩展授权；显式传 `extraPermissionIds: []` 才会清空。
-
-## 11. 设计边界
+## 12. 设计边界
 
 - rbac 拥有用户、角色、部门、菜单、权限；
 - `param-config` 暂时随 rbac 放在同一包内，后续可拆为独立系统模块；
-- 后台角色表单仍用 `menuIds` 管理导航；
-- 扩展权限使用独立的 `extraPermissionIds` 授权；
+- 菜单只负责导航，不产生权限；
+- 角色授权只提交权限码；
 - 兼容路径 `/api/system/*` 在过渡期保留。

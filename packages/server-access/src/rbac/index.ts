@@ -7,7 +7,6 @@ export * from './entities/iam-role-permission.entity'
 export * from './repositories/iam-permission.repository'
 export * from './permission.service'
 export * from './permission-sync.service'
-export * from './rbac.ports'
 export * from './controllers/permission.controller'
 export * from './permission.module'
 
@@ -29,3 +28,9 @@ export * from './menu/services/menu.service'
 
 export * from './user/constant'
 export * from './user/demo-admin.util'
+
+export * from './authz-snapshot.service'
+export * from './entities/iam-role-data-rule.entity'
+export * from './entities/iam-policy-version.entity'
+export * from './role-data-rule.service'
+export * from './role/dto/role-data-rule.dto'
