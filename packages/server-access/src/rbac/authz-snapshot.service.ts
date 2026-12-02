@@ -2,6 +2,8 @@ import { Injectable, Logger, type OnApplicationBootstrap } from '@nestjs/common'
 
 import { DataSource } from 'typeorm'
 
+import { hasPermission } from './permission-matcher'
+
 interface RoleRow {
   id: number
   value: string
@@ -30,6 +32,7 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
   private roleParents = new Map<string, string[]>()
   private rolePermissions = new Map<string, Map<string, Set<string>>>()
   private dataRules = new Map<string, DataRuleRow[]>()
+  private permissionCatalog = new Map<string, string[]>()
 
   constructor(private readonly dataSource: DataSource) {}
 
@@ -38,7 +41,7 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
   }
 
   async reload(): Promise<number> {
-    const [roles, grants, dataRules, versionRow] = await Promise.all([
+    const [roles, grants, dataRules, catalog, versionRow] = await Promise.all([
       this.dataSource.query<RoleRow[]>(
         'SELECT id, value, parent_id, status FROM sys_role',
       ),
@@ -55,6 +58,9 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
            JOIN sys_role r ON r.id = dr.role_id
           WHERE r.status = 1`,
       ),
+      this.dataSource.query<Array<{ code: string; audience: string }>>(
+        'SELECT code, audience FROM iam_permission WHERE status = \'active\'',
+      ),
       this.dataSource.query<Array<{ version: string | number }>>(
         'SELECT version FROM iam_policy_version WHERE id = 1',
       ),
@@ -64,6 +70,7 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
     const parents = new Map<string, string[]>()
     const permissions = new Map<string, Map<string, Set<string>>>()
     const rules = new Map<string, DataRuleRow[]>()
+    const catalogMap = new Map<string, string[]>()
 
     for (const role of roles) {
       if (role.status !== 1)
@@ -91,9 +98,16 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
         list.push(rule)
     }
 
+    for (const permission of catalog) {
+      const codes = catalogMap.get(permission.audience) ?? []
+      codes.push(permission.code)
+      catalogMap.set(permission.audience, codes)
+    }
+
     this.roleParents = parents
     this.rolePermissions = permissions
     this.dataRules = rules
+    this.permissionCatalog = catalogMap
     this.version = Number(versionRow[0]?.version ?? 0)
     this.logger.log(`authz snapshot loaded: ${roles.length} roles, version ${this.version}`)
     return this.version
@@ -104,7 +118,7 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
   }
 
   can(roles: string[], code: string, audience?: string): boolean {
-    return this.getPermissions(roles, audience).includes(code)
+    return hasPermission(this.getPermissions(roles, audience), code)
   }
 
   getPermissions(directRoles: string[], audience?: string): string[] {
@@ -132,6 +146,14 @@ export class AuthzSnapshotService implements OnApplicationBootstrap {
       visit(role)
 
     return [...result]
+  }
+
+  getEffectivePermissions(directRoles: string[], audience?: string): string[] {
+    const grants = this.getPermissions(directRoles, audience)
+    const catalog = audience
+      ? (this.permissionCatalog.get(audience) ?? [])
+      : [...this.permissionCatalog.values()].flat()
+    return [...new Set(catalog.filter(code => !code.includes('*') && hasPermission(grants, code)))]
   }
 
   getDataRules(roles: string[]): DataRuleRow[] {

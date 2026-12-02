@@ -8,12 +8,6 @@ export class IamPermissionEntity {
   @Column({ unique: true, length: 128 })
   code: string
 
-  @Column({ length: 128, default: '' })
-  resource: string
-
-  @Column({ length: 64, default: '' })
-  action: string
-
   @Column({ length: 100 })
   name: string
 

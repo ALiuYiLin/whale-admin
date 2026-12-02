@@ -171,6 +171,9 @@ mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202
 
 # 4. 清理旧表与旧权限菜单
 mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_rbac_cleanup.sql
+
+# 5. 权限码改为唯一标识（删除 resource/action）
+mysql -h 127.0.0.1 -u root -p nest_admin < server/deploy/sql/migrations/20261202_permission_code.sql
 ```
 
 - SQL 内含 `DROP TABLE IF EXISTS`，**导入已有库会清空数据**；

@@ -13,6 +13,7 @@ import {
   Roles,
 } from '@whale-admin/server-contracts'
 
+import { hasPermission, hasPermissions } from './permission-matcher'
 import {
   RBAC_CHECKER,
   RBAC_ERROR_FACTORY,
@@ -67,8 +68,8 @@ export class RbacGuard implements CanActivate {
 
     const permissions = await this.checker.getPermissions(roles, user.aud)
     const canNext = Array.isArray(payloadPermission)
-      ? payloadPermission.every(permission => permissions.includes(permission))
-      : permissions.includes(payloadPermission)
+      ? hasPermissions(permissions, payloadPermission)
+      : hasPermission(permissions, payloadPermission)
 
     if (!canNext)
       throw this.errors.forbidden()

@@ -118,9 +118,7 @@ sys_user_roles
 
 iam_permission
   id
-  resource           # system:user
-  action             # list
-  code               # system:user:list
+  code               # system:user:list，支持任意层级
   name
   group_name
   audience           # admin / client
@@ -223,8 +221,7 @@ interface AuthzSnapshot {
   inheritances: Array<{ child: string; parent: string }>
   grants: Array<{
     role: string
-    resource: string
-    action: string
+    code: string
     audience: string
   }>
   dataRules: Array<{

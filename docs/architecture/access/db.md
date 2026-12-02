@@ -68,8 +68,6 @@ erDiagram
   IAM_PERMISSION {
     int id PK
     varchar code UK
-    varchar resource
-    varchar action
     varchar audience
     varchar status
     varchar source
@@ -186,14 +184,23 @@ role_id + menu_id 联合主键
 | 字段 | 说明 |
 | --- | --- |
 | `id` | 主键 |
-| `code` | 权限码，唯一，如 `system:user:list` |
-| `resource` | 资源，如 `system:user` |
-| `action` | 动作，如 `list` |
+| `code` | 权限码，唯一，如 `system:user:list`；支持任意层级 |
 | `name` | 权限名称 |
 | `group_name` | 分组，用于权限树 |
 | `audience` | `admin` / `client` |
 | `status` | `active` / `inactive` |
 | `source` | `system` / `extension` |
+
+`code` 是唯一授权标识，不再拆 `resource` / `action`。
+
+通配符：
+
+```text
+*   匹配一个 segment
+**  只允许出现在末尾，匹配剩余 segment
+```
+
+角色可以授予通配权限，接口始终要求具体权限。前端 `$auth` 仍使用展开后的具体权限码。
 
 `code` 是接口判断使用的最终权限码。
 
