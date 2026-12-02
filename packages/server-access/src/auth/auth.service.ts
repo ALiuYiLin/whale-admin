@@ -1,20 +1,21 @@
 import { createHash } from 'node:crypto'
 
 import { Inject, Injectable } from '@nestjs/common'
+import Redis from 'ioredis'
+
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
+import { LoginLogService } from '@whale-admin/server-log'
 
 import { AuthzSnapshotService } from '../rbac/authz-snapshot.service'
 import { MenuService } from '../rbac/menu/services/menu.service'
 import { RoleService } from '../rbac/role/services/role.service'
 import { UserService } from '../rbac/user/services/user.service'
 import {
-  AUTH_CACHE_PORT,
-  AUTH_LOGIN_LOG_PORT,
   AUTH_SECURITY_OPTIONS,
   authPasswordVersionKey,
   authTokenBlacklistKey,
   authTokenKey,
-  type AuthCachePort,
-  type AuthLoginLogPort,
   type AuthSecurityOptions,
 } from './auth.ports'
 import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from './types'
@@ -25,14 +26,13 @@ const md5 = (value: string) => createHash('md5').update(value).digest('hex')
 @Injectable()
 export class AuthService {
   constructor(
-    @Inject(AUTH_CACHE_PORT)
-    private readonly cache: AuthCachePort,
+    @InjectRedis()
+    private readonly cache: Redis,
     private readonly menuService: MenuService,
     private readonly roleService: RoleService,
     private readonly userService: UserService,
     private readonly snapshot: AuthzSnapshotService,
-    @Inject(AUTH_LOGIN_LOG_PORT)
-    private readonly loginLogPort: AuthLoginLogPort,
+    private readonly loginLogService: LoginLogService,
     private readonly tokenService: TokenService,
     @Inject(AUTH_SECURITY_OPTIONS)
     private readonly options: AuthSecurityOptions,
@@ -73,10 +73,10 @@ export class AuthService {
 
     const token = await this.tokenService.generateAccessToken(user.id, roles)
 
-    await this.cache.set(authTokenKey(user.id), token.accessToken, this.options.jwtExpire)
+    await this.cache.set(authTokenKey(user.id), token.accessToken, 'EX', this.options.jwtExpire)
     await this.cache.set(authPasswordVersionKey(user.id), '1')
 
-    await this.loginLogPort.create(user.id, ip, ua)
+    await this.loginLogService.create(user.id, ip, ua)
 
     return token.accessToken
   }
@@ -89,10 +89,6 @@ export class AuthService {
     const comparePassword = md5(`${password}${user.psalt}`)
     if (user.password !== comparePassword)
       throw this.errors.invalidUsernamePassword()
-  }
-
-  async loginLog(uid: number, ip: string, ua: string): Promise<void> {
-    await this.loginLogPort.create(uid, ip, ua)
   }
 
   async resetPassword(username: string, password: string): Promise<void> {
@@ -108,7 +104,7 @@ export class AuthService {
       ? (user.exp - Date.now() / 1000).toFixed(0)
       : this.options.jwtExpire
 
-    await this.cache.set(authTokenBlacklistKey(accessToken), accessToken, Number(exp))
+    await this.cache.set(authTokenBlacklistKey(accessToken), accessToken, 'EX', Number(exp))
 
     if (this.options.multiDeviceLogin)
       await this.tokenService.removeAccessToken(accessToken)

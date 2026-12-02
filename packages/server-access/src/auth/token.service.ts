@@ -1,16 +1,17 @@
 import { randomUUID } from 'node:crypto'
 
 import { Inject, Injectable } from '@nestjs/common'
+import Redis from 'ioredis'
+
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { JwtService } from '@nestjs/jwt'
 import dayjs from 'dayjs'
 
 import {
-  AUTH_CACHE_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   onlineUserKey,
   type AuthAccessTokenRecord,
-  type AuthCachePort,
   type AuthSecurityOptions,
   type AuthTokenStorePort,
 } from './auth.ports'
@@ -24,8 +25,8 @@ export class TokenService {
     private readonly roleService: RoleService,
     @Inject(AUTH_TOKEN_STORE_PORT)
     private readonly store: AuthTokenStorePort,
-    @Inject(AUTH_CACHE_PORT)
-    private readonly cache: AuthCachePort,
+    @InjectRedis()
+    private readonly cache: Redis,
     @Inject(AUTH_SECURITY_OPTIONS)
     private readonly options: AuthSecurityOptions,
   ) {}

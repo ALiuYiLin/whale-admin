@@ -96,13 +96,13 @@ export const TodoExtension = defineExtension({
 
 | 扩展 | 位置 | Module | 说明 |
 | --- | --- | --- | --- |
-| `rbac` | `server/src/modules/access/permission` | `PermissionModule.forRoot()` | IAM 权限、同步、权限 API |
+| `rbac` | `packages/server-access` | `PermissionModule.forRoot()` | IAM 权限、同步、权限 API |
 | `log` | `packages/server-log` | `LogModule` | 登录/验证码日志 |
 | `dict` | `packages/server-dict` | `DictModule` | 字典类型/字典项 |
-| `auth` | `server/src/modules/access/auth` | `AuthModule.forRoot()` | 登录、JWT、全局 Guard |
+| `auth` | `packages/server-access` | `AuthModule.forRoot()` | 登录、JWT、全局 Guard |
 | `todo` | `packages/server-todo` | `ExtensionTodoModule` | Todo 示例 |
 
-Auth 和 RBAC 的宿主工厂在 server 内，因为需要 JWT 配置、日志、数据库适配等宿主依赖；它们的业务实现都在 `server-access` 包内。
+Auth/RBAC 的扩展工厂由 `server-access` 导出；宿主只提供 `authExtensionOptions`（JWT 配置、日志模块、端口 providers）。
 
 ## 5. IAM 权限同步
 
@@ -203,7 +203,7 @@ AUTH_AUDIENCE = admin
 
 已完成：
 
-- `server-access` 包含 auth + rbac，auth 直接依赖 rbac 服务；
+- `server-access` 包含 auth + rbac，auth 直接依赖 rbac 服务和 `server-log`；
 - 用户/角色/部门/菜单/权限在 `server-access/rbac`；
 - dict/log 已拆为独立包；
 - Todo 只依赖 contracts + db-core；

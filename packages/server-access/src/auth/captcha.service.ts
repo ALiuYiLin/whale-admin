@@ -1,21 +1,21 @@
 import { Inject, Injectable } from '@nestjs/common'
+import Redis from 'ioredis'
+
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
+import { CaptchaLogService } from '@whale-admin/server-log'
 
 import {
-  AUTH_CACHE_PORT,
-  AUTH_CAPTCHA_LOG_PORT,
   captchaImgKey,
-  type AuthCachePort,
-  type AuthCaptchaLogPort,
 } from './auth.ports'
 import { AUTH_ERROR_FACTORY, type AuthErrorFactory } from './types'
 
 @Injectable()
 export class CaptchaService {
   constructor(
-    @Inject(AUTH_CACHE_PORT)
-    private readonly cache: AuthCachePort,
-    @Inject(AUTH_CAPTCHA_LOG_PORT)
-    private readonly captchaLogPort: AuthCaptchaLogPort,
+    @InjectRedis()
+    private readonly cache: Redis,
+    private readonly captchaLogService: CaptchaLogService,
     @Inject(AUTH_ERROR_FACTORY)
     private readonly errors: AuthErrorFactory,
   ) {}
@@ -34,6 +34,6 @@ export class CaptchaService {
     provider: 'sms' | 'email',
     uid?: number,
   ): Promise<void> {
-    await this.captchaLogPort.create(account, code, provider, uid)
+    await this.captchaLogService.create(account, code, provider, uid)
   }
 }

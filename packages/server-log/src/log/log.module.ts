@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common'
 import { TypeOrmModule } from '@nestjs/typeorm'
 
-import { UserModule } from '@whale-admin/server-access'
 import { CaptchaLogEntity } from './entities/captcha-log.entity'
 import { LoginLogEntity } from './entities/login-log.entity'
 import { LogController } from './controllers/log.controller'
@@ -16,7 +15,6 @@ const providers = [LoginLogService, CaptchaLogService]
 @Module({
   imports: [
     TypeOrmModule.forFeature([LoginLogEntity, CaptchaLogEntity]),
-    UserModule,
   ],
   controllers: [LogController],
   providers: [...repositories, ...providers],

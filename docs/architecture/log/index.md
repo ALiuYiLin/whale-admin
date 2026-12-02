@@ -12,7 +12,7 @@ import { Mermaid } from '../../.vitepress-react/components/Mermaid.tsx'
 - 保留 `/api/system/log/*` 兼容路径；
 - 登录日志由 auth 登录流程写入；
 - 验证码日志由图片验证码服务写入；
-- 依赖 `server-access` 的 `UserModule`，用于登录日志关联用户实体。
+- 不依赖 `server-access`；登录日志通过 `sys_login_log.user_id` 直接关联用户。
 
 ## 1. 目录结构
 
@@ -39,7 +39,6 @@ flowchart LR
   Log --> CS["CaptchaLogService"]
   LS --> LR["LoginLogRepository"]
   CS --> CR["CaptchaLogRepository"]
-  Log --> User["UserModule"]
 :::
 
 ## 3. API
@@ -72,5 +71,5 @@ AuthExtension 内部也 import `LogModule`，用于注入登录日志和验证�
 
 - log 只负责日志查询和写入；
 - 不负责用户、角色、权限判断；
-- 不依赖 auth 实现，只依赖 `@whale-admin/server-access` 的 UserModule；
+- 不依赖 auth 实现，也不反向依赖 `server-access`；
 - 兼容 `/api/system/log/*` 路径。

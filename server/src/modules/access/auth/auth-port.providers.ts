@@ -4,44 +4,12 @@ import { ConfigService } from '@nestjs/config'
 
 import {
   AccessTokenRepository,
-  AUTH_CACHE_PORT,
-  AUTH_CAPTCHA_LOG_PORT,
-  AUTH_LOGIN_LOG_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   RefreshTokenRepository,
 } from '@whale-admin/server-access'
 
-import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
-import { CaptchaLogService, LoginLogService } from '@whale-admin/server-log'
-import Redis from 'ioredis'
-
 export const authPortProviders: Provider[] = [
-  {
-    provide: AUTH_LOGIN_LOG_PORT,
-    inject: [LoginLogService],
-    useFactory: (loginLogService: LoginLogService) => ({
-      create: (uid: number, ip: string, ua: string) => loginLogService.create(uid, ip, ua),
-    }),
-  },
-  {
-    provide: AUTH_CAPTCHA_LOG_PORT,
-    inject: [CaptchaLogService],
-    useFactory: (captchaLogService: CaptchaLogService) => ({
-      create: (account: string, code: string, provider: 'sms' | 'email', uid?: number) =>
-        captchaLogService.create(account, code, provider, uid),
-    }),
-  },
-  {
-    provide: AUTH_CACHE_PORT,
-    inject: [REDIS_CLIENT],
-    useFactory: (redis: Redis) => ({
-      get: (key: string) => redis.get(key),
-      set: (key: string, value: string, ttl?: number) =>
-        ttl ? redis.set(key, value, 'EX', ttl) : redis.set(key, value),
-      del: (key: string) => redis.del(key),
-    }),
-  },
   {
     provide: AUTH_SECURITY_OPTIONS,
     inject: [ConfigService],

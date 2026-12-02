@@ -40,8 +40,11 @@ flowchart TB
   Contracts["server-contracts<br/>RequirePermission / Principal"]
   Common["server-common"]
   DB["server-db-core"]
+  Log["server-log<br/>登录日志 / 验证码日志"]
   Redis["Redis Principal"]
   Snapshot["内存权限快照"]
+
+  Auth --> Log
 
   Auth --> Rbac
   Auth --> Contracts

@@ -1,10 +1,13 @@
 import { randomUUID } from 'node:crypto'
 
-import { Inject, Controller, Get, Query } from '@nestjs/common'
+import { Controller, Get, Query } from '@nestjs/common'
 import { ApiOperation, ApiTags } from '@nestjs/swagger'
+import Redis from 'ioredis'
 import * as svgCaptcha from 'svg-captcha'
 
-import { AUTH_CACHE_PORT, captchaImgKey, type AuthCachePort } from '../auth.ports'
+import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.decorator'
+
+import { captchaImgKey } from '../auth.ports'
 import { Public } from '../decorators'
 import { ApiResult } from '../decorators/http.decorator'
 import { ImageCaptchaDto } from '../dto/captcha.dto'
@@ -14,8 +17,8 @@ import { ImageCaptcha } from '../models/auth.model'
 @Controller('auth/captcha')
 export class CaptchaController {
   constructor(
-    @Inject(AUTH_CACHE_PORT)
-    private readonly cache: AuthCachePort,
+    @InjectRedis()
+    private readonly cache: Redis,
   ) {}
 
   @Get('img')
@@ -37,7 +40,7 @@ export class CaptchaController {
       id: randomUUID(),
     }
 
-    await this.cache.set(captchaImgKey(result.id), svg.text, 60 * 5)
+    await this.cache.set(captchaImgKey(result.id), svg.text, 'EX', 60 * 5)
     return result
   }
 }
