@@ -12,12 +12,11 @@ import { MenuService } from '@whale-admin/server-rbac'
 import { RoleService } from '@whale-admin/server-rbac'
 import { UserService } from '@whale-admin/server-user'
 import {
-  AUTH_SECURITY_OPTIONS,
   authPasswordVersionKey,
   authTokenBlacklistKey,
   authTokenKey,
-  type AuthSecurityOptions,
 } from './auth.ports'
+import { AuthSecurityService } from './auth-security.service'
 import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from './types'
 import { TokenService } from './token.service'
 
@@ -34,8 +33,7 @@ export class AuthService {
     private readonly snapshot: AuthzSnapshotService,
     private readonly loginLogService: LoginLogService,
     private readonly tokenService: TokenService,
-    @Inject(AUTH_SECURITY_OPTIONS)
-    private readonly options: AuthSecurityOptions,
+    private readonly security: AuthSecurityService,
     @Inject(AUTH_ERROR_FACTORY)
     private readonly errors: AuthErrorFactory,
   ) {}
@@ -73,7 +71,7 @@ export class AuthService {
 
     const token = await this.tokenService.generateAccessToken(user.id, roles)
 
-    await this.cache.set(authTokenKey(user.id), token.accessToken, 'EX', this.options.jwtExpire)
+    await this.cache.set(authTokenKey(user.id), token.accessToken, 'EX', this.security.jwtExpire)
     await this.cache.set(authPasswordVersionKey(user.id), '1')
 
     await this.loginLogService.create(user.id, ip, ua)
@@ -102,11 +100,11 @@ export class AuthService {
   async clearLoginStatus(user: AuthUserInfo, accessToken: string): Promise<void> {
     const exp = user.exp
       ? (user.exp - Date.now() / 1000).toFixed(0)
-      : this.options.jwtExpire
+      : this.security.jwtExpire
 
     await this.cache.set(authTokenBlacklistKey(accessToken), accessToken, 'EX', Number(exp))
 
-    if (this.options.multiDeviceLogin)
+    if (this.security.multiDeviceLogin)
       await this.tokenService.removeAccessToken(accessToken)
     else
       await this.userService.forbidden(user.uid)

@@ -1,6 +1,7 @@
 import type { AuthAudience } from './types'
 
 export interface AuthSecurityOptions {
+  jwtSecret: string
   refreshSecret: string
   jwtExpire: number
   refreshExpire: number
@@ -9,6 +10,7 @@ export interface AuthSecurityOptions {
 }
 
 export const AUTH_SECURITY_OPTIONS = Symbol('WHALE_AUTH_SECURITY_OPTIONS')
+export const AUTH_ROUTE_WHITELIST = Symbol('WHALE_AUTH_ROUTE_WHITELIST')
 
 export const AUTH_TOKEN_PREFIX = 'auth:token:'
 export const AUTH_PASSWORD_VERSION_PREFIX = 'auth:passwordVersion:'

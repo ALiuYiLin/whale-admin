@@ -168,23 +168,32 @@ server-auth
 
 ```ts
 providers: [
-  ...authRuntimeProviders,
   ...authSecurityProviders,
+  ...authErrorProviders,
   { provide: APP_GUARD, useClass: JwtAuthGuard },
   { provide: APP_GUARD, useClass: RbacGuard },
 ]
 ```
 
+`AuthSecurityService`、`AuthRuntimeService` 在 `server-auth` 包内，负责配置读取和 Principal 运行时。
+
 因此 `AppModule` 不再注册 auth/rbac 的 Guard，其他扩展也不需要自己接 Guard。
 
-运行时 token：
+宿主只需要提供：
 
 ```text
-AUTH_STRATEGY_OPTIONS    JWT secret + audience
-AUTH_GUARD_RUNTIME       Principal 缓存、黑名单、单端登录、白名单
-AUTH_ERROR_FACTORY       登录错误
-RBAC_CHECKER             角色/权限查询
-RBAC_ERROR_FACTORY       无权限错误
+AUTH_SECURITY_OPTIONS     JWT/refresh 配置
+AUTH_ROUTE_WHITELIST      路由白名单
+AUTH_ERROR_FACTORY        登录错误
+RBAC_ERROR_FACTORY        无权限错误
+```
+
+包内提供：
+
+```text
+AuthSecurityService       配置读取
+AuthRuntimeService        Principal 缓存、黑名单、单端登录、白名单
+RBAC_CHECKER              角色/权限查询
 ```
 
 ## 8. Admin / Client audience

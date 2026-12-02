@@ -9,7 +9,8 @@ import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.
 
 import { RoleService } from '@whale-admin/server-rbac'
 
-import { AUTH_SECURITY_OPTIONS, onlineUserKey, type AuthSecurityOptions } from './auth.ports'
+import { onlineUserKey } from './auth.ports'
+import { AuthSecurityService } from './auth-security.service'
 import { type AccessTokenEntity } from './entities/access-token.entity'
 import { AccessTokenRepository } from './repositories/access-token.repository'
 import { RefreshTokenRepository } from './repositories/refresh-token.repository'
@@ -24,8 +25,7 @@ export class TokenService {
     private readonly refreshTokenRepository: RefreshTokenRepository,
     @InjectRedis()
     private readonly cache: Redis,
-    @Inject(AUTH_SECURITY_OPTIONS)
-    private readonly options: AuthSecurityOptions,
+    private readonly security: AuthSecurityService,
   ) {}
 
   async refreshToken(value: string) {
@@ -51,14 +51,14 @@ export class TokenService {
       uid,
       pv: 1,
       roles,
-      aud: this.options.audience,
+      aud: this.security.audience,
     }
     const jwtSign = await this.jwtService.signAsync(payload)
 
     const accessToken = await this.accessTokenRepository.create(
       jwtSign,
       uid,
-      dayjs().add(this.options.jwtExpire, 'second').toDate(),
+      dayjs().add(this.security.jwtExpire, 'second').toDate(),
     )
 
     const refreshToken = await this.generateRefreshToken(accessToken, dayjs())
@@ -72,12 +72,12 @@ export class TokenService {
   async generateRefreshToken(accessToken: AccessTokenEntity, now: dayjs.Dayjs): Promise<string> {
     const refreshTokenSign = await this.jwtService.signAsync(
       { uuid: randomUUID() },
-      { secret: this.options.refreshSecret },
+      { secret: this.security.refreshSecret },
     )
 
     await this.refreshTokenRepository.create(
       refreshTokenSign,
-      now.add(this.options.refreshExpire, 'second').toDate(),
+      now.add(this.security.refreshExpire, 'second').toDate(),
       accessToken,
     )
 

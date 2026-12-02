@@ -9,12 +9,8 @@ import { AuthGuard } from '@nestjs/passport'
 import { ExtractJwt } from 'passport-jwt'
 
 import { PUBLIC_KEY } from './constants'
-import {
-  AUTH_ERROR_FACTORY,
-  AUTH_GUARD_RUNTIME,
-  type AuthErrorFactory,
-  type AuthGuardRuntime,
-} from './types'
+import { AuthRuntimeService } from './auth-runtime.service'
+import { AUTH_ERROR_FACTORY, type AuthErrorFactory } from './types'
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
@@ -22,8 +18,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
 
   constructor(
     private readonly reflector: Reflector,
-    @Inject(AUTH_GUARD_RUNTIME)
-    private readonly runtime: AuthGuardRuntime,
+    private readonly runtime: AuthRuntimeService,
     @Inject(AUTH_ERROR_FACTORY)
     private readonly errors: AuthErrorFactory,
   ) {
@@ -41,7 +36,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
       return true
 
     if (request.method !== 'GET' && !request.url.includes('/auth/login'))
-      this.runtime.checkDemoMode?.(request.method, request.url)
+      this.runtime.checkDemoMode()
 
     const token = this.jwtFromRequestFn(request)
     request.accessToken = token

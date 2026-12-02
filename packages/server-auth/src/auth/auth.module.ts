@@ -12,6 +12,8 @@ import { JwtStrategy } from './jwt.strategy'
 import { AccessTokenRepository } from './repositories/access-token.repository'
 import { RefreshTokenRepository } from './repositories/refresh-token.repository'
 import { AuthService } from './auth.service'
+import { AuthRuntimeService } from './auth-runtime.service'
+import { AuthSecurityService } from './auth-security.service'
 import { CaptchaService } from './captcha.service'
 import { TokenService } from './token.service'
 
@@ -41,6 +43,8 @@ export class AuthModule {
         AccessTokenRepository,
         RefreshTokenRepository,
         AuthService,
+        AuthSecurityService,
+        AuthRuntimeService,
         TokenService,
         CaptchaService,
         JwtStrategy,
@@ -48,9 +52,9 @@ export class AuthModule {
       ],
       exports: [
         TypeOrmModule,
-        AccessTokenRepository,
-        RefreshTokenRepository,
         AuthService,
+        AuthSecurityService,
+        AuthRuntimeService,
         TokenService,
         CaptchaService,
         JwtStrategy,
