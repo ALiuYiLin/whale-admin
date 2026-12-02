@@ -30,7 +30,6 @@
   },
   "dependencies": {
     "@nestjs-labs/nestjs-ioredis": "^11.0.4",
-    "@nestjs-modules/mailer": "^2.0.2",
     "@nestjs/axios": "^4.0.0",
     "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/common": "^11.0.13",
@@ -64,7 +63,6 @@
     "mysql2": "^3.14.0",
     "nanoid": "^3.3.7",
     "nestjs-cls": "^5.4.2",
-    "nodemailer": "^6.10.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",

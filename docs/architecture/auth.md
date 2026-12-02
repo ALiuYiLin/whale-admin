@@ -53,7 +53,6 @@ flowchart LR
     CachePort["AUTH_CACHE_PORT"]
     TokenStore["AUTH_TOKEN_STORE_PORT"]
     AccountPort["AUTH_ACCOUNT_PORT"]
-    MailPort["AUTH_MAIL_PORT"]
   end
 
   AuthC --> AuthS
@@ -177,7 +176,6 @@ AUTH_AUDIENCE = admin
 | `AUTH_CACHE_PORT` | Redis 缓存 | ioredis |
 | `AUTH_TOKEN_STORE_PORT` | access/refresh token 存储 | Token Repository |
 | `AUTH_ACCOUNT_PORT` | 账户资料、注册、改密 | `UserService` |
-| `AUTH_MAIL_PORT` | 邮箱验证码 | `MailerService` |
 
 适配器示例：
 

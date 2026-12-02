@@ -194,7 +194,7 @@ server-db-*   -> 业务模块
 /api/auth/login
 /api/auth/logout
 /api/auth/captcha
-/api/auth/email
+
 /api/account/*
 ```
 
@@ -402,11 +402,10 @@ Auth 只保留真正的基础设施边界：
 
 ```text
 AUTH_CACHE_PORT
-AUTH_MAIL_PORT
 AUTH_TOKEN_STORE_PORT
 ```
 
-或者进一步直接依赖 Redis/Mailer/Token Repository。
+或者进一步直接依赖 Redis/Token Repository。
 
 AuthService 登录流程变为：
 

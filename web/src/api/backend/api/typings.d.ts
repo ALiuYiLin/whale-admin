@@ -717,11 +717,6 @@ declare namespace API {
     npmVersion: string;
   };
 
-  type SendEmailCodeDto = {
-    /** 邮箱 */
-    email: string;
-  };
-
   type ServeStatInfo = {
     /** 运行环境 */
     runtime: Runtime;

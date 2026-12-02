@@ -5,7 +5,6 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 import { AccountController } from './controllers/account.controller'
 import { AuthController } from './controllers/auth.controller'
 import { CaptchaController } from './controllers/captcha.controller'
-import { EmailController } from './controllers/email.controller'
 import { AccessTokenEntity } from './entities/access-token.entity'
 import { RefreshTokenEntity } from './entities/refresh-token.entity'
 import { JwtStrategy } from './jwt.strategy'
@@ -35,7 +34,6 @@ export class AuthModule {
         AuthController,
         AccountController,
         CaptchaController,
-        EmailController,
       ],
       providers: [
         AccessTokenRepository,

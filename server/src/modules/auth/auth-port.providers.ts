@@ -7,7 +7,6 @@ import {
   AUTH_CACHE_PORT,
   AUTH_CAPTCHA_LOG_PORT,
   AUTH_LOGIN_LOG_PORT,
-  AUTH_MAIL_PORT,
   AUTH_SECURITY_OPTIONS,
   AUTH_TOKEN_STORE_PORT,
   RefreshTokenRepository,
@@ -16,18 +15,8 @@ import {
 import { REDIS_CLIENT } from '@whale-admin/server-common/decorators/inject-redis.decorator'
 import { CaptchaLogService, LoginLogService } from '@whale-admin/server-log'
 import Redis from 'ioredis'
-import { MailerService } from '~/core/mailer/mailer.service'
 
 export const authPortProviders: Provider[] = [
-  {
-    provide: AUTH_MAIL_PORT,
-    inject: [MailerService],
-    useFactory: (mailerService: MailerService) => ({
-      checkLimit: (to: string, ip: string) => mailerService.checkLimit(to, ip),
-      sendVerificationCode: (to: string) => mailerService.sendVerificationCode(to),
-      log: (to: string, code: string, ip: string) => mailerService.log(to, code, ip),
-    }),
-  },
   {
     provide: AUTH_LOGIN_LOG_PORT,
     inject: [LoginLogService],

@@ -37,12 +37,6 @@ export interface AuthTokenStorePort {
   removeRefreshToken: (value: string) => Promise<void>
 }
 
-export interface AuthMailPort {
-  checkLimit: (to: string, ip: string) => Promise<void>
-  sendVerificationCode: (to: string) => Promise<{ code: string }>
-  log: (to: string, code: string, ip: string) => Promise<void>
-}
-
 export interface AuthSecurityOptions {
   refreshSecret: string
   jwtExpire: number
@@ -56,7 +50,6 @@ export const AUTH_CAPTCHA_LOG_PORT = Symbol('WHALE_AUTH_CAPTCHA_LOG_PORT')
 export const AUTH_CACHE_PORT = Symbol('WHALE_AUTH_CACHE_PORT')
 export const AUTH_TOKEN_STORE_PORT = Symbol('WHALE_AUTH_TOKEN_STORE_PORT')
 
-export const AUTH_MAIL_PORT = Symbol('WHALE_AUTH_MAIL_PORT')
 export const AUTH_SECURITY_OPTIONS = Symbol('WHALE_AUTH_SECURITY_OPTIONS')
 
 export const AUTH_TOKEN_PREFIX = 'auth:token:'

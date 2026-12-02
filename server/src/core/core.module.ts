@@ -4,7 +4,6 @@ import { ThrottlerModule } from '@nestjs/throttler'
 import { RedisModule } from '~/core/cache/redis.module'
 import { HttpClientModule } from '~/core/http-client/http-client.module'
 import { LoggerModule } from '~/core/logger/logger.module'
-import { MailerModule } from '~/core/mailer/mailer.module'
 
 @Global()
 @Module({
@@ -18,8 +17,7 @@ import { MailerModule } from '~/core/mailer/mailer.module'
       },
     ]),
     RedisModule,
-    MailerModule,
   ],
-  exports: [HttpClientModule, MailerModule, RedisModule],
+  exports: [HttpClientModule, RedisModule],
 })
 export class CoreModule {}

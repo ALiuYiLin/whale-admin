@@ -62,7 +62,6 @@ src/
 │   ├── database/       # TypeORM 模块、约束、BaseRepository、entities/base.entity.ts
 │   ├── cache/          # Redis / CacheService / PubSub
 │   ├── logger/         # stdout（ConsoleLogger）
-│   ├── mailer/         # 邮件
 │   ├── http-client/    # HttpModule 封装
 │   └── core.module.ts
 ├── shared/             # 带业务语义的共享能力（pagination/permission）
