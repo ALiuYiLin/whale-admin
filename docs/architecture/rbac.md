@@ -4,7 +4,20 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 权限模块 rbac
 
-`@whale-admin/server-rbac` 负责“你能做什么”：权限码、角色授权、IAM 同步和授权 Guard。
+`@whale-admin/server-rbac` 是**同级应用模块**，负责“你能做什么”，并管理用户、角色、部门、角色权限。
+
+## 0. 模块定位
+
+- 拥有 `/api/rbac/users`、`/api/rbac/roles`、`/api/rbac/depts`、`/api/rbac/permissions` 等 API；
+- 负责用户管理、角色管理、部门管理、角色权限管理；
+- 受保护接口使用 auth 的 `JwtAuthGuard`、`@RequirePermission`；
+- 为 auth 提供角色/权限查询；
+- 与 auth 同级、可以相互依赖。
+
+```text
+rbac 负责：用户 / 角色 / 部门 / 角色权限
+auth 负责：登录 / 当前用户 / Guard
+```
 
 ## 1. 数据模型
 
@@ -41,7 +54,7 @@ flowchart LR
 
 :::mermaid
 flowchart LR
-  Controller["PermissionController"] --> Service["PermissionService"]
+  Controller["User / Role / Dept / Permission Controllers"] --> Service["PermissionService"]
   Service --> Repo["IamPermissionRepository"]
   Repo --> IamPerm["iam_permission"]
   Repo --> IamRolePerm["iam_role_permission"]
@@ -153,7 +166,20 @@ iam_role_permission
   permission_id = extension:todo:list 对应 ID
 ```
 
-## 8. 角色菜单与扩展权限
+## 8. 与 auth 的关系
+
+:::mermaid
+flowchart LR
+  Rbac["rbac<br/>用户 / 角色 / 部门 / 角色权限"]
+  Auth["auth<br/>登录 / Guard / RequirePermission"]
+
+  Rbac -- "受保护接口需要当前用户" --> Auth
+  Auth -- "权限判断需要角色/权限" --> Rbac
+:::
+
+两者可以互相依赖，因为它们属于同一个认证授权域，而不是上下层。
+
+## 9. 角色菜单与扩展权限
 
 角色权限由两部分合并：
 
@@ -175,7 +201,7 @@ PermissionService.syncRolePermissions(
 
 菜单变更不会清空扩展授权；显式传 `extraPermissionIds: []` 才会清空。
 
-## 9. 设计边界
+## 10. 设计边界
 
 - rbac 包不直接依赖 `MenuEntity` / `RoleEntity`；
 - 通过 `RBAC_MENU_PORT` / `RBAC_ROLE_PORT` 查询宿主数据；

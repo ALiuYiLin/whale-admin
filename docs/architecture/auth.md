@@ -4,7 +4,24 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 # 认证模块 auth
 
-`@whale-admin/server-auth` 负责“你是谁”：登录、Token、验证码、JWT 认证和账户 API。
+`@whale-admin/server-auth` 是**同级应用模块**，不是位于其他模块之上的“应用层”。它负责“你是谁”：登录、Token、验证码、JWT 认证和接口权限守卫。
+
+## 0. 模块定位
+
+- 拥有 `/api/auth/*`、`/api/account/*` 等认证相关 API；
+- 拥有 `JwtAuthGuard`、`@Public`、`@AllowAnon`、`@RequirePermission`；
+- 权限判断依赖 RBAC 模块；
+- 用户、角色、部门、角色权限的 CRUD 属于 RBAC 模块，不属于 auth；
+- RBAC 的受保护接口又依赖 auth 的当前用户和 Guard。
+
+也就是：
+
+```text
+auth 负责：登录 + 当前用户 + Guard
+rbac 负责：用户 / 角色 / 部门 / 角色权限
+```
+
+两者互相依赖，但同属认证授权域。
 
 ## 1. 模块组成
 
@@ -195,7 +212,23 @@ RefreshTokenRepository
 
 因此包内可以独立维护 token 过期、刷新、撤销逻辑，而持久化仍由宿主决定。
 
-## 7. 设计边界
+## 7. 与 rbac 的关系
+
+:::mermaid
+flowchart LR
+  Auth["auth<br/>登录 / Guard / RequirePermission"]
+  Rbac["rbac<br/>用户 / 角色 / 部门 / 角色权限"]
+
+  Auth -- "调用权限判断" --> Rbac
+  Rbac -- "使用当前用户 / Guard" --> Auth
+:::
+
+- auth 不负责用户 CRUD；
+- rbac 不负责登录和 Token；
+- 两者通过模块组合形成完整的认证授权能力；
+- 在物理包层面如果有循环，使用 `contracts` 或运行时组合解决，不额外造一层“应用层”。
+
+## 8. 设计边界
 
 - `server-auth` 不负责用户 CRUD、角色、菜单；
 - 用户、角色、菜单通过 Port 注入；

@@ -6,6 +6,34 @@ import { Mermaid } from '../.vitepress-react/components/Mermaid.tsx'
 
 `@whale-admin/server-todo` 演示一个业务扩展如何独立拥有路由、实体、仓储、服务和权限。
 
+## 0. 模块定位
+
+Todo 是**同级应用模块**，不区分 admin 还是 client：
+
+- 同一个 `/api/todo` 可以同时服务后台和客户端；
+- 模块只负责提供业务 API 和权限字段；
+- 是否可访问由 auth 的 Guard + RBAC 权限决定；
+- 同一个权限码可以通过 `audience` 适配不同应用，不需要复制 Todo 逻辑。
+
+```ts
+export const TODO_PERMISSIONS = {
+  LIST: 'extension:todo:list',
+  CREATE: 'extension:todo:create',
+  UPDATE: 'extension:todo:update',
+  DELETE: 'extension:todo:delete',
+} as const
+```
+
+Controller：
+
+```ts
+@Get()
+@RequirePermission(TODO_PERMISSIONS.LIST)
+list() {
+  return this.service.list()
+}
+```
+
 ## 1. 模块结构
 
 :::mermaid
