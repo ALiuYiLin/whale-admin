@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "markdown-it-container": "^4.0.0",
-    "vitepress-react": "^2.0.1"
+    "vitepress-react": "^2.0.2"
   }
 }
