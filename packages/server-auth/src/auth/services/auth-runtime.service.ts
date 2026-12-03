@@ -6,10 +6,10 @@ import { genAuthPrincipalKey, genAuthPVKey, genAuthTokenKey, genTokenBlacklistKe
 import { checkIsDemoMode, RoleService } from '@whale-admin/server-rbac'
 import { UserService } from '@whale-admin/server-user'
 
-import { AUTH_ROUTE_WHITELIST } from './auth.ports'
+import { AUTH_ROUTE_WHITELIST } from '../auth.ports'
 import { AuthSecurityService } from './auth-security.service'
 import { TokenService } from './token.service'
-import type { AuthPrincipal } from './types'
+import type { AuthPrincipal } from '../types'
 
 @Injectable()
 export class AuthRuntimeService {

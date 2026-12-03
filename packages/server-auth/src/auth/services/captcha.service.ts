@@ -7,8 +7,8 @@ import { CaptchaLogService } from '@whale-admin/server-log'
 
 import {
   captchaImgKey,
-} from './auth.ports'
-import { AUTH_ERROR_FACTORY, type AuthErrorFactory } from './types'
+} from '../auth.ports'
+import { AUTH_ERROR_FACTORY, type AuthErrorFactory } from '../types'
 
 @Injectable()
 export class CaptchaService {

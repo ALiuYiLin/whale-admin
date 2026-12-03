@@ -9,12 +9,12 @@ import { InjectRedis } from '@whale-admin/server-common/decorators/inject-redis.
 
 import { RoleService } from '@whale-admin/server-rbac'
 
-import { onlineUserKey } from './auth.ports'
+import { onlineUserKey } from '../auth.ports'
 import { AuthSecurityService } from './auth-security.service'
-import { type AccessTokenEntity } from './entities/access-token.entity'
-import { AccessTokenRepository } from './repositories/access-token.repository'
-import { RefreshTokenRepository } from './repositories/refresh-token.repository'
-import type { AuthUserInfo } from './types'
+import { type AccessTokenEntity } from '../entities/access-token.entity'
+import { AccessTokenRepository } from '../repositories/access-token.repository'
+import { RefreshTokenRepository } from '../repositories/refresh-token.repository'
+import type { AuthUserInfo } from '../types'
 
 @Injectable()
 export class TokenService {

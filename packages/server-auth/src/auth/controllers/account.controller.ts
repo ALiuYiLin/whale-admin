@@ -2,7 +2,7 @@ import { Body, Controller, Get, Post, Put, Req } from '@nestjs/common'
 import { ApiExtraModels, ApiOperation, ApiTags } from '@nestjs/swagger'
 
 import { AccountInfo, AccountMenus, AccountUpdateDto, PasswordUpdateDto, UserService } from '@whale-admin/server-user'
-import { AuthService } from '../auth.service'
+import { AuthService } from '../services/auth.service'
 import { AllowAnon, AuthUser } from '../decorators'
 import { ApiResult, ApiSecurityAuth } from '../decorators/http.decorator'
 import type { AuthUserInfo } from '../types'

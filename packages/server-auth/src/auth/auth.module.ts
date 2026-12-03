@@ -11,11 +11,11 @@ import { RefreshTokenEntity } from './entities/refresh-token.entity'
 import { JwtStrategy } from './jwt.strategy'
 import { AccessTokenRepository } from './repositories/access-token.repository'
 import { RefreshTokenRepository } from './repositories/refresh-token.repository'
-import { AuthService } from './auth.service'
-import { AuthRuntimeService } from './auth-runtime.service'
-import { AuthSecurityService } from './auth-security.service'
-import { CaptchaService } from './captcha.service'
-import { TokenService } from './token.service'
+import { AuthService } from './services/auth.service'
+import { AuthRuntimeService } from './services/auth-runtime.service'
+import { AuthSecurityService } from './services/auth-security.service'
+import { CaptchaService } from './services/captcha.service'
+import { TokenService } from './services/token.service'
 
 export interface AuthModuleOptions {
   imports?: any[]

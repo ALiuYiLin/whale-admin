@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common'
 
-import { AUTH_SECURITY_OPTIONS, type AuthSecurityOptions } from './auth.ports'
+import { AUTH_SECURITY_OPTIONS, type AuthSecurityOptions } from '../auth.ports'
 
 @Injectable()
 export class AuthSecurityService {

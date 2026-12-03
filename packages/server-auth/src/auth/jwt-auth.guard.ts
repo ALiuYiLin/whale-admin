@@ -9,7 +9,7 @@ import { AuthGuard } from '@nestjs/passport'
 import { ExtractJwt } from 'passport-jwt'
 
 import { PUBLIC_KEY } from './constants'
-import { AuthRuntimeService } from './auth-runtime.service'
+import { AuthRuntimeService } from './services/auth-runtime.service'
 import { AUTH_ERROR_FACTORY, type AuthErrorFactory } from './types'
 
 @Injectable()

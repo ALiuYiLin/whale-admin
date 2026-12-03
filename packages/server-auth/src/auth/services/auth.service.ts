@@ -15,9 +15,9 @@ import {
   authPasswordVersionKey,
   authTokenBlacklistKey,
   authTokenKey,
-} from './auth.ports'
+} from '../auth.ports'
 import { AuthSecurityService } from './auth-security.service'
-import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from './types'
+import { AUTH_ERROR_FACTORY, type AuthErrorFactory, type AuthUserInfo } from '../types'
 import { TokenService } from './token.service'
 
 const md5 = (value: string) => createHash('md5').update(value).digest('hex')
